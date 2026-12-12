@@ -19,3 +19,15 @@ KCYCLE 공식 확정출주표를 바탕으로 만든 모바일 경륜 예상 보
 ```
 
 결과 원천(5분 주기 조회용): `https://www.kcycle.or.kr/race/result/general/popup/txt/2026/{회차}/{일차}` (예: `/2026/49/2`)
+
+## 결과 자동 갱신 (5분 주기용)
+
+```bash
+python3 tools/update_results.py --tms 49 --day 2      # 오늘 회차/일차 → results.json
+git add results.json && git commit -m "결과 갱신" && git push
+```
+
+- 결과 원천: `https://www.kcycle.or.kr/race/result/general/popup/txt/{연도}/{회차}/{일차}`
+  (실측 확인: `/2026/49/1` = 12/11 21경주, 창원·부산·광명 전 경주 착순 + 단승·연승·쌍승·복승·삼복승·쌍복승·삼쌍승 배당)
+- 확정된 경주만 담기므로, 아직 결과가 없는 경주는 자동으로 빠집니다.
+- 사이트는 `results.json`을 1분마다 다시 읽고, 새로 확정된 경주에 적중 불빛을 켭니다.

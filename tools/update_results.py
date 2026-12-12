@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""
+KCYCLE 경주 결과 → results.json 갱신 스크립트
+
+사용:
+  python3 tools/update_results.py --tms 49 --day 2            # 오늘 회차/일차
+  python3 tools/update_results.py --url <결과txt주소> --out results.json
+
+결과 원천(KCYCLE 통합경주결과 인쇄용 표):
+  https://www.kcycle.or.kr/race/result/general/popup/txt/{연도}/{회차}/{일차}
+
+표 구조: 경주 | 1위 | 2위 | 3위 | 단승식 | 연승식 | 쌍승식 | 복승식 | 삼복승식 | 쌍복승식 | 삼쌍승식
+  예) 창원01 | 3 권성오 | 2 최지윤 | 5 이주하 | (3)1.0 | (3)1.1 | (2)1.0 | (3-2)1.4 | (2-3)1.8 | (2-3-5)1.1 | (3-2-5)2.0
+
+- 확정된 경주만 담깁니다(결과 미입력 경주는 자동으로 빠짐).
+- 사이트(index.html)는 results.json만 읽으므로, 이 파일만 갱신해 커밋하면 화면에 적중 불이 들어옵니다.
+"""
+import argparse, json, re, sys, urllib.request, datetime, html
+
+URL = "https://www.kcycle.or.kr/race/result/general/popup/txt/{year}/{tms}/{day}"
+HEADERS = {"User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36"}
+VENUES = ["광명", "창원", "부산", "제주"]
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def parse(raw):
+    rows = []
+    body = raw
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", body, flags=re.S):
+        cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, flags=re.S)
+        if len(cells) < 8:
+            continue
+        def clean(x):
+            x = re.sub(r"<br\s*/?>", " ", x, flags=re.I)
+            x = re.sub(r"<[^>]+>", "", x)
+            return re.sub(r"\s+", " ", html.unescape(x)).strip()
+        c = [clean(x) for x in cells]
+        label = c[0]
+        v = next((x for x in VENUES if label.startswith(x)), None)
+        m = re.search(r"(\d+)\s*$", label)
+        if not v or not m:
+            continue
+        no = int(m.group(1))
+        top, names = [], []
+        for val in c[1:4]:
+            mm = re.match(r"(\d+)\s*(.*)$", val)
+            if mm:
+                top.append(int(mm.group(1)))
+                names.append(mm.group(2).strip())
+        odds_raw = c[4:]
+        keys = ["단승", "연승", "쌍승", "복승", "삼복승", "쌍복승", "삼쌍승"]
+        odds = {}
+        for i, val in enumerate(odds_raw):
+            if not val:
+                continue
+            k = keys[i] if i < len(keys) else f"기타{i}"
+            odds[k] = val
+        if len(top) == 3:
+            rows.append({"venue": v, "no": no, "status": "확정",
+                         "top": top, "names": names, "odds": odds})
+    return rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tms", help="회차 (예: 49)")
+    ap.add_argument("--day", help="일차 (예: 2)")
+    ap.add_argument("--year", default=str(datetime.date.today().year))
+    ap.add_argument("--url")
+    ap.add_argument("--out", default="results.json")
+    a = ap.parse_args()
+
+    url = a.url or URL.format(year=a.year, tms=a.tms, day=a.day)
+    raw = fetch(url)
+    races = parse(raw)
+    out = {
+        "updated": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "source": url,
+        "races": races,
+    }
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print(f"{len(races)}경주 확정 → {a.out}")
+    for r in races:
+        print(f"  {r['venue']}{r['no']:>2}R  {'-'.join(map(str, r['top']))}")
+
+
+if __name__ == "__main__":
+    main()
