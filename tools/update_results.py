@@ -15,7 +15,7 @@ KCYCLE 경주 결과 → results.json 갱신 스크립트
 - 확정된 경주만 담깁니다(결과 미입력 경주는 자동으로 빠짐).
 - 사이트(index.html)는 results.json만 읽으므로, 이 파일만 갱신해 커밋하면 화면에 적중 불이 들어옵니다.
 """
-import argparse, json, re, sys, urllib.request, datetime, html
+import argparse, json, os, re, sys, urllib.request, datetime, html
 
 URL = "https://www.kcycle.or.kr/race/result/general/popup/txt/{year}/{tms}/{day}"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36"}
@@ -78,6 +78,19 @@ def main():
     url = a.url or URL.format(year=a.year, tms=a.tms, day=a.day)
     raw = fetch(url)
     races = parse(raw)
+    # 2026-12-12 김비서: KCYCLE 통합결과에 없는 경주(예: 창원 2~6R·부산 5~6R)를
+    # 다른 출처(레이스나우)로 채워 둔 경우, 이 스크립트가 파일을 통째로 덮어써 지워 버린다.
+    # 그래서 '외부 출처로 채운 경주'만 기존 파일에서 이어받는다(공식 결과가 우선).
+    if os.path.exists(a.out):
+        try:old = json.load(open(a.out, encoding="utf-8"))
+        except Exception:old = {}
+        seen = {(r["venue"], r["no"]) for r in races}
+        keep = [r for r in old.get("races", [])
+                if r.get("source") and (r["venue"], r["no"]) not in seen]
+        if keep:
+            races = races + keep
+            print("외부 출처 경주 %d개 유지: %s" % (
+                len(keep), ", ".join("%s%02dR" % (r["venue"], r["no"]) for r in keep)))
     out = {
         "updated": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "source": url,
