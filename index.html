@@ -71,7 +71,7 @@
   .race.past{opacity:.52}
   .race.next{border-color:var(--gold);box-shadow:0 0 18px rgba(245,158,11,.3)}
   .race.confirmed{border-color:#3F6212}
-  .race>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 11px;
+  .race>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 11px;white-space:nowrap;
     border-bottom:1px solid #1B2A4A;background:rgba(255,255,255,.02);flex-wrap:nowrap}
   .race>summary::-webkit-details-marker{display:none}
   .time{font-family:'Chakra Petch',monospace;font-weight:900;font-size:14.5px;
@@ -178,6 +178,21 @@
   .note{font-size:10.5px;color:var(--dim);padding:14px 16px 8px;line-height:1.65;text-align:center}
   .note b{color:#94A3B8}
   footer{text-align:center;font-size:10px;color:#334155;padding:8px 16px 20px;line-height:1.7}
+
+  @media (max-width:440px){
+    .race>summary{padding:8px 9px;gap:5px}
+    .race>summary .grade,.race>summary .nrun{display:none}
+    .minis{flex:0 0 auto}
+    .mini{width:23px;height:23px;font-size:12.5px}
+    .time{font-size:13.5px;padding:3px 6px}
+    .rno{font-size:14px}
+    .vtag{font-size:10px;padding:2px 5px}
+    .closed,.done{font-size:9px;padding:1px 4px}
+    .big .nm{font-size:9.5px}
+    .line .k{min-width:56px;font-size:10px}
+    .pill{font-size:11.5px;padding:4px 8px}
+    .pill.tr{font-size:11px}
+  }
 
   /* 설치 바 */
   .installbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
