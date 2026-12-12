@@ -1,12 +1,17 @@
 {
-  "name": "경륜 AI 신호등 · 쌍복승 보드",
-  "short_name": "경륜신호등",
+  "name": "경륜·경정 AI 신호등",
+  "short_name": "AI신호등 경륜",
+  "description": "KCYCLE 공식 출주표 기반 경륜 쌍복승 4두 전광판",
+  "lang": "ko",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#070B14",
   "theme_color": "#070B14",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
