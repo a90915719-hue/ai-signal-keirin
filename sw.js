@@ -1,4 +1,4 @@
-const CACHE='ai-signal-keirin-v1';
+const CACHE='ai-signal-keirin-v20261213-0935';
 const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install', e => {
