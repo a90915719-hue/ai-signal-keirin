@@ -83,6 +83,8 @@
   .v-창원{color:#A7F3D0;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.45)}
   .rno{font-family:'Chakra Petch',monospace;font-weight:900;font-size:15px;color:#E2E8F0}
   .grade{font-size:10.5px;font-weight:800;color:#CBD5E1;background:#1B2740;border-radius:5px;padding:2px 5px}
+  .dist{font-size:10px;font-weight:900;color:#C7D2FE;background:#1E293B;border:1px solid #3730A3;border-radius:5px;padding:1px 5px;font-family:'Chakra Petch',monospace}
+  .warn-tag{font-size:10px;font-weight:900;color:#FECACA;background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.5);border-radius:5px;padding:1px 5px}
   .nrun{font-size:10px;font-weight:700;color:var(--dim)}
   .minis{margin-left:auto;display:flex;gap:4px;flex:0 0 auto}
   .race>summary>*{flex:0 0 auto}
@@ -187,7 +189,7 @@
 
   @media (max-width:440px){
     .race>summary{padding:8px 9px;gap:5px}
-    .race>summary .grade,.race>summary .nrun{display:none}
+    .race>summary .grade{display:none}
     .minis{flex:0 0 auto}
     .mini{width:23px;height:23px;font-size:12.5px}
     .time{font-size:13.5px;padding:3px 6px}
@@ -356,17 +358,18 @@ function raceCard(r){
       +'<span class="time digital">'+r.time+'</span>'
       +'<span class="vtag v-'+r.venue+'">'+r.venue+'</span>'
       +'<span class="rno digital">'+r.no+'R</span>'
-      +'<span class="grade">'+r.grade+' '+r.dist+'</span>'+done
+      +'<span class="grade">'+r.grade+'</span><span class="dist">'+r.dist.replace('m','')+'</span>'
+      +(r.p_axis_top3<0.26?'<span class="warn-tag">이변주의</span>':'')+done
       +'<span class="minis">'+r.top4.map((n,i)=>mini(n,i===0)).join('')+'</span>'
       +'<span class="chev">▼</span>'
     +'</summary>'
     +'<div class="body">'
       +resultBlock
-      +'<div class="lab">4두 전광판 <span class="hint">'+(r.strong?'1착축 압도 · 삼복 4구멍':'축 + 3착 진입 유력 + 연계')+'</span>'
+      +'<div class="lab">4두 전광판 <span class="hint">'+(r.strong?'1착축 압도':'축 + 3착 진입 유력 + 연계')+'</span>'
         +(r.strong?'<span class="sb">삼복 4구멍</span>':'')+'</div>'
       +'<div class="billboard">'+board+'</div>'
       +'<div class="line"><span class="k">쌍복승 2두 · 6쌍</span>'+pairs+'</div>'
-      +'<div class="line"><span class="k">삼복승 3두</span>'+tri+'</div>'
+      +'<div class="line"><span class="k">'+(r.strong?'삼복승 4구멍':'삼복승 3두')+'</span>'+tri+'</div>'
       +'<div class="line"><span class="k">삼쌍승 순서</span>'+tx+'</div>'
       +'<div class="line"><span class="k">축 신뢰</span><span class="pill">'+r.axis+'번 3착 내 <b>'+pct(r.p_axis_top3)+'</b></span></div>'
       +(r.bet?'<div class="betbox"><b>또리비서 짜는 법</b> · '+r.bet+'</div>':'')
