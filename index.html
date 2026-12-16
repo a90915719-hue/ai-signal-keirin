@@ -564,10 +564,10 @@ function instBodyHTML(){
 }
 function instClose(){ instSheet.classList.remove('show'); instMask.classList.remove('show'); }
 async function instPrompt(){
-  if(!deferredPrompt) return;
-  deferredPrompt.prompt();
-  try{ await deferredPrompt.userChoice; }catch(_){}
-  deferredPrompt=null; instClose();
+  const dp=deferredPrompt;
+  deferredPrompt=null;               // 설치 창은 한 번만 — 두 번째 누름은 안내 시트로
+  try{ dp.prompt(); await dp.userChoice; }catch(_){}
+  instClose();
 }
 instBtn.addEventListener('click',()=>{
   if(deferredPrompt){ instPrompt(); return; }
