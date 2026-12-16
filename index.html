@@ -207,15 +207,48 @@
     .pill.tr{font-size:11px}
   }
 
-  .installbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;
-    padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(7,11,20,.96);
-    border-top:1px solid rgba(245,158,11,.5);backdrop-filter:blur(10px)}
-  .installbar.show{display:flex;gap:8px;align-items:center}
-  .installbar button{flex:1;font-family:inherit;font-size:14px;font-weight:900;color:#1A1200;
-    background:linear-gradient(135deg,#FDE68A,#F59E0B);border:0;border-radius:12px;padding:11px 12px;
+  /* 📲 1초 앱 설치 — 헤더에 늘 보이는 버튼 */
+  .instbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+    margin-top:6px;font-family:inherit;font-size:13px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;
+    color:#101A2F;background:linear-gradient(135deg,#FDE68A 0%,#F59E0B 60%,#FBBF24 100%);
+    border:0;border-radius:10px;padding:7px 10px;cursor:pointer;
+    box-shadow:0 0 14px rgba(245,158,11,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+  .instbtn:active{transform:translateY(1px)}
+  .instbtn .dot{width:7px;height:7px;border-radius:50%;background:#B91C1C;flex:0 0 auto;
+    animation:instpulse 1.9s infinite}
+  .instbtn .one{color:#7C2D12}
+  @keyframes instpulse{0%{box-shadow:0 0 0 0 rgba(185,28,28,.6)}70%{box-shadow:0 0 0 7px rgba(185,28,28,0)}100%{box-shadow:0 0 0 0 rgba(185,28,28,0)}}
+  .instbtn.done{background:linear-gradient(135deg,#A7F3D0,#10B981);box-shadow:none}
+  .instbtn.done .dot{display:none}
+  @media (display-mode:standalone),(display-mode:fullscreen),(display-mode:window-controls-overlay){
+    .instbtn{display:none!important}
+  }
+  /* 설치 안내 시트 */
+  .instmask{position:fixed;inset:0;z-index:120;display:none;background:rgba(3,6,13,.74)}
+  .instmask.show{display:block}
+  .instsheet{position:fixed;left:0;right:0;bottom:0;z-index:121;display:none;max-width:640px;margin:0 auto;
+    padding:15px 15px calc(16px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,#17264A 0%,#0A1020 100%);border-top:2px solid var(--gold);
+    border-radius:18px 18px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.9)}
+  .instsheet.show{display:block;animation:instup .2s ease-out}
+  @keyframes instup{from{transform:translateY(26px);opacity:.35}to{transform:none;opacity:1}}
+  .instsheet h3{font-size:16px;font-weight:900;color:var(--gold-l);display:flex;align-items:center;gap:6px}
+  .instsheet .lead{font-size:13px;color:#CBD5E1;font-weight:700;line-height:1.6;margin-top:7px}
+  .instsheet .lead b{color:#FDE68A}
+  .instsheet .step{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#E2E8F0;font-weight:700;
+    line-height:1.5;padding:9px 0 0;margin-top:9px;border-top:1px solid #21304F}
+  .instsheet .step .n{flex:0 0 21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:900;color:#101A2F;background:linear-gradient(135deg,#FDE68A,#F59E0B)}
+  .instsheet .step b{color:#FDE68A}
+  .instsheet a.big{display:block;text-align:center;margin-top:13px;font-size:15.5px;font-weight:900;color:#101A2F;
+    background:linear-gradient(135deg,#FDE68A,#F59E0B);border-radius:13px;padding:13px 12px;text-decoration:none;
     box-shadow:0 0 18px rgba(245,158,11,.5)}
-  .installbar .close{flex:0 0 auto;background:transparent;color:#94A3B8;border:1px solid #334155;
-    box-shadow:none;font-size:13px;padding:11px 12px;font-weight:700}
+  .instsheet .url{margin-top:9px;font-size:11.5px;color:#94A3B8;font-weight:700;word-break:break-all;text-align:center;
+    background:#0B1428;border:1px dashed #334155;border-radius:9px;padding:8px 9px}
+  .instsheet .sub{display:flex;gap:8px;margin-top:11px}
+  .instsheet .sub button{flex:1;font-family:inherit;font-size:13.5px;font-weight:800;color:#CBD5E1;
+    background:#101A2F;border:1px solid #334155;border-radius:11px;padding:11px}
+  .instsheet .sub button.ok{color:#052E16;background:linear-gradient(135deg,#A7F3D0,#10B981);border-color:#10B981}
 </style>
 </head>
 <body>
@@ -233,6 +266,7 @@
     <div class="clock digital" id="clock">--:--</div>
   </div>
   <div class="hsum" id="hsum"></div>
+  <button class="instbtn" id="instbtn" type="button"><span class="dot"></span><span>📲 <span class="one">1초</span> 앱 설치</span></button>
 </header>
 <div class="alertbar" id="alertbar" style="display:none"></div>
 <nav id="tabs"></nav>
@@ -258,9 +292,14 @@
   2026-12-16 (수) 미사리 17경주 · AI 신호등 가족
 </footer>
 
-<div class="installbar" id="installbar">
-  <button id="installbtn">📱 바탕화면에 앱 설치하기</button>
-  <button class="close" id="installclose">닫기</button>
+<div class="instmask" id="instmask"></div>
+<div class="instsheet" id="instsheet" role="dialog" aria-modal="true" aria-labelledby="instit">
+  <h3 id="instit">📲 앱으로 설치하기</h3>
+  <div id="instbody"></div>
+  <div class="sub">
+    <button type="button" id="instcopy">주소 복사</button>
+    <button type="button" id="instclose2">닫기</button>
+  </div>
 </div>
 
 <script>
@@ -472,31 +511,83 @@ async function loadResults(){
   if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 })();
 
+/* ───────── 📲 1초 앱 설치 ───────── */
+const INST_URL='https://a90915719-hue.github.io/ai-signal-keirin/';
+const INST_INTENT='intent://a90915719-hue.github.io/ai-signal-keirin/#Intent;scheme=https;package=com.android.chrome;end';
 let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault(); deferredPrompt=e;
-  if(!localStorage.getItem('hideInstall')) document.getElementById('installbar').classList.add('show');
-});
-document.getElementById('installclose').onclick=()=>{
-  document.getElementById('installbar').classList.remove('show');
-  localStorage.setItem('hideInstall','1');
-};
-document.getElementById('installbtn').onclick=async()=>{
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt=null;
-    document.getElementById('installbar').classList.remove('show');
-  } else {
-    const ua=navigator.userAgent, isIOS=/iPad|iPhone|iPod/.test(ua);
-    alert(isIOS
-      ? '아이폰은 사파리 아래쪽 [공유] 버튼 → [홈 화면에 추가]를 누르면 앱처럼 깔립니다.'
-      : '크롬 메뉴(⋮) → [앱 설치] 또는 [홈 화면에 추가]를 눌러 주세요.');
-  }
-};
-if(window.matchMedia('(display-mode: standalone)').matches){
-  document.getElementById('installbar').classList.remove('show');
+const instBtn=document.getElementById('instbtn');
+const instSheet=document.getElementById('instsheet');
+const instMask=document.getElementById('instmask');
+const instBody=document.getElementById('instbody');
+
+function instEnv(){
+  const ua=navigator.userAgent||'';
+  const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytime|Twitter|Kakaostory|; wv\)|WebView/i.test(ua);
+  const isAndroid=/Android/.test(ua);
+  const samsung=/SamsungBrowser/.test(ua);
+  const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  return {ua,isIOS,inApp,isAndroid,samsung,standalone};
 }
+function instStep(n,t){ return '<div class="step"><span class="n">'+n+'</span><span>'+t+'</span></div>'; }
+function instBodyHTML(){
+  const e=instEnv();
+  if(e.inApp&&e.isAndroid){
+    return '<div class="lead">지금은 <b>카카오톡·네이버 같은 앱 안</b>에서 열려 있어서 설치 창이 안 뜨밌니다. <b>크롬</b>으로 열면 한 번에 설치됩니다.</div>'
+      +'<a class="big" href="'+INST_INTENT+'">크롬으로 열기</a>'
+      +'<div class="url">a90915719-hue.github.io/ai-signal-keirin</div>'
+      +instStep(1,'위 버튼을 누르면 크롬이 열립니다. 안 열리면 <b>주소 복사</b>로 크롬 주소창에 붙여넣기')
+      +instStep(2,'크롬이 열리면 맨 위의 <b>📲 1초 앱 설치</b> 버튼을 한 번 더 누르세요.');
+  }
+  if(e.inApp){
+    return '<div class="lead">지금은 앱 안 브라우저예요. <b>사파리</b>로 열어야 홈 화면에 추가할 수 있습니다.</div>'
+      +instStep(1,'오른쪽 아래 <b>⋯</b> 또는 <b>공유</b>를 눌러 <b>Safari로 열기</b>를 고르세요.')
+      +instStep(2,'사파리가 열리면 아래쪽 가운데 <b>공유</b>(□↑)를 누르세요.')
+      +instStep(3,'목록에서 <b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b>를 누르면 끝입니다.');
+  }
+  if(e.isIOS){
+    return '<div class="lead">아이폰은 <b>사파리</b>에서 세 번만 누르면 앱처럼 깔립니다.</div>'
+      +instStep(1,'아래쪽 가운데 <b>공유</b> 버튼(□↑)을 누르세요.')
+      +instStep(2,'목록을 내려 <b>홈 화면에 추가</b>를 누르세요.')
+      +instStep(3,'오른쪽 위 <b>추가</b>를 누르면 바탕화면에 생깁니다.');
+  }
+  if(e.samsung){
+    return '<div class="lead">삼성인터넷은 <b>메뉴 → 홈 화면에 추가</b>로 깔립니다.</div>'
+      +instStep(1,'아래쪽 <b>≡ 메뉴</b>를 누르세요.')
+      +instStep(2,'<b>홈 화면에 추가</b>를 누르세요.')
+      +instStep(3,'<b>추가</b>를 누르면 바탕화면에 생깁니다.');
+  }
+  return '<div class="lead">크롬에서 <b>세 번</b>만 누르면 앱으로 깔립니다.</div>'
+    +instStep(1,'오른쪽 위 <b>⋮</b> 메뉴를 누르세요.')
+    +instStep(2,'<b>앱 설치</b>를 누르세요. 없으면 <b>홈 화면에 추가</b>')
+    +instStep(3,'<b>설치</b>를 누르면 바탕화면에 생깁니다.');
+}
+function instClose(){ instSheet.classList.remove('show'); instMask.classList.remove('show'); }
+async function instPrompt(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  try{ await deferredPrompt.userChoice; }catch(_){}
+  deferredPrompt=null; instClose();
+}
+instBtn.addEventListener('click',()=>{
+  if(deferredPrompt){ instPrompt(); return; }
+  instBody.innerHTML=instBodyHTML();
+  instSheet.classList.add('show'); instMask.classList.add('show');
+});
+instMask.addEventListener('click',instClose);
+document.getElementById('instclose2').addEventListener('click',instClose);
+document.getElementById('instcopy').addEventListener('click',async function(){
+  const b=this, old=b.textContent;
+  try{ await navigator.clipboard.writeText(INST_URL); }
+  catch(_){ const t=document.createElement('textarea'); t.value=INST_URL; document.body.appendChild(t);
+    t.select(); try{ document.execCommand('copy'); }catch(__){} t.remove(); }
+  b.textContent='복사했어요 ✓'; b.classList.add('ok');
+  setTimeout(()=>{ b.textContent=old; b.classList.remove('ok'); },1600);
+});
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; });
+window.addEventListener('appinstalled',()=>{ deferredPrompt=null; instClose();
+  instBtn.classList.add('done'); instBtn.innerHTML='<span>✅ 설치 완료 — 바탕화면에서 열으세요</span>'; });
+if(instEnv().standalone){ instBtn.style.display='none'; }
 </script>
 </body>
 </html>
