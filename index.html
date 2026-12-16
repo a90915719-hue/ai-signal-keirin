@@ -126,6 +126,46 @@
   .chg{margin:6px 0 0;padding:7px 10px;border-radius:9px;font-size:11px;font-weight:700;line-height:1.55;
     color:#BFDBFE;background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.4)}
   .chg b{color:#DBEAFE}
+
+  /* ── ★ 배당·변수 (고배당 노림) ── */
+  .star-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:900;color:#fff;line-height:1.45;
+    background:linear-gradient(135deg,#EF4444,#B91C1C);border:1.5px solid #FCA5A5;border-radius:6px;padding:1px 6px;
+    white-space:nowrap;letter-spacing:-.2px;box-shadow:0 0 10px rgba(239,68,68,.7)}
+  .star-badge.hot{background:linear-gradient(135deg,#FF4757,#C81E1E);border-color:#FFF;animation:starpulse 1.5s infinite}
+  @keyframes starpulse{0%,100%{box-shadow:0 0 8px rgba(239,68,68,.7)}50%{box-shadow:0 0 20px rgba(255,71,87,1)}}
+  .race.star{border-color:rgba(239,68,68,.5)}
+  .race.star>summary{background:linear-gradient(90deg,rgba(239,68,68,.20),rgba(255,255,255,.02) 62%)}
+  .race.star.hot{border-color:#FF4757;box-shadow:0 0 16px rgba(255,71,87,.35)}
+  .race.next.star,.race.next.star.hot{border-color:var(--gold);box-shadow:0 0 18px rgba(245,158,11,.35)}
+  .starbar{margin:10px 10px 0}
+  .starfilter{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;font-family:inherit;
+    font-size:13px;font-weight:900;color:#FEE2E2;background:rgba(239,68,68,.14);border:1.5px solid rgba(239,68,68,.6);
+    border-radius:12px;padding:9px 10px;letter-spacing:-.2px}
+  .starfilter b{font-family:'Chakra Petch',monospace;font-size:14.5px;margin-left:1px}
+  .starfilter small{font-size:10.5px;font-weight:800;opacity:.85}
+  .starfilter.on{color:#fff;background:linear-gradient(135deg,#FF4757,#C81E1E);border-color:#FCA5A5;
+    box-shadow:0 0 16px rgba(239,68,68,.55)}
+  .starcard{margin:11px 10px 0;padding:10px 11px 11px;border-radius:15px;
+    background:linear-gradient(160deg,rgba(239,68,68,.17),rgba(15,24,48,.92));border:1.5px solid rgba(239,68,68,.55)}
+  .starcard h2{font-size:13px;font-weight:900;color:#FECACA;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .starcard h2 span{font-size:10.5px;color:#FDA4AF;font-weight:700}
+  .stars{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .starchip{font-family:inherit;font-size:11.5px;font-weight:900;color:#fff;background:rgba(239,68,68,.8);
+    border:1px solid #FCA5A5;border-radius:999px;padding:4px 9px;white-space:nowrap;box-shadow:0 0 8px rgba(239,68,68,.45)}
+  .starchip b{font-family:'Chakra Petch',monospace;margin-left:3px;font-size:12.5px}
+  .starchip small{font-weight:700;opacity:.85;margin-left:3px;font-size:10px}
+  .starchip.hot{background:linear-gradient(135deg,#FF4757,#C81E1E);border:2px solid #FFF;box-shadow:0 0 14px rgba(255,71,87,.9);animation:starpulse 1.6s infinite}
+  .starcard .snote{margin-top:8px;font-size:10.5px;font-weight:700;color:#FDA4AF;line-height:1.5}
+  .starcard .snote b{color:#FECACA}
+  .starbox{margin:2px 0 8px;padding:9px 11px;border-radius:11px;
+    background:linear-gradient(135deg,rgba(239,68,68,.22),rgba(239,68,68,.05));border:1.5px solid rgba(239,68,68,.7)}
+  .starbox.hot{border-color:#FF4757;box-shadow:0 0 18px rgba(255,71,87,.35);
+    background:linear-gradient(135deg,rgba(255,71,87,.3),rgba(239,68,68,.06))}
+  .starbox .stitle{font-size:12.5px;font-weight:900;color:#FECACA;letter-spacing:-.2px;line-height:1.4}
+  .starbox .srow{font-size:11.5px;font-weight:700;color:#FFE4E6;line-height:1.55;margin-top:4px}
+  .starbox .srow b{color:#fff}
+  .starbox .sbet{margin-top:6px;padding-top:5px;font-size:11px;font-weight:800;color:#FCA5A5;
+    border-top:1px dashed rgba(239,68,68,.45);line-height:1.5}
   .rl-연계{color:#DBEAFE;background:#1E3A8A;border:1px solid #3B82F6}
   .rl-변수{color:#E2E8F0;background:#334155;border:1px solid #475569}
 
@@ -281,7 +321,9 @@
 </div>
 
 <main>
+  <div class="starbar"><button class="starfilter" id="starfilter" type="button">★ 배당·변수만 보기 <b>0</b></button></div>
   <section class="picks" id="picks"></section>
+  <section class="starcard" id="starcard"></section>
   <div class="filter">
     <label><input type="checkbox" id="remain"> 남은 경주만 보기</label>
     <span id="cnt"></span>
@@ -294,6 +336,7 @@
   <b>1번 칸 = 1착 후보 A, 2번 칸 = 1착 후보 B</b>입니다(12-16 실전 복기: 1착의 82%가 1·2번 칸에서 나왔습니다). A가 2·3착으로 밀려도 A를 빼지 말고 B의 역전 1착을 함께 잡습니다.<br>
   <b>모터 연대율·보트 연대율이 둘 다 경주 2위 이내</b>인 선수는 득점이 낮아도 4두에서 빼지 않았습니다. 4두 밖이면 <b>5번째 보충</b>으로 표시합니다.<br>
   <b>A형(축 밀림 주의)</b> = A의 모터·보트가 모두 3위 이하 · <b>B형(2착 폭탄 주의)</b> = 득점 4위 이하인데 모터·보트 둘 다 2위 이내 — 둘 다 '한 명 더 사는' 방향입니다.<br>
+  <b>★ 배당·변수</b> = A형·B형처럼 <b>배당이 커질 수 있는 판</b>에 붙는 빨간 별표입니다(★★: A형+B형 동시). 배당률 자체가 아니라 변수 표시이고, 위의 확률과 같은 모델 추정입니다.<br>
   코스는 직전 12-16 실측(3착 내) 1코스 59%·2코스 47%·3코스 71%·4코스 47%·5코스 53%·6코스 24%(6코스 1착 0/17)로 갱신했습니다.<br>
   확률은 출주표 지표로 계산한 <b>모델 추정치</b>이며 배당률이 아닙니다. 결과가 들어오면 맞힌 번호에 불이 들어옵니다.
 </div>
@@ -361,6 +404,65 @@ function bigBadge(n, r, role, lead, hit){
     + '</div>';
 }
 
+/* ───────── ★ 배당·변수 (고배당 노림) ───────── */
+function starRace(r){ return !!(r.tagA||r.tagB); }
+function starLv(r){ return (r.tagA&&r.tagB)?2:1; }
+function starInfo(r){
+  const ax=byNo(r)[r.axis]||{}, lines=[], bn=[];
+  let title;
+  if(r.tagA&&r.tagB) title='★ 배당 변수 — A형 축 밀림 + B형 2착 폭탄';
+  else if(r.tagA) title='★ 배당 변수 — A형 축 밀림';
+  else title='★ 배당 변수 — B형 2착 폭탄';
+  if(r.tagA){
+    lines.push('1착 후보 A <b>'+r.axis+'번 '+ax.name+'</b> — 모터 2연 '+ax.motor_rank+'위·보트 '+ax.boat_rank+
+      '위라 장비가 아래쪽입니다. A가 2·3착으로 밀리면 인기 조합이 통째로 흔들리는 판.');
+  }
+  if(r.tagB){
+    (r.bonus||[]).forEach(x=>{
+      bn.push(x.no+'번 '+x.name);
+      lines.push((x.pos==='out'?'4두 밖 5번째 — ':'2착 폭탄 ')+'<b>'+x.no+'번 '+x.name+'</b> — 모터 2연 '+x.motor_rank+
+        '위·보트 '+x.boat_rank+'위(연대 '+Math.round(x.boat_yeon)+'%)·득점 '+x.score_rank+'위. '+
+        (x.pos==='out'?'득점은 낮아도 장비가 위라 한 명 더 삽니다.':'득점은 낮아도 장비가 위라 2착에 반드시 넣습니다.'));
+    });
+  }
+  if(starLv(r)===2) lines.push('<b>A형+B형 동시</b> — 오늘 가장 크게 터질 수 있는 판입니다.');
+  const bet = starLv(r)===2 ? '쌍복승은 5두 10쌍으로 넓히고 삼복승 4구멍은 그대로 — 한 명 더 사는 방향'
+    : (r.tagA ? 'A를 빼지 말고 B와 함께 — 두 명 다 들고 가는 방향'
+              : '쌍복승 4두 6쌍에 '+bn.join(' · ')+' — 2착 고정, 2착 배당이 커지는 판');
+  return {lv:starLv(r), title, lines, bet};
+}
+function starBlock(r){
+  const s=starInfo(r);
+  if(!s) return '';
+  return '<div class="starbox'+(s.lv===2?' hot':'')+'">'
+    +'<div class="stitle">'+s.title+'</div>'
+    +s.lines.map(t=>'<div class="srow">'+t+'</div>').join('')
+    +'<div class="sbet">★ '+s.bet+'</div></div>';
+}
+function renderStarCard(){
+  const el=document.getElementById('starcard');
+  const list=DATA.races.filter(starRace);
+  if(!list.length){ el.innerHTML='<h2>★ 오늘의 배당·변수 경주 <span>오늘은 없음 — 축이 단단한 판</span></h2>'; return; }
+  const hot=list.filter(r=>starLv(r)===2);
+  el.innerHTML='<h2>★ 오늘의 배당·변수 경주 <span>고배당 노림 '+list.length+'경주</span></h2>'
+    +'<div class="stars">'+list.map(r=>'<button class="starchip'+(starLv(r)===2?' hot':'')+'" type="button" data-go="'+r.no+'">'+(starLv(r)===2?'★★ ':'★ ')+'<b>'+r.no+'R</b><small>'+r.time+'</small></button>').join('')+'</div>'
+    +'<div class="snote">'+(hot.length?'가장 큰 판은 <b>'+hot.map(r=>r.no+'R').join(' · ')+'</b>(A형+B형 동시). ':'')+
+      '경주 번호를 누르면 그 경주가 바로 펼쳐집니다. ★는 배당이 커질 수 있는 판이라는 표시이고 배당률 자체는 아닙니다.</div>';
+  [...el.querySelectorAll('.starchip')].forEach(b=>{
+    b.onclick=()=>{
+      const no=b.dataset.go;
+      if(starOnly){ starOnly=false; syncStarBar(); render(); }
+      const card=document.querySelector('.race[data-no="'+no+'"]');
+      if(card){ card.open=true; card.scrollIntoView({behavior:'smooth',block:'start'}); }
+    };
+  });
+}
+function syncStarBar(){
+  const n=DATA.races.filter(starRace).length;
+  const b=document.getElementById('starfilter');
+  b.innerHTML='★ 배당·변수만 보기 <b>'+n+'</b>'+(starOnly?' <small>한 번 더 누르면 전체</small>':'');
+  b.classList.toggle('on',starOnly);
+}
 function bonusBlock(r){
   if(!r.bonus||!r.bonus.length) return '';
   const m=byNo(r);
@@ -425,19 +527,19 @@ function raceCard(r){
   const all=r.pairs.slice(0,10).map(p=>'<span class="pill">'+p.a+'–'+p.b+' <b>'+pct(p.p)+'</b></span>').join('');
   const done=hit?'<span class="done">결과</span>':'';
 
-  return '<details class="race'+(hit?' confirmed':'')+'" data-time="'+r.time+'">'
+  return '<details class="race'+(starRace(r)?' star'+(starLv(r)===2?' hot':''):'')+(hit?' confirmed':'')+'" data-time="'+r.time+'" data-no="'+r.no+'">'
     +'<summary>'
       +'<span class="time digital">'+r.time+'</span>'
       +'<span class="vtag v-'+r.venue+'">'+r.venue+'</span>'
       +'<span class="rno digital">'+r.no+'R</span>'
       +'<span class="grade">'+r.grade+'</span><span class="dist">'+r.dist.replace('m','')+'</span>'
-      +(r.tagA?'<span class="warn-tag">A형 축밀림</span>':'')
-      +(r.tagB?'<span class="warn-tag tb">B형 2착폭탄</span>':'')+done
+      +(starRace(r)?'<span class="star-badge'+(starLv(r)===2?' hot':'')+'">'+(starLv(r)===2?'★★ 배당':'★ 배당')+'</span>':'')+done
       +'<span class="minis">'+r.top4.map((n,i)=>mini(n,i===0)).join('')+'</span>'
       +'<span class="chev">▼</span>'
     +'</summary>'
     +'<div class="body">'
       +resultBlock
+      +starBlock(r)
       +'<div class="lab">4두 전광판 <span class="hint">'+(r.strong?'A 압도 — A·B 병기':'1착 후보 A·B + 모터·보트 상위 + 연계')+'</span>'
         +(r.strong?'<span class="sb">삼복 4구멍</span>':'')+'</div>'
       +'<div class="billboard">'+board+'</div>'
@@ -468,7 +570,9 @@ function pickCard(r){
 }
 
 let currentTab='전체';
+let starOnly=false;
 function filterRaces(r){
+  if(starOnly && !starRace(r)) return false;
   if(currentTab==='전체') return true;
   return r.dist===currentTab;
 }
@@ -482,7 +586,7 @@ function render(){
   cards.forEach(c=>{ if(toMin(c.dataset.time)+3<now) c.classList.add('past'); });
   const up=cards.filter(c=>toMin(c.dataset.time)+3>=now).sort((a,b)=>toMin(a.dataset.time)-toMin(b.dataset.time));
   if(up.length) up[0].classList.add('next');
-  document.getElementById('cnt').textContent=cards.length+'경주';
+  document.getElementById('cnt').textContent=cards.length+'경주'+(starOnly?' · ★ 배당·변수':'');
   renderHits();
 }
 function renderHits(){
@@ -533,9 +637,11 @@ async function loadResults(){
     +'<span>· 1200m <b>'+DATA.races.filter(r=>r.dist==='1200m').length+'</b></span>'
     +'<span>· 1535m <b>'+DATA.races.filter(r=>r.dist==='1535m').length+'</b></span>'
     +'<span>· 첫 <b>'+DATA.races[0].time+'</b></span><span>· 끝 <b>'+DATA.races[DATA.races.length-1].time+'</b></span>'
-    +'<span>· A형 <b>'+DATA.races.filter(r=>r.tagA).length+'</b>R</span><span>· B형 <b>'+DATA.races.filter(r=>r.tagB).length+'</b>R</span>';
+    +'<span>· A형 <b>'+DATA.races.filter(r=>r.tagA).length+'</b>R</span><span>· B형 <b>'+DATA.races.filter(r=>r.tagB).length+'</b>R</span>'
+    +'<span>· <b style="color:#FCA5A5">★ 배당 '+DATA.races.filter(starRace).length+'</b>R</span>';
   document.getElementById('subtitle').textContent=DATA.venue+' 경정 · '+DATA.meet+' · '+DATA.date+' ('+DATA.weekday+')';
-  renderTabs(); renderPicks(); render(); tick(); setInterval(tick,10000);
+  renderTabs(); syncStarBar(); renderStarCard(); renderPicks(); render(); tick(); setInterval(tick,10000);
+  document.getElementById('starfilter').onclick=()=>{ starOnly=!starOnly; syncStarBar(); render(); };
   document.getElementById('remain').onchange=render;
   const ex=[];
   DATA.races.forEach(r=>(r.excl||[]).forEach(e=>ex.push(r.no+'R '+e.no+'번 '+e.name+'('+e.reason+')')));
