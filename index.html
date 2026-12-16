@@ -463,18 +463,6 @@ function syncStarBar(){
   b.innerHTML='★ 배당·변수만 보기 <b>'+n+'</b>'+(starOnly?' <small>한 번 더 누르면 전체</small>':'');
   b.classList.toggle('on',starOnly);
 }
-function bonusBlock(r){
-  if(!r.bonus||!r.bonus.length) return '';
-  const m=byNo(r);
-  return r.bonus.map(b=>{
-    const out=b.pos==='out';
-    return '<div class="bonus'+(out?' out':'')+'">'
-      +(out?'5️⃣ 5번째 보충 (B형) ':'B형 2착 폭탄 ')+'<b>'+b.no+'번 '+b.name+'</b>'
-      +' — 모터 2연 '+b.motor_rank+'위·보트 연대 '+b.boat_rank+'위('+Math.round(b.boat_yeon)+'%)·득점 '+b.score_rank+'위. '
-      +(out?'4두 밖이지만 빼지 말고 한 명 더 — 쌍복승 5두 10쌍':'4두에 넣었습니다 — 2착에 반드시 포함')
-      +'</div>';
-  }).join('');
-}
 function changesBlock(r){
   if(!r.changes||!r.changes.length) return '';
   return '<div class="chg">🔄 <b>출주 변경</b> — '+r.changes.join(' · ')+'</div>';
@@ -543,7 +531,6 @@ function raceCard(r){
       +'<div class="lab">4두 전광판 <span class="hint">'+(r.strong?'A 압도 — A·B 병기':'1착 후보 A·B + 모터·보트 상위 + 연계')+'</span>'
         +(r.strong?'<span class="sb">삼복 4구멍</span>':'')+'</div>'
       +'<div class="billboard">'+board+'</div>'
-      +bonusBlock(r)
       +changesBlock(r)
       +'<div class="line"><span class="k">쌍복승 2두 · 6쌍</span>'+pairs+'</div>'
       +'<div class="line"><span class="k">'+(r.strong?'삼복승 4구멍':'삼복승 3두')+'</span>'+tri+'</div>'
