@@ -515,6 +515,7 @@ async function loadResults(){
 const INST_URL='https://a90915719-hue.github.io/ai-signal-keirin/';
 const INST_INTENT='intent://a90915719-hue.github.io/ai-signal-keirin/#Intent;scheme=https;package=com.android.chrome;end';
 let deferredPrompt=null;
+let promptUsed=false;
 const instBtn=document.getElementById('instbtn');
 const instSheet=document.getElementById('instsheet');
 const instMask=document.getElementById('instmask');
@@ -565,12 +566,11 @@ function instBodyHTML(){
 function instClose(){ instSheet.classList.remove('show'); instMask.classList.remove('show'); }
 async function instPrompt(){
   const dp=deferredPrompt;
-  deferredPrompt=null;               // 설치 창은 한 번만 — 두 번째 누름은 안내 시트로
+  deferredPrompt=null;
   try{ dp.prompt(); await dp.userChoice; }catch(_){}
-  instClose();
 }
 instBtn.addEventListener('click',()=>{
-  if(deferredPrompt){ instPrompt(); return; }
+  if(deferredPrompt&&!promptUsed){ promptUsed=true; instPrompt(); return; }
   instBody.innerHTML=instBodyHTML();
   instSheet.classList.add('show'); instMask.classList.add('show');
 });
