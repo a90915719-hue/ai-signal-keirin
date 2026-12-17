@@ -146,9 +146,9 @@
     border:1px solid #7F1D1D;border-radius:16px;padding:12px 13px 13px;box-shadow:0 0 22px rgba(239,68,68,.18)}
   .starcard h2{font-size:13px;font-weight:900;color:#FCA5A5;letter-spacing:-.2px}
   .starcard h2 span{font-size:11px;color:#FECACA;font-weight:700;margin-left:6px}
-  .stars{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-  .starchip{font-family:inherit;font-size:12.5px;font-weight:900;color:#FEE2E2;background:#2A1220;
-    border:1px solid #B91C1C;border-radius:11px;padding:6px 9px;display:flex;flex-direction:column;gap:1px;align-items:flex-start}
+  .stars{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .starchip{font-family:inherit;font-size:12px;font-weight:900;color:#FEE2E2;background:#2A1220;
+    border:1px solid #B91C1C;border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;gap:1px;align-items:flex-start;text-align:left;line-height:1.3}
   .starchip b{font-family:'Chakra Petch',monospace;font-size:14px;color:#FCA5A5}
   .starchip small{font-size:9.5px;color:#FCA5A5;opacity:.85;font-weight:700}
   .starnote{font-size:10.5px;color:#FCA5A5;opacity:.9;margin-top:8px;line-height:1.5}
@@ -272,10 +272,15 @@ function raceCard(r){
     '<span class="pair">'+p.a+'–'+p.b+' <b>'+pct(p.p)+'</b></span>'
   ).join('');
 
-  const starBox = isStar(r)
-    ? '<div class="starbox"><div class="st">★ 배당·변수 — '+r.star_tags+'</div>'
-      + '<div class="sx">'+r.guide+'</div></div>'
-    : '';
+  let starBox = '';
+  if(isStar(r)){
+    const ax2 = byNo(r)[r.axis], s2b = byNo(r)[r.slot2];
+    let l = '<div class="st">★ 배당·변수 — '+r.star_tags+'</div>';
+    l += '<div class="sx">축 <b>'+ax2.no+'번 '+ax2.name+'</b> 1착 '+pct(ax2.p1)+' · 3착 쪽 <b>'+s2b.no+'번 '+s2b.name+'</b>(삼연 '+s2b.tri.toFixed(0)+'%·득점 '+s2b.score_v.toFixed(1)+')</div>';
+    if(r.tri60===0) l += '<div class="sx">삼연대율 60% 이상이 한 명도 없는 판 — 1착부터 배당이 붙습니다.</div>';
+    else if(r.gap12<1.5) l += '<div class="sx">1·2위 득점차 '+r.gap12.toFixed(2)+' — 상위 전력이 붙어 인기 조합이 흔들립니다.</div>';
+    starBox = '<div class="starbox">'+l+'</div>';
+  }
 
   return '<details class="race'+(isStar(r)?' starred':'')+'" data-venue="'+r.venue+'" data-time="'+r.time+'" data-star="'+(isStar(r)?'1':'0')+'">'
     + '<summary>'
