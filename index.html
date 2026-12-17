@@ -3,827 +3,427 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>경륜·경정 AI 신호등</title>
+<title>🚴 경륜 AI 신호등 · 삼복 4구멍 보드</title>
 <meta name="theme-color" content="#070B14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="AI신호등 경정">
+<meta name="apple-mobile-web-app-title" content="경륜신호등">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700;900&family=Pretendard:wght@500;700;800;900&display=swap">
 <style>
   :root{
-    --bg:#070B14; --panel:#0F1830; --border:#23355E;
+    --bg:#070B14; --panel:#0F1830; --panel2:#0B1223; --border:#23355E;
     --gold:#F59E0B; --gold-l:#FDE68A; --green:#10B981; --cyan:#22D3EE; --red:#EF4444;
     --text:#F8FAFC; --sub:#94A3B8; --dim:#64748B;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
-  body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  body{
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
     background:radial-gradient(ellipse at 50% -10%,#1E294B 0%,#0A1020 55%,#03060D 100%);
-    background-attachment:fixed;color:var(--text);min-height:100vh;padding-bottom:74px;font-size:16px;line-height:1.45}
+    background-attachment:fixed; color:var(--text); min-height:100vh; padding-bottom:40px;
+    font-size:16px; line-height:1.45;
+  }
   .digital{font-family:'Chakra Petch',monospace;letter-spacing:.5px}
 
-  .topbar{position:sticky;top:0;z-index:60}
-  header{background:linear-gradient(180deg,#162444 0%,#0D162C 100%);border-bottom:2px solid var(--gold);
-    box-shadow:0 8px 30px rgba(0,0,0,.85);padding:9px 12px 7px}
+  /* ── 헤더 ── */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:linear-gradient(180deg,#162444 0%,#0D162C 100%);
+    border-bottom:2px solid var(--gold);
+    box-shadow:0 8px 30px rgba(0,0,0,.85);
+    padding:10px 12px 8px;
+  }
   .hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .brand{display:flex;align-items:center;gap:9px;min-width:0}
-  .logo{font-size:25px;line-height:1;filter:drop-shadow(0 0 8px rgba(245,158,11,.55))}
-  .t1{font-size:18.5px;font-weight:900;letter-spacing:-.4px;white-space:nowrap}
+  .logo{font-size:26px;line-height:1;filter:drop-shadow(0 0 8px rgba(245,158,11,.55))}
+  .t1{font-size:19px;font-weight:900;letter-spacing:-.4px;white-space:nowrap}
   .t1 em{font-style:normal;color:var(--gold)}
-  .t2{font-size:11px;color:var(--sub);font-weight:700;margin-top:1px;white-space:nowrap}
+  .t2{font-size:11.5px;color:var(--sub);font-weight:700;margin-top:1px;white-space:nowrap}
   .clock{font-size:13px;font-weight:800;color:var(--gold-l);background:rgba(245,158,11,.12);
     border:1px solid rgba(245,158,11,.35);border-radius:9px;padding:5px 8px;white-space:nowrap}
-  .hsum{margin-top:6px;font-size:11px;color:var(--sub);font-weight:600;display:flex;gap:5px;flex-wrap:wrap}
+  .hsum{margin-top:7px;font-size:11.5px;color:var(--sub);font-weight:600;
+    display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .hsum b{color:#CBD5E1}
-  .hsum .hitcount{color:#0B1220;background:linear-gradient(135deg,#FDE68A,#F59E0B);border-radius:6px;padding:1px 6px;font-weight:900}
 
-  nav{display:flex;justify-content:center;gap:6px;padding:7px 10px;
-    background:rgba(7,11,20,.95);backdrop-filter:blur(10px);border-bottom:1px solid #16233E;overflow-x:auto}
-  nav button{flex:1 1 0;max-width:150px;font-family:inherit;font-size:13px;font-weight:800;color:#94A3B8;
-    background:#101A2F;border:1px solid #22314F;border-radius:11px;padding:7px 10px;white-space:nowrap}
+  /* ── 탭 ── */
+  nav{position:sticky;top:0;z-index:40;display:flex;gap:6px;padding:8px 10px;
+    background:rgba(7,11,20,.94);backdrop-filter:blur(10px);border-bottom:1px solid #16233E;overflow-x:auto}
+  nav button{flex:1 0 auto;font-family:inherit;font-size:13.5px;font-weight:800;color:#94A3B8;
+    background:#101A2F;border:1px solid #22314F;border-radius:11px;padding:8px 13px;white-space:nowrap}
   nav button.on{color:#0B1220;background:linear-gradient(135deg,#FBBF24,#F59E0B);border-color:#F59E0B;
     box-shadow:0 0 14px rgba(245,158,11,.5)}
-  nav button small{font-weight:800;opacity:.75;margin-left:2px;font-size:10.5px}
+  nav button small{font-weight:800;opacity:.75;margin-left:3px;font-size:11px}
 
-  main{max-width:640px;margin:0 auto;padding-bottom:18px}
+  main{max-width:620px;margin:0 auto;padding:0 0 20px}
 
-  .picks{margin:11px 10px 2px;background:linear-gradient(160deg,#1A2547,#0D1730);
-    border:1px solid #3A4C7A;border-radius:16px;padding:11px 12px 12px;box-shadow:0 0 22px rgba(59,130,246,.12)}
-  .picks h2{font-size:13px;font-weight:900;color:var(--gold-l);display:flex;align-items:center;gap:6px}
-  .picks h2 span{font-size:10.5px;color:var(--sub);font-weight:700}
-  .pick{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #21304F;margin-top:6px}
-  .pick:first-of-type{border-top:0;margin-top:4px}
-  .pick .pt{font-size:14px;font-weight:900;color:#DBEAFE;min-width:46px}
-  .pick .pv{font-size:11.5px;color:var(--sub);font-weight:700;min-width:46px}
-  .pick .pc{display:flex;gap:4px}
-  .pick .pp{margin-left:auto;font-size:14.5px;font-weight:900;color:var(--gold-l);white-space:nowrap}
+  /* ── 오늘의 승부 ── */
+  .picks{margin:12px 10px 4px;background:linear-gradient(160deg,#1A2547,#0D1730);
+    border:1px solid #3A4C7A;border-radius:16px;padding:12px 13px 13px;box-shadow:0 0 22px rgba(59,130,246,.12)}
+  .picks h2{font-size:13px;font-weight:900;color:var(--gold-l);letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+  .picks h2 span{font-size:11px;color:var(--sub);font-weight:700}
+  .pick{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid #21304F;margin-top:8px}
+  .pick:first-of-type{border-top:0;margin-top:6px}
+  .pick .pt{font-size:14px;font-weight:900;color:#DBEAFE;min-width:48px}
+  .pick .pv{font-size:12px;color:var(--sub);font-weight:700;min-width:52px}
+  .pick .pc{display:flex;gap:5px;align-items:center}
+  .pick .pp{margin-left:auto;font-size:15px;font-weight:900;color:var(--gold-l);white-space:nowrap}
 
-  .filter{display:flex;align-items:center;justify-content:space-between;margin:12px 12px 4px;font-size:12px;color:var(--sub);font-weight:700}
+  .filter{display:flex;align-items:center;justify-content:space-between;margin:14px 12px 6px;font-size:12.5px;color:var(--sub);font-weight:700}
   .filter label{display:flex;align-items:center;gap:7px}
   .filter input{width:18px;height:18px;accent-color:#F59E0B}
 
-  .race{margin:9px 10px;background:linear-gradient(180deg,#101B34,#0A1120);border:1px solid #24365C;border-radius:15px;overflow:hidden}
-  .race.past{opacity:.52}
-  .race.next{border-color:var(--gold);box-shadow:0 0 18px rgba(245,158,11,.3)}
-  .race.confirmed{border-color:#3F6212}
-  .race>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 11px;white-space:nowrap;
-    border-bottom:1px solid #1B2A4A;background:rgba(255,255,255,.02);flex-wrap:nowrap}
+  /* ── 경주 카드 ── */
+  .race{margin:10px;background:linear-gradient(180deg,#101B34,#0A1120);
+    border:1px solid #24365C;border-radius:15px;overflow:hidden}
+  .race.past{opacity:.42}
+  .race.next{border-color:var(--gold);box-shadow:0 0 18px rgba(245,158,11,.28)}
+  .race.starred{border-color:#7F1D1D;box-shadow:0 0 14px rgba(239,68,68,.16)}
+  .race.next.starred{border-color:var(--gold)}
+  .race>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;
+    padding:11px 12px;border-bottom:1px solid #1B2A4A;background:rgba(255,255,255,.02)}
   .race>summary::-webkit-details-marker{display:none}
-  .time{font-family:'Chakra Petch',monospace;font-weight:900;font-size:14.5px;
-    background:linear-gradient(135deg,#1E3A8A,#3B82F6);border:1px solid #60A5FA;border-radius:8px;padding:3px 7px;color:#fff}
-  .vtag{font-size:11px;font-weight:900;border-radius:6px;padding:2px 6px}
-  .v-미사리{color:#FDE68A;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45)}
+  .time{font-family:'Chakra Petch',monospace;font-weight:900;font-size:15px;
+    background:linear-gradient(135deg,#1E3A8A,#3B82F6);border:1px solid #60A5FA;
+    border-radius:9px;padding:4px 8px;color:#fff}
+  .vtag{font-size:12px;font-weight:900;border-radius:7px;padding:3px 7px}
   .v-광명{color:#FDE68A;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45)}
   .v-부산{color:#BAE6FD;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45)}
   .v-창원{color:#A7F3D0;background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.45)}
-  .rno{font-family:'Chakra Petch',monospace;font-weight:900;font-size:15px;color:#E2E8F0}
-  .grade{font-size:10.5px;font-weight:800;color:#CBD5E1;background:#1B2740;border-radius:5px;padding:2px 5px}
-  .dist{font-size:10px;font-weight:900;color:#C7D2FE;background:#1E293B;border:1px solid #3730A3;border-radius:5px;padding:1px 5px;font-family:'Chakra Petch',monospace}
-  .warn-tag{font-size:10px;font-weight:900;color:#FECACA;background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.5);border-radius:5px;padding:1px 5px}
-  .alertbar{margin:8px 12px 0;padding:8px 11px;border-radius:9px;font-size:12px;line-height:1.5;
-    color:#FEE2E2;background:rgba(239,68,68,.13);border:1px solid rgba(239,68,68,.45);font-weight:600}
-  .alertbar b{color:#FCA5A5}
-  .excl-tag{font-size:9.5px;font-weight:900;color:#FCA5A5;border:1px solid rgba(239,68,68,.5);border-radius:4px;padding:0 4px;margin-left:4px}
-  .nrun{font-size:10px;font-weight:700;color:var(--dim)}
-  .minis{margin-left:auto;display:flex;gap:4px;flex:0 0 auto}
-  .race>summary>*{flex:0 0 auto}
-  .mini{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-    font-family:'Chakra Petch',monospace;font-weight:900;font-size:14px;border:1.5px solid rgba(255,255,255,.3)}
-  .mini.axis{box-shadow:0 0 0 2px #F59E0B,0 0 10px rgba(245,158,11,.7)}
-  .chev{color:var(--dim);font-size:10px;transition:transform .2s}
+  .rno{font-family:'Chakra Petch',monospace;font-weight:900;font-size:16px;color:#E2E8F0}
+  .grade{font-size:11.5px;font-weight:800;color:#CBD5E1;background:#1B2740;border-radius:6px;padding:2px 6px}
+  .nrun{font-size:11px;font-weight:700;color:var(--dim)}
+  .chev{margin-left:auto;color:var(--dim);font-size:12px;transition:transform .2s}
   .race[open] .chev{transform:rotate(180deg)}
   .race.next .time{background:linear-gradient(135deg,#B45309,#F59E0B);border-color:#FDE68A;color:#1A1200}
-  .done{font-size:10px;font-weight:900;color:#BBF7D0;border:1px solid rgba(16,185,129,.55);
-    background:rgba(16,185,129,.14);border-radius:5px;padding:1px 5px}
 
-  .body{padding:10px 12px 12px}
-  .lab{font-size:11px;font-weight:900;color:var(--sub);margin:0 0 6px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-  .lab .hint{font-weight:600;color:var(--dim);font-size:10px}
-  .lab .sb{font-weight:900;color:#0B1220;background:linear-gradient(135deg,#FDE68A,#F59E0B);border-radius:5px;padding:1px 6px;font-size:10px}
+  .body{padding:11px 12px 13px}
+  .lab{font-size:11.5px;font-weight:900;color:var(--sub);letter-spacing:.2px;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+  .lab .hint{font-weight:600;color:var(--dim);font-size:10.5px}
+  .chips{display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap}
+  .ch{display:flex;flex-direction:column;align-items:center;gap:2px;width:47px}
+  .ch .num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    font-family:'Chakra Petch',monospace;font-size:21px;font-weight:900;border:2px solid rgba(255,255,255,.28)}
+  .ch .nm{font-size:9.5px;color:#CBD5E1;font-weight:700;white-space:nowrap;overflow:hidden;max-width:47px;text-overflow:ellipsis}
+  .ch .pct{font-size:10.5px;font-weight:900;color:var(--cyan);font-family:'Chakra Petch',monospace}
+  .ch.lead .num{box-shadow:0 0 0 3px rgba(245,158,11,.55),0 0 16px rgba(245,158,11,.5)}
 
-  .billboard{display:flex;gap:6px;justify-content:space-between;margin:2px 0 4px}
-  .big{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
-  .big .num{position:relative;width:100%;max-width:66px;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;
-    font-family:'Chakra Petch',monospace;font-size:clamp(22px,7vw,32px);font-weight:900;
-    border:2.5px solid rgba(255,255,255,.32);box-shadow:inset 0 -3px 10px rgba(0,0,0,.45)}
-  .big.lead .num{box-shadow:0 0 0 3px rgba(245,158,11,.6),0 0 20px rgba(245,158,11,.5),inset 0 -3px 10px rgba(0,0,0,.45)}
-  .big .nm{font-size:10.5px;font-weight:800;color:#CBD5E1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .big .rl{font-size:9px;font-weight:900;border-radius:5px;padding:1px 5px}
-  .big .pc{font-family:'Chakra Petch',monospace;font-size:11px;font-weight:900;color:var(--cyan)}
-  .big .medal{position:absolute;top:-9px;right:-7px;font-size:17px;line-height:1;filter:drop-shadow(0 0 6px rgba(0,0,0,.8))}
-  .rl-A{color:#1A1200;background:linear-gradient(135deg,#FDE68A,#F59E0B)}
-  .rl-B{color:#04212B;background:linear-gradient(135deg,#A5F3FC,#22D3EE)}
-  .rl-2착{color:#0B1220;background:linear-gradient(135deg,#E2E8F0,#94A3B8)}
-  .warn-tag.tb{color:#FDE68A;background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.55)}
-  .bonus{margin:6px 0 8px;padding:7px 10px;border-radius:9px;font-size:11.5px;font-weight:700;line-height:1.55;
-    color:#FDE68A;background:rgba(245,158,11,.10);border:1px dashed rgba(245,158,11,.55)}
-  .bonus b{color:#FFF7E6}
-  .bonus.out{color:#FECACA;background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.5)}
-  .chg{margin:6px 0 0;padding:7px 10px;border-radius:9px;font-size:11px;font-weight:700;line-height:1.55;
-    color:#BFDBFE;background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.4)}
-  .chg b{color:#DBEAFE}
+  .pairs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .pair{font-size:13.5px;font-weight:800;color:#DBEAFE;background:#152340;border:1px solid #2C4068;
+    border-radius:999px;padding:5px 11px;font-family:'Chakra Petch',monospace}
+  .pair b{color:var(--cyan)}
+  .pair.best{color:#1A1200;background:linear-gradient(135deg,#FDE68A,#F59E0B);border-color:#FDE68A;
+    box-shadow:0 0 16px rgba(245,158,11,.55)}
+  .pair.best b{color:#7C2D12}
 
-  /* ── ★ 배당·변수 (고배당 노림) ── */
-  .topbar{background:linear-gradient(180deg,#0D162C 0%,#0A1020 100%)}
-  .star-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:900;color:#fff;line-height:1.45;
-    background:linear-gradient(135deg,#EF4444,#B91C1C);border:1.5px solid #FCA5A5;border-radius:6px;padding:1px 6px;
-    white-space:nowrap;letter-spacing:-.2px;box-shadow:0 0 10px rgba(239,68,68,.7)}
-  .star-badge.hot{background:linear-gradient(135deg,#FF4757,#C81E1E);border-color:#FFF;animation:starpulse 1.5s infinite}
-  @keyframes starpulse{0%,100%{box-shadow:0 0 8px rgba(239,68,68,.7)}50%{box-shadow:0 0 20px rgba(255,71,87,1)}}
-  .race.star{border-color:rgba(239,68,68,.5)}
-  .race.star>summary{background:linear-gradient(90deg,rgba(239,68,68,.20),rgba(255,255,255,.02) 62%)}
-  .race.star.hot{border-color:#FF4757;box-shadow:0 0 16px rgba(255,71,87,.35)}
-  .race.next.star,.race.next.star.hot{border-color:var(--gold);box-shadow:0 0 18px rgba(245,158,11,.35)}
-  .starbar{margin:10px 10px 0}
-  .starfilter{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;font-family:inherit;
-    font-size:13px;font-weight:900;color:#FEE2E2;background:rgba(239,68,68,.14);border:1.5px solid rgba(239,68,68,.6);
-    border-radius:12px;padding:9px 10px;letter-spacing:-.2px}
-  .starfilter b{font-family:'Chakra Petch',monospace;font-size:14.5px;margin-left:1px}
-  .starfilter small{font-size:10.5px;font-weight:800;opacity:.85}
-  .starfilter.on{color:#fff;background:linear-gradient(135deg,#FF4757,#C81E1E);border-color:#FCA5A5;
-    box-shadow:0 0 16px rgba(239,68,68,.55)}
-  .starcard{margin:11px 10px 0;padding:10px 11px 11px;border-radius:15px;
-    background:linear-gradient(160deg,rgba(239,68,68,.17),rgba(15,24,48,.92));border:1.5px solid rgba(239,68,68,.55)}
-  .starcard h2{font-size:13px;font-weight:900;color:#FECACA;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .starcard h2 span{font-size:10.5px;color:#FDA4AF;font-weight:700}
-  .stars{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
-  .starchip{font-family:inherit;font-size:11.5px;font-weight:900;color:#fff;background:rgba(239,68,68,.8);
-    border:1px solid #FCA5A5;border-radius:999px;padding:4px 9px;white-space:nowrap;box-shadow:0 0 8px rgba(239,68,68,.45)}
-  .starchip b{font-family:'Chakra Petch',monospace;margin-left:3px;font-size:12.5px}
-  .starchip small{font-weight:700;opacity:.85;margin-left:3px;font-size:10px}
-  .starchip.hot{background:linear-gradient(135deg,#FF4757,#C81E1E);border:2px solid #FFF;box-shadow:0 0 14px rgba(255,71,87,.9);animation:starpulse 1.6s infinite}
-  .starcard .snote{margin-top:8px;font-size:10.5px;font-weight:700;color:#FDA4AF;line-height:1.5}
-  .starcard .snote b{color:#FECACA}
-  .starbox{margin:2px 0 8px;padding:9px 11px;border-radius:11px;
-    background:linear-gradient(135deg,rgba(239,68,68,.22),rgba(239,68,68,.05));border:1.5px solid rgba(239,68,68,.7)}
-  .starbox.hot{border-color:#FF4757;box-shadow:0 0 18px rgba(255,71,87,.35);
-    background:linear-gradient(135deg,rgba(255,71,87,.3),rgba(239,68,68,.06))}
-  .starbox .stitle{font-size:12.5px;font-weight:900;color:#FECACA;letter-spacing:-.2px;line-height:1.4}
-  .starbox .srow{font-size:11.5px;font-weight:700;color:#FFE4E6;line-height:1.55;margin-top:4px}
-  .starbox .srow b{color:#fff}
-  .starbox .sbet{margin-top:6px;padding-top:5px;font-size:11px;font-weight:800;color:#FCA5A5;
-    border-top:1px dashed rgba(239,68,68,.45);line-height:1.5}
-  .rl-연계{color:#DBEAFE;background:#1E3A8A;border:1px solid #3B82F6}
-  .rl-변수{color:#E2E8F0;background:#334155;border:1px solid #475569}
+  .why{font-size:12.5px;line-height:1.55;color:#A9B8D4;background:rgba(255,255,255,.03);
+    border-left:3px solid #3B82F6;border-radius:0 8px 8px 0;padding:8px 10px;margin-bottom:4px}
 
-  /* ── 🎯 쌍승 추천 (12-17 7R~17R) ── */
-  .pairbanner{margin:9px 10px 0;padding:8px 11px;border-radius:11px;font-size:12px;font-weight:800;line-height:1.5;
-    color:#FEF3C7;background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(245,158,11,.06));border:1.5px solid rgba(245,158,11,.65)}
-  .pairbanner b{color:#FDE68A}
-  .race.pair>summary{flex-wrap:wrap;row-gap:5px;gap:4px}
-  .race.pair>summary .star-badge{font-size:9.5px;padding:1px 4px;letter-spacing:-.4px}
-  .race.pair>summary .pairline{flex:1 0 100%}
-  .pairline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:5px 8px;border-radius:8px;
-    background:linear-gradient(90deg,rgba(245,158,11,.24),rgba(245,158,11,.04));border:1px solid rgba(245,158,11,.6)}
-  .pairline .plt{font-size:10.5px;font-weight:900;color:#1A1200;background:linear-gradient(135deg,#FDE68A,#F59E0B);
-    border-radius:5px;padding:1px 5px;letter-spacing:-.3px;white-space:nowrap}
-  .pairline .plm{font-family:'Chakra Petch',monospace;font-size:15px;font-weight:900;color:#FDE68A;letter-spacing:.2px;white-space:nowrap}
-  .pairline .pls{font-family:'Chakra Petch',monospace;font-size:12.5px;font-weight:900;color:#E2E8F0;letter-spacing:.2px;white-space:nowrap}
-  .pairline .plx{font-size:10.5px;font-weight:900;color:#94A3B8;white-space:nowrap}
-  .pairbox{margin:2px 0 9px;padding:10px 11px 11px;border-radius:13px;
-    background:linear-gradient(160deg,rgba(245,158,11,.20),rgba(15,24,48,.94));border:2px solid #F59E0B;
-    box-shadow:0 0 18px rgba(245,158,11,.22)}
-  .pairbox .phead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .pairbox .ptitle{font-size:15.5px;font-weight:900;color:#FDE68A;letter-spacing:-.3px;white-space:nowrap}
-  .pairbox .pbadge{font-size:10.5px;font-weight:900;color:#0B1220;background:linear-gradient(135deg,#FDE68A,#F59E0B);
-    border-radius:6px;padding:2px 6px;white-space:nowrap}
-  .pairbox .pcount{margin-left:auto;font-size:10.5px;font-weight:800;color:#FCD34D;white-space:nowrap}
-  .prow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}
-  .prow .pk{flex:0 0 auto;font-size:10.5px;font-weight:900;min-width:52px;color:#0B1220;background:#FDE68A;
-    border-radius:5px;padding:2px 6px;text-align:center;white-space:nowrap}
-  .prow.sub .pk{background:#A5F3FC;color:#04212B}
-  .prow.bomb .pk{background:#FCA5A5;color:#3B0A0A}
-  .pcombo{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;background:#0B1428;
-    border:1.5px solid #F59E0B;white-space:nowrap}
-  .pcombo .pq{font-family:'Chakra Petch',monospace;font-size:16.5px;font-weight:900;color:#FDE68A;letter-spacing:.3px}
-  .pcombo .pn{font-size:10.5px;font-weight:800;color:#CBD5E1}
-  .pcombo .pp2{font-family:'Chakra Petch',monospace;font-size:12px;font-weight:900;color:#22D3EE}
-  .prow.sub .pcombo{border-color:#38BDF8}
-  .prow.sub .pcombo .pq{color:#A5F3FC}
-  .prow.bomb .pcombo{border-color:#EF4444}
-  .prow.bomb .pcombo .pq{color:#FCA5A5}
-  .pcombo.hit{background:linear-gradient(135deg,#FDE68A,#F59E0B);border-color:#fff;animation:pillHit 1.1s infinite}
-  .pcombo.hit .pq,.pcombo.hit .pn,.pcombo.hit .pp2{color:#1A1200}
-  .pnote{margin-top:8px;font-size:11.5px;line-height:1.55;color:#FDE68A;font-weight:700;
-    border-top:1px dashed rgba(245,158,11,.45);padding-top:6px}
+  .more{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;
+    font-size:12px;font-weight:800;color:var(--dim)}
 
-  @keyframes hitGlow{
-    0%,100%{box-shadow:0 0 0 3px #FDE68A,0 0 18px 6px rgba(245,158,11,.85),inset 0 0 14px rgba(255,255,255,.55)}
-    50%{box-shadow:0 0 0 4px #FFFFFF,0 0 30px 12px rgba(251,191,36,.95),inset 0 0 20px rgba(255,255,255,.85)}
-  }
-  @keyframes hitGlowSilver{
-    0%,100%{box-shadow:0 0 0 3px #E2E8F0,0 0 16px 5px rgba(203,213,225,.8),inset 0 0 12px rgba(255,255,255,.5)}
-    50%{box-shadow:0 0 0 4px #FFFFFF,0 0 26px 10px rgba(226,232,240,.9),inset 0 0 18px rgba(255,255,255,.8)}
-  }
-  @keyframes hitGlowBronze{
-    0%,100%{box-shadow:0 0 0 3px #FDBA74,0 0 16px 5px rgba(251,146,60,.8),inset 0 0 12px rgba(255,255,255,.45)}
-    50%{box-shadow:0 0 0 4px #FFF7ED,0 0 26px 10px rgba(251,146,60,.9),inset 0 0 18px rgba(255,255,255,.75)}
-  }
-  .big.hit1 .num{animation:hitGlow 1.05s ease-in-out infinite;border-color:#FDE68A}
-  .big.hit2 .num{animation:hitGlowSilver 1.15s ease-in-out infinite;border-color:#F1F5F9}
-  .big.hit3 .num{animation:hitGlowBronze 1.25s ease-in-out infinite;border-color:#FDBA74}
-  .big.win .num{filter:brightness(1.12)}
-
-  .line{display:flex;align-items:flex-start;gap:7px;margin-bottom:6px;flex-wrap:wrap}
-  .line .k{font-size:10.5px;font-weight:900;color:var(--dim);min-width:62px;padding-top:5px;letter-spacing:-.2px}
-  .pill{font-size:12.5px;font-weight:900;color:#DBEAFE;background:#152340;border:1px solid #2C4068;
-    border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums;letter-spacing:-.2px;white-space:nowrap}
-  .pill b{color:var(--cyan);margin-left:2px}
-  .pill.gold{color:#1A1200;background:linear-gradient(135deg,#FDE68A,#F59E0B);border-color:#FDE68A;
-    box-shadow:0 0 14px rgba(245,158,11,.5)}
-  .pill.gold b{color:#7C2D12}
-  .pill.tr{font-size:12px;padding:3px 9px}
-  @keyframes pillHit{0%,100%{box-shadow:0 0 10px rgba(245,158,11,.6)}50%{box-shadow:0 0 22px rgba(245,158,11,1)}}
-  .pill.hit{background:linear-gradient(135deg,#FDE68A,#F59E0B);color:#1A1200;border-color:#FFF;animation:pillHit 1.1s infinite}
-  .pill.hit b{color:#7C2D12}
-
-  .result{margin:4px 0 10px;border-radius:12px;padding:9px 11px;
-    background:linear-gradient(150deg,rgba(16,185,129,.16),rgba(16,185,129,.05));border:1px solid rgba(16,185,129,.45)}
-  .result .rlab{font-size:10.5px;font-weight:900;color:#6EE7B7;letter-spacing:.3px;margin-bottom:6px}
-  .pod{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:7px}
-  .pod .pd{display:flex;align-items:center;gap:5px;background:#0B1A14;border:1px solid rgba(16,185,129,.35);
-    border-radius:999px;padding:3px 9px 3px 4px}
-  .pod .pd i{font-style:normal;font-size:10px;font-weight:900;color:#6EE7B7}
-  .pod .pd b{font-family:'Chakra Petch',monospace;font-size:15px;color:#F8FAFC}
-  .pod .pd span{font-size:11px;color:#A7F3D0;font-weight:700}
-  .odds{font-size:11px;color:#A7F3D0;font-weight:700;line-height:1.6}
-  .odds b{font-family:'Chakra Petch',monospace;color:#FDE68A;font-size:12.5px}
-  .hitline{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap}
-  .hitbadge{font-size:11.5px;font-weight:900;color:#1A1200;background:linear-gradient(135deg,#FDE68A,#F59E0B);
-    border-radius:999px;padding:3px 10px;box-shadow:0 0 14px rgba(245,158,11,.65);animation:pillHit 1.1s infinite}
-  .missbadge{font-size:11px;font-weight:800;color:#FCA5A5;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);border-radius:999px;padding:3px 9px}
-
-  .why{font-size:12px;line-height:1.55;color:#A9B8D4;background:rgba(255,255,255,.03);
-    border-left:3px solid #3B82F6;border-radius:0 8px 8px 0;padding:7px 9px;margin:8px 0 2px}
-  .betbox{margin-top:8px;background:rgba(139,92,246,.09);border:1px solid rgba(139,92,246,.32);
-    border-radius:10px;padding:8px 10px;font-size:11.5px;color:#DDD6FE;line-height:1.55}
-  .betbox b{color:#C4B5FD}
-
-  .tw{overflow-x:auto;margin-top:10px}
-  table{width:100%;border-collapse:collapse;font-size:10.5px}
-  th,td{padding:4px 3px;text-align:center;border-bottom:1px solid #1A2742;white-space:nowrap}
-  th{color:var(--dim);font-weight:800;font-size:9.5px;background:#0D1830}
-  td.n{font-family:'Chakra Petch',monospace;font-weight:900;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:11px}
+  .tw{overflow-x:auto;margin:0 -4px}
+  th,td{padding:5px 4px;text-align:center;border-bottom:1px solid #1A2742;white-space:nowrap}
+  th{color:var(--dim);font-weight:800;font-size:10px;background:#0D1830;position:sticky;top:0}
+  td.n{font-family:'Chakra Petch',monospace;font-weight:900;font-size:13px}
   td.p{font-family:'Chakra Petch',monospace;font-weight:900;color:var(--cyan)}
-  td.nm{text-align:left;font-weight:800;color:#E2E8F0;font-size:11px}
-  tr.hi td{background:rgba(245,158,11,.08)}
-  tr.hitrow td{background:rgba(245,158,11,.22)}
-  .tag{font-size:9px;font-weight:800;border-radius:4px;padding:1px 4px;background:#1B2740;color:#CBD5E1}
-  .tag.warn{background:rgba(239,68,68,.18);color:#FCA5A5}
-  .allpairs{display:flex;gap:4px;flex-wrap:wrap;margin-top:9px}
-  .allpairs .pill{font-size:11px;padding:2px 7px;font-weight:700}
+  td.nm{text-align:left;font-weight:800;color:#E2E8F0;font-size:11.5px}
+  tr.hi td{background:rgba(245,158,11,.09)}
+  .tag{font-size:9.5px;font-weight:800;border-radius:4px;padding:1px 4px;background:#1B2740;color:#CBD5E1}
 
-  .note{font-size:10.5px;color:var(--dim);padding:14px 16px 8px;line-height:1.65;text-align:center}
+  .allpairs{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+  .allpairs .pair{font-size:11.5px;padding:3px 8px;font-weight:700}
+  .note{font-size:11px;color:var(--dim);padding:14px 16px 26px;line-height:1.6;text-align:center}
   .note b{color:#94A3B8}
-  footer{text-align:center;font-size:10px;color:#334155;padding:8px 16px 20px;line-height:1.7}
+  footer{text-align:center;font-size:10.5px;color:#334155;padding:10px 16px 26px;line-height:1.7}
 
-  @media (max-width:440px){
-    .race>summary{padding:8px 9px;gap:5px}
-    .race>summary .grade{display:none}
-    .minis{flex:0 0 auto}
-    .mini{width:23px;height:23px;font-size:12.5px}
-    .time{font-size:13.5px;padding:3px 6px}
-    .rno{font-size:14px}
-    .vtag{font-size:10px;padding:2px 5px}
-    .done{font-size:9px;padding:1px 4px}
-    .big .nm{font-size:9.5px}
-    .big .pc{font-size:10px}
-    .line .k{min-width:56px;font-size:10px}
-    .pill{font-size:11.5px;padding:4px 8px}
-    .pill.tr{font-size:11px}
-    .pairline .plm{font-size:13.5px}
-    .pairline .pls{font-size:11.5px}
-    .pairbox .ptitle{font-size:14.5px}
-    .pairbox .pcount{margin-left:0;flex-basis:100%}
-    .pcombo .pq{font-size:15px}
-    .pcombo .pn{font-size:10px}
-  }
-
-  /* 📲 1초 앱 설치 — 헤더에 늘 보이는 버튼 */
-  .instbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:600px;
-    margin:6px auto 0;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:-.2px;white-space:nowrap;
-    color:#101A2F;background:linear-gradient(135deg,#FDE68A 0%,#F59E0B 60%,#FBBF24 100%);
-    border:0;border-radius:10px;padding:9px 10px;cursor:pointer;
-    box-shadow:0 0 14px rgba(245,158,11,.45),inset 0 1px 0 rgba(255,255,255,.5)}
-  .instbtn:active{transform:translateY(1px)}
-  .instbtn .dot{width:7px;height:7px;border-radius:50%;background:#B91C1C;flex:0 0 auto;
-    animation:instpulse 1.9s infinite}
-  .instbtn .one{color:#7C2D12}
-  @keyframes instpulse{0%{box-shadow:0 0 0 0 rgba(185,28,28,.6)}70%{box-shadow:0 0 0 7px rgba(185,28,28,0)}100%{box-shadow:0 0 0 0 rgba(185,28,28,0)}}
-  .instbtn.done{background:linear-gradient(135deg,#A7F3D0,#10B981);box-shadow:none}
-  .instbtn.done .dot{display:none}
-  @media (display-mode:standalone),(display-mode:fullscreen),(display-mode:window-controls-overlay){
-    .instbtn{display:none!important}
-  }
-  /* 설치 안내 시트 */
-  .instmask{position:fixed;inset:0;z-index:120;display:none;background:rgba(3,6,13,.74)}
-  .instmask.show{display:block}
-  .instsheet{position:fixed;left:0;right:0;bottom:0;z-index:121;display:none;max-width:640px;margin:0 auto;
-    padding:15px 15px calc(16px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg,#17264A 0%,#0A1020 100%);border-top:2px solid var(--gold);
-    border-radius:18px 18px 0 0;box-shadow:0 -14px 44px rgba(0,0,0,.9)}
-  .instsheet.show{display:block;animation:instup .2s ease-out}
-  @keyframes instup{from{transform:translateY(26px);opacity:.35}to{transform:none;opacity:1}}
-  .instsheet h3{font-size:16px;font-weight:900;color:var(--gold-l);display:flex;align-items:center;gap:6px}
-  .instsheet .lead{font-size:13px;color:#CBD5E1;font-weight:700;line-height:1.6;margin-top:7px}
-  .instsheet .lead b{color:#FDE68A}
-  .instsheet .step{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#E2E8F0;font-weight:700;
-    line-height:1.5;padding:9px 0 0;margin-top:9px;border-top:1px solid #21304F}
-  .instsheet .step .n{flex:0 0 21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:12px;font-weight:900;color:#101A2F;background:linear-gradient(135deg,#FDE68A,#F59E0B)}
-  .instsheet .step b{color:#FDE68A}
-  .instsheet a.big{display:block;text-align:center;margin-top:13px;font-size:15.5px;font-weight:900;color:#101A2F;
-    background:linear-gradient(135deg,#FDE68A,#F59E0B);border-radius:13px;padding:13px 12px;text-decoration:none;
-    box-shadow:0 0 18px rgba(245,158,11,.5)}
-  .instsheet .url{margin-top:9px;font-size:11.5px;color:#94A3B8;font-weight:700;word-break:break-all;text-align:center;
-    background:#0B1428;border:1px dashed #334155;border-radius:9px;padding:8px 9px}
-  .instsheet .sub{display:flex;gap:8px;margin-top:11px}
-  .instsheet .sub button{flex:1;font-family:inherit;font-size:13.5px;font-weight:800;color:#CBD5E1;
-    background:#101A2F;border:1px solid #334155;border-radius:11px;padding:11px}
-  .instsheet .sub button.ok{color:#052E16;background:linear-gradient(135deg,#A7F3D0,#10B981);border-color:#10B981}
+  /* ── ★ 배당·변수 ── */
+  .starcard{margin:12px 10px 4px;background:linear-gradient(160deg,#3B1220,#1A0E18);
+    border:1px solid #7F1D1D;border-radius:16px;padding:12px 13px 13px;box-shadow:0 0 22px rgba(239,68,68,.18)}
+  .starcard h2{font-size:13px;font-weight:900;color:#FCA5A5;letter-spacing:-.2px}
+  .starcard h2 span{font-size:11px;color:#FECACA;font-weight:700;margin-left:6px}
+  .stars{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .starchip{font-family:inherit;font-size:12.5px;font-weight:900;color:#FEE2E2;background:#2A1220;
+    border:1px solid #B91C1C;border-radius:11px;padding:6px 9px;display:flex;flex-direction:column;gap:1px;align-items:flex-start}
+  .starchip b{font-family:'Chakra Petch',monospace;font-size:14px;color:#FCA5A5}
+  .starchip small{font-size:9.5px;color:#FCA5A5;opacity:.85;font-weight:700}
+  .starnote{font-size:10.5px;color:#FCA5A5;opacity:.9;margin-top:8px;line-height:1.5}
+  .notices{margin:10px 10px 0}
+  .notice{font-size:11px;line-height:1.55;color:#CBD5E1;background:#0E1A30;border:1px solid #23355E;
+    border-left:3px solid var(--gold);border-radius:0 9px 9px 0;padding:8px 10px;margin-bottom:6px}
+  .notice.warn{border-left-color:var(--red);background:#1A0F16;color:#FECACA}
+  .starfilter{font-family:inherit;font-size:12.5px;font-weight:900;color:#FCA5A5;background:#2A1220;
+    border:1px solid #B91C1C;border-radius:10px;padding:6px 10px;display:flex;align-items:center;gap:6px}
+  .starfilter b{font-family:'Chakra Petch',monospace;color:#FEE2E2}
+  .starfilter.on{background:linear-gradient(135deg,#F87171,#DC2626);color:#fff;border-color:#FCA5A5}
+  .starfilter small{font-size:9.5px;opacity:.8;font-weight:700}
+  .sbadge{font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,#EF4444,#B91C1C);
+    border:1px solid #FCA5A5;border-radius:7px;padding:2px 6px;box-shadow:0 0 10px rgba(239,68,68,.6)}
+  .starbox{background:linear-gradient(160deg,#2A1220,#150C14);border:1px solid #B91C1C;border-radius:12px;
+    padding:9px 11px;margin:2px 0 10px}
+  .starbox .st{font-size:11.5px;font-weight:900;color:#FCA5A5;margin-bottom:5px}
+  .starbox .sx{font-size:11.5px;color:#FECACA;line-height:1.55}
+  .role{font-size:9px;font-weight:900;color:#0B1220;border-radius:4px;padding:1px 4px;margin-top:1px}
+  .role.r1{background:linear-gradient(135deg,#FDE68A,#F59E0B)}
+  .role.r2{background:linear-gradient(135deg,#A7F3D0,#10B981)}
+  .role.r3{background:#93C5FD}
+  .role.r4{background:#C4B5FD}
+  .guide{font-size:11.5px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,.1);
+    border:1px dashed rgba(245,158,11,.45);border-radius:9px;padding:7px 10px;margin-bottom:9px;line-height:1.5}
 </style>
 </head>
 <body>
 
-<div class="topbar">
 <header>
   <div class="hrow">
     <div class="brand">
-      <div class="logo">🚤</div>
+      <div class="logo">🚴</div>
       <div>
-        <div class="t1">경정 <em>AI 신호등</em></div>
-        <div class="t2" id="subtitle">미사리 경정 · 제51회 2일차 · 2026.12.17 (목)</div>
+        <div class="t1">경륜 <em>AI 신호등</em></div>
+        <div class="t2" id="subtitle">삼복 4구멍 보드 · 2026.12.18 (금) 제50회 1일차</div>
       </div>
     </div>
     <div class="clock digital" id="clock">--:--</div>
   </div>
   <div class="hsum" id="hsum"></div>
-  <button class="instbtn" id="instbtn" type="button"><span class="dot"></span><span>📲 <span class="one">1초</span> 앱 설치</span></button>
 </header>
-<div class="alertbar" id="alertbar" style="display:none"></div>
+
 <nav id="tabs"></nav>
-</div>
 
 <main>
-  <div class="pairbanner" id="pairbanner">🎯 <b>13:50 갱신</b> · 남은 <b>7R~17R</b> <b>쌍승</b> 중심 재구성 — 1착→2착 순서 맞히기. <b>주력</b>부터 사고 <b>받침</b>은 보험, <b>★ 2착 폭탄</b>은 변수 선수까지. <b>6번 코스는 1착 제외(2착 받침만)</b> · <b>1코스 약체 판은 5번 코스</b> 활용.</div>
-  <div class="starbar"><button class="starfilter" id="starfilter" type="button">★ 배당·변수만 보기 <b>0</b></button></div>
-  <section class="picks" id="picks"></section>
+  <div class="notices" id="notices"></div>
   <section class="starcard" id="starcard"></section>
+  <section class="picks" id="picks"></section>
   <div class="filter">
     <label><input type="checkbox" id="remain"> 남은 경주만 보기</label>
+    <button class="starfilter" id="starfilter" type="button">★ 배당·변수만 보기 <b>0</b></button>
     <span id="cnt"></span>
   </div>
   <div id="list"></div>
 </main>
 
 <div class="note">
-  4두는 <b>KBOAT 확정출주표</b>(득점·승률·연대율·삼연대율·모터 2연·모터 점수·보트 연대율·ST·코스)를 기준으로 배치했습니다.<br>
-  🎯 <b>쌍승 추천</b>(7R~17R)은 1착→2착 <b>순서까지 맞히는 쌍승</b> 전용 조합입니다. <b>주력</b>부터 사고 <b>받침</b>은 보험, <b>★ 2착 폭탄</b>은 변수 선수가 2착에 올 때의 고배당 조합입니다. 확률은 모델 추정치입니다.<br>
-  <b>코스 규칙</b> — 6번 코스는 22경주 중 1착 0/22(2착 1/22)라 <b>6번은 1착에 넣지 않고 2착 받침으로만</b> 씁니다(득점 5~6위 6번은 제외). <b>1코스 약체 판(8·9·10·11·13·14·15R)</b>은 5번 코스(3착 내 80%)를 쌍승 구멍에 활용했습니다.<br>
-  <b>1번 칸 = 1착 후보 A, 2번 칸 = 1착 후보 B</b>입니다(12-16 실전 복기: 1착의 82%가 1·2번 칸에서 나왔습니다). A가 2·3착으로 밀려도 A를 빼지 말고 B의 역전 1착을 함께 잡습니다.<br>
-  <b>모터 연대율·보트 연대율이 둘 다 경주 2위 이내</b>인 선수는 득점이 낮아도 4두에서 빼지 않았습니다. 4두 밖이면 <b>5번째 보충</b>으로 표시합니다.<br>
-  <b>A형(축 밀림 주의)</b> = A의 모터·보트가 모두 3위 이하 · <b>B형(2착 폭탄 주의)</b> = 득점 4위 이하인데 모터·보트 둘 다 2위 이내 — 둘 다 '한 명 더 사는' 방향입니다.<br>
-  <b>★ 배당·변수</b> = A형·B형처럼 <b>배당이 커질 수 있는 판</b>에 붙는 빨간 별표입니다(★★: A형+B형 동시). 배당률 자체가 아니라 변수 표시이고, 위의 확률과 같은 모델 추정입니다.<br>
-  코스는 직전 12-16 실측(3착 내) 1코스 59%·2코스 47%·3코스 71%·4코스 47%·5코스 53%·6코스 24%(6코스 1착 0/17)로 갱신했습니다.<br>
-  확률은 출주표 지표로 계산한 <b>모델 추정치</b>이며 배당률이 아닙니다. 결과가 들어오면 맞힌 번호에 불이 들어옵니다.
+  확률은 <b>KCYCLE 확정출주표</b>(승률·연대율·삼연대율·최근 3회 득점·전법·등급·200m)로 계산한 <b>김비서 추정치</b>입니다.<br>
+  1번 칸은 1착 유력, 2번 칸은 <b>3착 유력</b>(경주 내 삼연대율 상위 + 최근 득점 3위권)입니다.<br>
+  경륜은 전개·접촉 변수가 많아 100%는 없습니다. 참고용으로만 보세요.
 </div>
 
 <footer>
-  데이터 · KBOAT 확정출주표(제51회 2일차 2026-12-17) · 선수·보트 교체 반영(KBOAT 경주속보 12517)<br>
-  2026-12-17 (목) 미사리 17경주 · AI 신호등 가족
+  자료 · KCYCLE 경주출주표 2026-12-18(제50회 1일차) 확정출주표<br>
+  편성 불일치는 부산시설공단 스포원·창원레포츠파크 공지와 교차 확인했습니다<br>
+  김비서가 12-17 저녁 확정표로 만들었습니다 · AI 신호등 가족
 </footer>
 
-<div class="instmask" id="instmask"></div>
-<div class="instsheet" id="instsheet" role="dialog" aria-modal="true" aria-labelledby="instit">
-  <h3 id="instit">📲 앱으로 설치하기</h3>
-  <div id="instbody"></div>
-  <div class="sub">
-    <button type="button" id="instcopy">주소 복사</button>
-    <button type="button" id="instclose2">닫기</button>
-  </div>
-</div>
-
 <script>
-const DATA = {"date":"2026-12-17","weekday":"목","notices":["KBOAT 공지(2026.12.16) 제51회 2일차 선수퇴소·교체: 심상철(1일차 8R 출발위반 F)·이태희·김미연(지정연습 전 건강이상) 퇴소 → 1R 2번 김승택, 7R 2번 박진서, 15R 5번 최인원으로 교체. 보트교체 1R-6번·12R-3번 이종인 035호→047호."],"meet":"제51회 2일차","venue":"미사리","track":"KBOAT 경정","races":[{"id":"K51-2R01","venue":"미사리","no":1,"time":"11:40","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":7,"top4":[2,5,1,4],"axis":2,"roles":["A","B","연계","변수"],"bonus":[{"no":1,"name":"조미화","score_rank":6,"motor_rank":1,"boat_rank":1,"boat_yeon":45.7,"pos":"in"},{"no":4,"name":"고정환","score_rank":4,"motor_rank":2,"boat_rank":2,"boat_yeon":38.0,"pos":"in"}],"tagA":true,"tagB":true,"core":[{"a":2,"b":5,"p":0.2226},{"a":1,"b":2,"p":0.1381},{"a":2,"b":4,"p":0.1255},{"a":1,"b":5,"p":0.0555},{"a":4,"b":5,"p":0.0503},{"a":1,"b":4,"p":0.031}],"tri3":[{"set":[1,2,5],"p":0.1546},{"set":[2,4,5],"p":0.1391},{"set":[1,2,4],"p":0.0802},{"set":[1,4,5],"p":0.0256}],"triex":[{"seq":[2,5,1],"p":0.0384},{"seq":[2,5,4],"p":0.0351},{"seq":[2,1,5],"p":0.0329}],"strong":true,"why":"1착 후보 A 2번 김승택 — 득점 6.27(1위)·승률 47%·삼연 53% / 모터 2연 3위·보트 3위(32.7%) · 1착 후보 B 5번 김민길 — 득점 5.56(2위)·승률 29%·삼연 59% / 모터 2연 5위·보트 4위(31.9%)","why2":"코스: 1코스 조미화(득점 6위)·2코스 김승택(득점 1위) → 안쪽 중간. A의 모터·보트가 모두 하위라 A가 2·3착으로 밀릴 수 있는 판 — A를 빼지 말고 B의 역전 1착을 함께 잡습니다. 2착 폭탄(B형): 1번 조미화(모터 2연 1위·보트 1위, 득점 6위), 4번 고정환(모터 2연 2위·보트 2위, 득점 4위) — 득점은 낮지만 장비가 둘 다 상위, 2착에 반드시 넣습니다.","bet":"쌍복승 2–5 / 2–1 / 5–1, 삼복승 1-2-5에 4번 곁들이기","course_note":"6개월 코스 연대율 — 2번 김승택 2코스 66.7%(6회) · 5번 김민길 5코스 50.0%(6회) · 1번 조미화 1코스 0.0%(4회) · 4번 고정환 4코스 0.0%(7회)","changes":["선수교체 2번: 심상철(1일차 8경주 출발위반 F로 퇴소) → 김승택","보트교체 6번 이종인: 035호 → 047호(1일차 추돌 파손)"],"excl":[],"racers":[{"no":1,"name":"조미화","grade":"B2","note":"","age":33,"sex":"여","weight":52.0,"win":0.0,"yeon":0.0,"tri":0.0,"score":1.0,"score_rank":6,"st":0.25,"recent8":"5646 6666","motor":"010·7.12·59%/72%","motor_yeon":59.0,"motor_tri":72.4,"boat_yeon":45.7,"motor_rank":1,"boat_rank":1,"course_yeon":0.0,"course_n":4,"p1":0.1224,"top3":0.1224,"role":"연계"},{"no":2,"name":"김승택","grade":"A2","note":"","age":46,"sex":"남","weight":65.0,"win":46.7,"yeon":53.3,"tri":53.3,"score":6.27,"score_rank":1,"st":0.18,"recent8":"1521 1415","motor":"048·5.19·34%/49%","motor_yeon":33.5,"motor_tri":48.7,"boat_yeon":32.7,"motor_rank":3,"boat_rank":3,"course_yeon":66.7,"course_n":6,"p1":0.4015,"top3":0.4015,"role":"A"},{"no":3,"name":"정세혁","grade":"B1","note":"","age":33,"sex":"남","weight":59.0,"win":12.5,"yeon":25.0,"tri":25.0,"score":2.44,"score_rank":5,"st":0.23,"recent8":"4156 5025","motor":"026·5.35·33%/54%","motor_yeon":33.4,"motor_tri":54.1,"boat_yeon":23.2,"motor_rank":4,"boat_rank":5,"course_yeon":25.0,"course_n":4,"p1":0.0891,"top3":0.0891,"role":""},{"no":4,"name":"고정환","grade":"A2","note":"","age":39,"sex":"남","weight":58.0,"win":0.0,"yeon":15.8,"tri":21.1,"score":3.08,"score_rank":4,"st":0.22,"recent8":"6555 4252","motor":"032·6.29·42%/66%","motor_yeon":42.0,"motor_tri":65.5,"boat_yeon":38.0,"motor_rank":2,"boat_rank":2,"course_yeon":0.0,"course_n":7,"p1":0.1117,"top3":0.1117,"role":"변수"},{"no":5,"name":"김민길","grade":"A2","note":"","age":47,"sex":"남","weight":56.0,"win":29.4,"yeon":47.1,"tri":58.8,"score":5.56,"score_rank":2,"st":0.21,"recent8":"5441 3523","motor":"074·4.55·24%/43%","motor_yeon":23.7,"motor_tri":43.1,"boat_yeon":31.9,"motor_rank":5,"boat_rank":4,"course_yeon":50.0,"course_n":6,"p1":0.1908,"top3":0.1908,"role":"B"},{"no":6,"name":"이종인","grade":"B1","note":"","age":48,"sex":"남","weight":57.0,"win":5.9,"yeon":17.6,"tri":52.9,"score":4.59,"score_rank":3,"st":0.27,"recent8":"6462 4545","motor":"020·4.22·20%/36%","motor_yeon":19.7,"motor_tri":35.8,"boat_yeon":22.1,"motor_rank":6,"boat_rank":6,"course_yeon":20.0,"course_n":5,"p1":0.0845,"top3":0.0845,"role":""}],"pairs":[{"a":2,"b":5,"p":0.2226},{"a":1,"b":2,"p":0.1381},{"a":2,"b":4,"p":0.1255},{"a":2,"b":3,"p":0.099},{"a":2,"b":6,"p":0.0938},{"a":1,"b":5,"p":0.0555},{"a":4,"b":5,"p":0.0503},{"a":3,"b":5,"p":0.0397},{"a":5,"b":6,"p":0.0375},{"a":1,"b":4,"p":0.031},{"a":1,"b":3,"p":0.0244},{"a":1,"b":6,"p":0.0231},{"a":3,"b":4,"p":0.0221},{"a":4,"b":6,"p":0.021},{"a":3,"b":6,"p":0.0165}],"p_axis_top3":0.401},{"id":"K51-2R02","venue":"미사리","no":2,"time":"12:03","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":5,"top4":[3,1,2,5],"axis":3,"roles":["A","B","연계","변수"],"bonus":[{"no":5,"name":"오세준","score_rank":6,"motor_rank":2,"boat_rank":2,"boat_yeon":36.6,"pos":"in"}],"tagA":false,"tagB":true,"core":[{"a":1,"b":3,"p":0.375},{"a":2,"b":3,"p":0.1419},{"a":1,"b":2,"p":0.0762},{"a":3,"b":5,"p":0.0503},{"a":1,"b":5,"p":0.0269},{"a":2,"b":5,"p":0.0099}],"tri3":[{"set":[1,2,3],"p":0.2841},{"set":[1,3,5],"p":0.096},{"set":[2,3,5],"p":0.0287},{"set":[1,2,5],"p":0.0126}],"triex":[{"seq":[3,1,2],"p":0.0814},{"seq":[1,3,2],"p":0.063},{"seq":[3,2,1],"p":0.0524}],"strong":true,"why":"1착 후보 A 3번 김효년 — 득점 7.39(1위)·승률 56%·삼연 72% / 모터 2연 1위·보트 5위(29.2%) · 1착 후보 B 1번 최인원 — 득점 5.21(3위)·승률 29%·삼연 47% / 모터 2연 3위·보트 1위(51.1%)","why2":"코스: 1코스 최인원(득점 3위)·2코스 김종목(득점 2위) → 안쪽 중간. 2착 폭탄(B형): 5번 오세준(모터 2연 2위·보트 2위, 득점 6위) — 득점은 낮지만 장비가 둘 다 상위, 2착에 반드시 넣습니다.","bet":"쌍복승 3–1 / 3–2 / 1–2, 삼복승 1-2-3에 5번 곁들이기","course_note":"6개월 코스 연대율 — 3번 김효년 3코스 100.0%(7회) · 1번 최인원 1코스 60.0%(5회) · 2번 김종목 2코스 50.0%(6회) · 5번 오세준 5코스 0.0%(2회)","changes":[],"excl":[],"racers":[{"no":1,"name":"최인원","grade":"B1","note":"","age":36,"sex":"남","weight":55.0,"win":29.4,"yeon":41.2,"tri":47.1,"score":5.21,"score_rank":3,"st":0.17,"recent8":"4551 6131","motor":"064·5.13·35%/50%","motor_yeon":34.8,"motor_tri":50.2,"boat_yeon":51.1,"motor_rank":3,"boat_rank":1,"course_yeon":60.0,"course_n":5,"p1":0.2723,"top3":0.2723,"role":"B"},{"no":2,"name":"김종목","grade":"A2","note":"","age":52,"sex":"남","weight":56.0,"win":17.6,"yeon":41.2,"tri":52.9,"score":5.32,"score_rank":2,"st":0.31,"recent8":"1462 1326","motor":"104·4.43·25%/38%","motor_yeon":24.9,"motor_tri":38.2,"boat_yeon":28.3,"motor_rank":6,"boat_rank":6,"course_yeon":50.0,"course_n":6,"p1":0.1119,"top3":0.1119,"role":"연계"},{"no":3,"name":"김효년","grade":"A1","note":"","age":52,"sex":"남","weight":54.0,"win":55.6,"yeon":66.7,"tri":72.2,"score":7.39,"score_rank":1,"st":0.21,"recent8":"5112 1141","motor":"016·6.12·42%/64%","motor_yeon":41.5,"motor_tri":64.5,"boat_yeon":29.2,"motor_rank":1,"boat_rank":5,"course_yeon":100.0,"course_n":7,"p1":0.437,"top3":0.437,"role":"A"},{"no":4,"name":"한유형","grade":"B2","note":"","age":38,"sex":"여","weight":50.0,"win":5.6,"yeon":5.6,"tri":22.2,"score":2.72,"score_rank":5,"st":0.22,"recent8":"4445 6331","motor":"033·4.95·32%/48%","motor_yeon":31.5,"motor_tri":48.0,"boat_yeon":31.6,"motor_rank":5,"boat_rank":4,"course_yeon":0.0,"course_n":4,"p1":0.065,"top3":0.065,"role":""},{"no":5,"name":"오세준","grade":"B2","note":"","age":51,"sex":"남","weight":66.0,"win":0.0,"yeon":0.0,"tri":7.1,"score":0.39,"score_rank":6,"st":0.27,"recent8":"5655 5606","motor":"014·5.40·36%/54%","motor_yeon":36.4,"motor_tri":54.4,"boat_yeon":36.6,"motor_rank":2,"boat_rank":2,"course_yeon":0.0,"course_n":2,"p1":0.0408,"top3":0.0408,"role":"변수"},{"no":6,"name":"김민천","grade":"A2","note":"","age":50,"sex":"남","weight":57.0,"win":6.7,"yeon":20.0,"tri":33.3,"score":3.6,"score_rank":4,"st":0.26,"recent8":"1665 4636","motor":"079·5.17·35%/48%","motor_yeon":34.6,"motor_tri":48.1,"boat_yeon":33.7,"motor_rank":4,"boat_rank":3,"course_yeon":25.0,"course_n":4,"p1":0.073,"top3":0.073,"role":""}],"pairs":[{"a":1,"b":3,"p":0.375},{"a":2,"b":3,"p":0.1419},{"a":3,"b":6,"p":0.0911},{"a":3,"b":4,"p":0.0808},{"a":1,"b":2,"p":0.0762},{"a":3,"b":5,"p":0.0503},{"a":1,"b":6,"p":0.0487},{"a":1,"b":4,"p":0.0432},{"a":1,"b":5,"p":0.0269},{"a":2,"b":6,"p":0.018},{"a":2,"b":4,"p":0.016},{"a":4,"b":6,"p":0.0102},{"a":2,"b":5,"p":0.0099},{"a":5,"b":6,"p":0.0063},{"a":4,"b":5,"p":0.0056}],"p_axis_top3":0.437},{"id":"K51-2R03","venue":"미사리","no":3,"time":"12:26","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":5,"top4":[5,2,1,6],"axis":5,"roles":["A","B","연계","변수"],"bonus":[],"tagA":false,"tagB":false,"core":[{"a":2,"b":5,"p":0.1605},{"a":1,"b":5,"p":0.1522},{"a":5,"b":6,"p":0.129},{"a":1,"b":2,"p":0.0968},{"a":2,"b":6,"p":0.082},{"a":1,"b":6,"p":0.0777}],"tri3":[{"set":[1,2,5],"p":0.1693},{"set":[2,5,6],"p":0.14}],"triex":[{"seq":[5,2,1],"p":0.0328},{"seq":[5,1,2],"p":0.0322},{"seq":[2,5,1],"p":0.0289}],"strong":false,"why":"1착 후보 A 5번 김동민 — 득점 5.33(1위)·승률 10%·삼연 57% / 모터 2연 2위·보트 4위(29.5%) · 1착 후보 B 2번 윤영근 — 득점 4.21(2위)·승률 6%·삼연 47% / 모터 2연 1위·보트 6위(24.4%)","why2":"코스: 1코스 이재학(득점 3위)·2코스 윤영근(득점 2위) → 안쪽 중간. 특이사항 4번 부상 후 출전.","bet":"쌍복승 5–2 / 5–1 / 2–1, 삼복승 1-2-5에 6번 곁들이기","course_note":"6개월 코스 연대율 — 5번 김동민 5코스 0.0%(6회) · 2번 윤영근 2코스 20.0%(5회) · 1번 이재학 1코스 33.3%(6회) · 6번 서휘 6코스 66.7%(6회)","changes":[],"excl":[],"racers":[{"no":1,"name":"이재학","grade":"A2","note":"","age":53,"sex":"남","weight":56.0,"win":10.5,"yeon":21.1,"tri":36.8,"score":4.0,"score_rank":3,"st":0.27,"recent8":"4664 5616","motor":"046·5.36·38%/49%","motor_yeon":37.5,"motor_tri":48.6,"boat_yeon":31.6,"motor_rank":3,"boat_rank":3,"course_yeon":33.3,"course_n":6,"p1":0.1925,"top3":0.1925,"role":"연계"},{"no":2,"name":"윤영근","grade":"B1","note":"","age":57,"sex":"남","weight":55.0,"win":5.9,"yeon":5.9,"tri":47.1,"score":4.21,"score_rank":2,"st":0.23,"recent8":"3633 4334","motor":"011·6.45·52%/63%","motor_yeon":51.7,"motor_tri":63.3,"boat_yeon":24.4,"motor_rank":1,"boat_rank":6,"course_yeon":20.0,"course_n":5,"p1":0.2019,"top3":0.2019,"role":"B"},{"no":3,"name":"구현구","grade":"B2","note":"","age":48,"sex":"남","weight":65.0,"win":6.3,"yeon":6.3,"tri":37.5,"score":3.56,"score_rank":6,"st":0.24,"recent8":"3543 3653","motor":"028·4.73·28%/45%","motor_yeon":27.8,"motor_tri":44.7,"boat_yeon":34.8,"motor_rank":6,"boat_rank":2,"course_yeon":0.0,"course_n":3,"p1":0.0766,"top3":0.0766,"role":""},{"no":4,"name":"오상현","grade":"B1","note":"부상 후 출전","age":37,"sex":"남","weight":59.0,"win":6.3,"yeon":18.8,"tri":37.5,"score":3.72,"score_rank":5,"st":0.22,"recent8":"1436 4236","motor":"070·5.01·31%/48%","motor_yeon":30.7,"motor_tri":48.3,"boat_yeon":28.7,"motor_rank":5,"boat_rank":5,"course_yeon":0.0,"course_n":3,"p1":0.0663,"top3":0.0663,"role":""},{"no":5,"name":"김동민","grade":"A1","note":"","age":48,"sex":"남","weight":54.0,"win":9.5,"yeon":42.9,"tri":57.1,"score":5.33,"score_rank":1,"st":0.28,"recent8":"1566 2245","motor":"051·5.56·38%/55%","motor_yeon":38.1,"motor_tri":55.4,"boat_yeon":29.5,"motor_rank":2,"boat_rank":4,"course_yeon":0.0,"course_n":6,"p1":0.2971,"top3":0.2971,"role":"A"},{"no":6,"name":"서휘","grade":"A1","note":"","age":40,"sex":"남","weight":55.0,"win":11.8,"yeon":35.3,"tri":58.8,"score":3.82,"score_rank":4,"st":0.15,"recent8":"2220 1653","motor":"005·5.34·33%/55%","motor_yeon":33.4,"motor_tri":54.7,"boat_yeon":36.1,"motor_rank":4,"boat_rank":1,"course_yeon":66.7,"course_n":6,"p1":0.1656,"top3":0.1656,"role":"변수"}],"pairs":[{"a":2,"b":5,"p":0.1605},{"a":1,"b":5,"p":0.1522},{"a":5,"b":6,"p":0.129},{"a":1,"b":2,"p":0.0968},{"a":2,"b":6,"p":0.082},{"a":1,"b":6,"p":0.0777},{"a":3,"b":5,"p":0.057},{"a":4,"b":5,"p":0.0491},{"a":2,"b":3,"p":0.0361},{"a":1,"b":3,"p":0.0342},{"a":2,"b":4,"p":0.0311},{"a":1,"b":4,"p":0.0295},{"a":3,"b":6,"p":0.029},{"a":4,"b":6,"p":0.0249},{"a":3,"b":4,"p":0.0109}],"p_axis_top3":0.297},{"id":"K51-2R04","venue":"미사리","no":4,"time":"12:49","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":4,"top4":[1,2,6,5],"axis":1,"roles":["A","B","연계","변수"],"bonus":[{"no":5,"name":"사재준","score_rank":5,"motor_rank":2,"boat_rank":2,"boat_yeon":47.3,"pos":"in"}],"tagA":false,"tagB":true,"core":[{"a":1,"b":2,"p":0.2917},{"a":1,"b":6,"p":0.2165},{"a":2,"b":6,"p":0.0872},{"a":1,"b":5,"p":0.0764},{"a":2,"b":5,"p":0.0304},{"a":5,"b":6,"p":0.0224}],"tri3":[{"set":[1,2,6],"p":0.3198},{"set":[1,2,5],"p":0.1031},{"set":[1,5,6],"p":0.0712},{"set":[2,5,6],"p":0.0216}],"triex":[{"seq":[1,2,6],"p":0.0815},{"seq":[1,6,2],"p":0.0709},{"seq":[2,1,6],"p":0.058}],"strong":true,"why":"1착 후보 A 1번 이용세 — 득점 6.92(1위)·승률 21%·삼연 74% / 모터 2연 4위·보트 1위(48.4%) · 1착 후보 B 2번 김인혜 — 득점 5.97(3위)·승률 26%·삼연 58% / 모터 2연 5위·보트 5위(33.8%)","why2":"코스: 1코스 이용세(득점 1위)·2코스 김인혜(득점 3위) → 안쪽 강세. 2착 폭탄(B형): 5번 사재준(모터 2연 2위·보트 2위, 득점 5위) — 득점은 낮지만 장비가 둘 다 상위, 2착에 반드시 넣습니다.","bet":"쌍복승 1–2 / 1–6 / 2–6, 삼복승 1-2-6에 5번 곁들이기","course_note":"6개월 코스 연대율 — 1번 이용세 1코스 85.7%(7회) · 2번 김인혜 2코스 40.0%(5회) · 6번 기광서 6코스 0.0%(6회) · 5번 사재준 5코스 25.0%(4회)","changes":[],"excl":[],"racers":[{"no":1,"name":"이용세","grade":"A1","note":"","age":54,"sex":"남","weight":56.0,"win":21.1,"yeon":63.2,"tri":73.7,"score":6.92,"score_rank":1,"st":0.15,"recent8":"5541 2222","motor":"077·5.02·32%/46%","motor_yeon":31.8,"motor_tri":46.4,"boat_yeon":48.4,"motor_rank":4,"boat_rank":1,"course_yeon":85.7,"course_n":7,"p1":0.442,"top3":0.442,"role":"A"},{"no":2,"name":"김인혜","grade":"A1","note":"","age":36,"sex":"여","weight":51.0,"win":26.3,"yeon":36.8,"tri":57.9,"score":5.97,"score_rank":3,"st":0.19,"recent8":"4432 6512","motor":"061·4.91·28%/45%","motor_yeon":28.5,"motor_tri":45.1,"boat_yeon":33.8,"motor_rank":5,"boat_rank":5,"course_yeon":40.0,"course_n":5,"p1":0.2152,"top3":0.2152,"role":"B"},{"no":3,"name":"신선길","grade":"B2","note":"","age":37,"sex":"남","weight":59.0,"win":0.0,"yeon":6.3,"tri":6.3,"score":2.44,"score_rank":6,"st":0.22,"recent8":"4552 6545","motor":"087·4.74·26%/45%","motor_yeon":26.3,"motor_tri":45.1,"boat_yeon":21.0,"motor_rank":6,"boat_rank":6,"course_yeon":0.0,"course_n":4,"p1":0.0405,"top3":0.0405,"role":""},{"no":4,"name":"박지윤","grade":"B2","note":"","age":25,"sex":"여","weight":55.0,"win":7.1,"yeon":28.6,"tri":35.7,"score":4.29,"score_rank":4,"st":0.29,"recent8":"4435 5252","motor":"007·5.25·34%/52%","motor_yeon":33.8,"motor_tri":51.8,"boat_yeon":42.3,"motor_rank":3,"boat_rank":3,"course_yeon":20.0,"course_n":5,"p1":0.0779,"top3":0.0779,"role":""},{"no":5,"name":"사재준","grade":"B1","note":"","age":52,"sex":"남","weight":60.0,"win":5.3,"yeon":5.3,"tri":15.8,"score":2.61,"score_rank":5,"st":0.22,"recent8":"6544 5665","motor":"018·5.59·40%/56%","motor_yeon":40.3,"motor_tri":55.8,"boat_yeon":47.3,"motor_rank":2,"boat_rank":2,"course_yeon":25.0,"course_n":4,"p1":0.0605,"top3":0.0605,"role":"변수"},{"no":6,"name":"기광서","grade":"A2","note":"","age":42,"sex":"남","weight":57.0,"win":15.8,"yeon":36.8,"tri":68.4,"score":6.16,"score_rank":2,"st":0.16,"recent8":"3233 5133","motor":"080·6.05·44%/62%","motor_yeon":43.5,"motor_tri":61.8,"boat_yeon":39.7,"motor_rank":1,"boat_rank":4,"course_yeon":0.0,"course_n":6,"p1":0.1639,"top3":0.1639,"role":"연계"}],"pairs":[{"a":1,"b":2,"p":0.2917},{"a":1,"b":6,"p":0.2165},{"a":1,"b":4,"p":0.0991},{"a":2,"b":6,"p":0.0872},{"a":1,"b":5,"p":0.0764},{"a":1,"b":3,"p":0.0507},{"a":2,"b":4,"p":0.0396},{"a":2,"b":5,"p":0.0304},{"a":4,"b":6,"p":0.0291},{"a":5,"b":6,"p":0.0224},{"a":2,"b":3,"p":0.0202},{"a":3,"b":6,"p":0.0148},{"a":4,"b":5,"p":0.0101},{"a":3,"b":4,"p":0.0067},{"a":3,"b":5,"p":0.0052}],"p_axis_top3":0.442},{"id":"K51-2R05","venue":"미사리","no":5,"time":"13:12","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":6,"top4":[4,2,1,3],"axis":4,"roles":["A","B","연계","변수"],"bonus":[],"tagA":false,"tagB":false,"core":[{"a":2,"b":4,"p":0.2054},{"a":1,"b":4,"p":0.1879},{"a":3,"b":4,"p":0.1421},{"a":1,"b":2,"p":0.0724},{"a":2,"b":3,"p":0.0545},{"a":1,"b":3,"p":0.0498}],"tri3":[{"set":[1,2,4],"p":0.2018},{"set":[2,3,4],"p":0.1471},{"set":[1,3,4],"p":0.1325},{"set":[1,2,3],"p":0.04}],"triex":[{"seq":[4,2,1],"p":0.0464},{"seq":[4,1,2],"p":0.0449},{"seq":[4,2,3],"p":0.0357}],"strong":true,"why":"1착 후보 A 4번 이동준 — 득점 6.79(1위)·승률 26%·삼연 68% / 모터 2연 1위·보트 3위(33.2%) · 1착 후보 B 2번 윤동오 — 득점 4.69(2위)·승률 17%·삼연 44% / 모터 2연 3위·보트 2위(36.0%)","why2":"코스: 1코스 신동길(득점 4위)·2코스 윤동오(득점 2위) → 안쪽 중간.","bet":"쌍복승 4–2 / 4–1 / 2–1, 삼복승 1-2-4에 3번 곁들이기","course_note":"6개월 코스 연대율 — 4번 이동준 4코스 70.0%(10회) · 2번 윤동오 2코스 66.7%(3회) · 1번 신동길 1코스 50.0%(4회) · 3번 류석현 3코스 16.7%(6회)","changes":[],"excl":[],"racers":[{"no":1,"name":"신동길","grade":"B2","note":"","age":48,"sex":"남","weight":58.0,"win":14.3,"yeon":28.6,"tri":42.9,"score":4.38,"score_rank":4,"st":0.22,"recent8":"5134 4214","motor":"025·4.53·24%/43%","motor_yeon":23.7,"motor_tri":42.7,"boat_yeon":36.7,"motor_rank":6,"boat_rank":1,"course_yeon":50.0,"course_n":4,"p1":0.1661,"top3":0.1661,"role":"연계"},{"no":2,"name":"윤동오","grade":"A2","note":"","age":43,"sex":"남","weight":61.0,"win":16.7,"yeon":27.8,"tri":44.4,"score":4.69,"score_rank":2,"st":0.25,"recent8":"4246 4535","motor":"059·5.48·40%/56%","motor_yeon":40.1,"motor_tri":56.3,"boat_yeon":36.0,"motor_rank":3,"boat_rank":2,"course_yeon":66.7,"course_n":3,"p1":0.1802,"top3":0.1802,"role":"B"},{"no":3,"name":"류석현","grade":"A2","note":"","age":40,"sex":"남","weight":57.0,"win":21.1,"yeon":21.1,"tri":47.4,"score":4.68,"score_rank":3,"st":0.2,"recent8":"1133 5153","motor":"036·4.44·25%/45%","motor_yeon":24.8,"motor_tri":44.9,"boat_yeon":31.8,"motor_rank":5,"boat_rank":4,"course_yeon":16.7,"course_n":6,"p1":0.1279,"top3":0.1279,"role":"변수"},{"no":4,"name":"이동준","grade":"A1","note":"","age":41,"sex":"남","weight":56.0,"win":26.3,"yeon":63.2,"tri":68.4,"score":6.79,"score_rank":1,"st":0.19,"recent8":"1142 1222","motor":"034·6.35·52%/64%","motor_yeon":52.2,"motor_tri":64.0,"boat_yeon":33.2,"motor_rank":1,"boat_rank":3,"course_yeon":70.0,"course_n":10,"p1":0.3963,"top3":0.3963,"role":"A"},{"no":5,"name":"곽현성","grade":"B2","note":"","age":54,"sex":"남","weight":55.0,"win":5.3,"yeon":15.8,"tri":52.6,"score":3.68,"score_rank":5,"st":0.29,"recent8":"0433 4134","motor":"067·6.55·49%/68%","motor_yeon":49.0,"motor_tri":67.8,"boat_yeon":26.9,"motor_rank":2,"boat_rank":5,"course_yeon":25.0,"course_n":4,"p1":0.1015,"top3":0.1015,"role":""},{"no":6,"name":"이은지","grade":"B2","note":"","age":34,"sex":"여","weight":52.0,"win":0.0,"yeon":0.0,"tri":0.0,"score":0.93,"score_rank":6,"st":0.34,"recent8":"6646 6666","motor":"008·5.33·38%/52%","motor_yeon":38.5,"motor_tri":51.8,"boat_yeon":25.9,"motor_rank":4,"boat_rank":6,"course_yeon":0.0,"course_n":4,"p1":0.0281,"top3":0.0281,"role":""}],"pairs":[{"a":2,"b":4,"p":0.2054},{"a":1,"b":4,"p":0.1879},{"a":3,"b":4,"p":0.1421},{"a":4,"b":5,"p":0.1114},{"a":1,"b":2,"p":0.0724},{"a":2,"b":3,"p":0.0545},{"a":1,"b":3,"p":0.0498},{"a":2,"b":5,"p":0.0427},{"a":1,"b":5,"p":0.039},{"a":4,"b":6,"p":0.0299},{"a":3,"b":5,"p":0.0293},{"a":2,"b":6,"p":0.0114},{"a":1,"b":6,"p":0.0104},{"a":3,"b":6,"p":0.0078},{"a":5,"b":6,"p":0.0061}],"p_axis_top3":0.396},{"id":"K51-2R06","venue":"미사리","no":6,"time":"13:35","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":5,"top4":[6,2,1,5],"axis":6,"roles":["A","B","연계","변수"],"bonus":[{"no":5,"name":"한진","score_rank":4,"motor_rank":1,"boat_rank":2,"boat_yeon":40.5,"pos":"in"}],"tagA":false,"tagB":true,"core":[{"a":2,"b":6,"p":0.2078},{"a":1,"b":6,"p":0.1902},{"a":5,"b":6,"p":0.1267},{"a":1,"b":2,"p":0.0822},{"a":2,"b":5,"p":0.0545},{"a":1,"b":5,"p":0.0498}],"tri3":[{"set":[1,2,6],"p":0.2171},{"set":[2,5,6],"p":0.1373},{"set":[1,5,6],"p":0.1236},{"set":[1,2,5],"p":0.043}],"triex":[{"seq":[6,2,1],"p":0.0485},{"seq":[6,1,2],"p":0.0469},{"seq":[2,6,1],"p":0.037}],"strong":true,"why":"1착 후보 A 6번 김민준 — 득점 7.53(1위)·승률 45%·삼연 85% / 모터 2연 2위·보트 1위(46.0%) · 1착 후보 B 2번 송효범 — 득점 5.24(3위)·승률 18%·삼연 65% / 모터 2연 4위·보트 4위(38.0%)","why2":"코스: 1코스 김영민(득점 2위)·2코스 송효범(득점 3위) → 안쪽 중간. 2착 폭탄(B형): 5번 한진(모터 2연 1위·보트 2위, 득점 4위) — 득점은 낮지만 장비가 둘 다 상위, 2착에 반드시 넣습니다.","bet":"쌍복승 6–2 / 6–1 / 2–1, 삼복승 1-2-6에 5번 곁들이기","course_note":"6개월 코스 연대율 — 6번 김민준 6코스 42.9%(7회) · 2번 송효범 2코스 75.0%(4회) · 1번 김영민 1코스 33.3%(6회) · 5번 한진 5코스 0.0%(5회)","changes":[],"excl":[],"racers":[{"no":1,"name":"김영민","grade":"B1","note":"","age":43,"sex":"남","weight":55.0,"win":22.2,"yeon":33.3,"tri":55.6,"score":5.67,"score_rank":2,"st":0.19,"recent8":"4511 6343","motor":"047·5.08·32%/48%","motor_yeon":31.9,"motor_tri":48.1,"boat_yeon":21.9,"motor_rank":5,"boat_rank":6,"course_yeon":33.3,"course_n":6,"p1":0.1759,"top3":0.1759,"role":"연계"},{"no":2,"name":"송효범","grade":"B2","note":"","age":38,"sex":"남","weight":52.0,"win":17.6,"yeon":29.4,"tri":64.7,"score":5.24,"score_rank":3,"st":0.22,"recent8":"2533 5515","motor":"069·5.29·38%/52%","motor_yeon":37.6,"motor_tri":52.3,"boat_yeon":38.0,"motor_rank":4,"boat_rank":4,"course_yeon":75.0,"course_n":4,"p1":0.1907,"top3":0.1907,"role":"B"},{"no":3,"name":"김기한","grade":"B2","note":"","age":53,"sex":"남","weight":55.0,"win":12.5,"yeon":25.0,"tri":37.5,"score":3.5,"score_rank":5,"st":0.28,"recent8":"5565 6645","motor":"093·5.40·39%/55%","motor_yeon":38.9,"motor_tri":54.8,"boat_yeon":38.8,"motor_rank":3,"boat_rank":3,"course_yeon":25.0,"course_n":4,"p1":0.0909,"top3":0.0909,"role":""},{"no":4,"name":"이현지","grade":"B2","note":"","age":26,"sex":"여","weight":52.0,"win":6.3,"yeon":6.3,"tri":12.5,"score":2.63,"score_rank":6,"st":0.27,"recent8":"4464 6566","motor":"013·4.81·28%/44%","motor_yeon":28.2,"motor_tri":44.5,"boat_yeon":32.3,"motor_rank":6,"boat_rank":5,"course_yeon":0.0,"course_n":5,"p1":0.0401,"top3":0.0401,"role":""},{"no":5,"name":"한진","grade":"A2","note":"","age":50,"sex":"남","weight":60.0,"win":11.1,"yeon":22.2,"tri":38.9,"score":4.28,"score_rank":4,"st":0.2,"recent8":"5435 4445","motor":"066·6.54·49%/70%","motor_yeon":48.7,"motor_tri":69.9,"boat_yeon":40.5,"motor_rank":1,"boat_rank":2,"course_yeon":0.0,"course_n":5,"p1":0.1204,"top3":0.1204,"role":"변수"},{"no":6,"name":"김민준","grade":"A1","note":"","age":38,"sex":"남","weight":57.0,"win":45.0,"yeon":65.0,"tri":85.0,"score":7.53,"score_rank":1,"st":0.2,"recent8":"2115 2111","motor":"049·6.04·45%/64%","motor_yeon":45.2,"motor_tri":64.5,"boat_yeon":46.0,"motor_rank":2,"boat_rank":1,"course_yeon":42.9,"course_n":7,"p1":0.3819,"top3":0.3819,"role":"A"}],"pairs":[{"a":2,"b":6,"p":0.2078},{"a":1,"b":6,"p":0.1902},{"a":5,"b":6,"p":0.1267},{"a":3,"b":6,"p":0.0944},{"a":1,"b":2,"p":0.0822},{"a":2,"b":5,"p":0.0545},{"a":1,"b":5,"p":0.0498},{"a":4,"b":6,"p":0.0408},{"a":2,"b":3,"p":0.0405},{"a":1,"b":3,"p":0.037},{"a":3,"b":5,"p":0.0245},{"a":2,"b":4,"p":0.0174},{"a":1,"b":4,"p":0.0159},{"a":4,"b":5,"p":0.0105},{"a":3,"b":4,"p":0.0078}],"p_axis_top3":0.382},{"id":"K51-2R07","venue":"미사리","no":7,"time":"13:58","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":5,"top4":[1,6,4,2],"axis":1,"roles":["A","2착","연계","변수"],"bonus":[],"tagA":false,"tagB":false,"core":[{"a":1,"b":6,"p":0.2526},{"a":1,"b":4,"p":0.1715},{"a":1,"b":2,"p":0.1359},{"a":4,"b":6,"p":0.0696},{"a":2,"b":6,"p":0.055},{"a":2,"b":4,"p":0.0371}],"tri3":[{"set":[1,4,6],"p":0.2183},{"set":[1,2,6],"p":0.1687},{"set":[1,2,4],"p":0.1066},{"set":[2,4,6],"p":0.0336}],"triex":[{"seq":[1,6,4],"p":0.0548},{"seq":[1,4,6],"p":0.0472},{"seq":[1,6,2],"p":0.044}],"strong":true,"why":"1착 후보 A 1번 한성근 — 득점 6.29(2위)·승률 32%·삼연 63% / 모터 2연 1위·보트 2위(36.1%) · 2착 받침 6번(6코스) 김응선 — 득점 6.71(1위)·승률 32%·삼연 68% / 모터 2연 4위·보트 5위(28.0%)","why2":"코스: 1코스 한성근(득점 2위)·2코스 박진서(득점 3위) → 안쪽 중간. 모터·보트 동시 상위: 1번 한성근.","bet":"쌍복승 1–6 / 1–4 / 6–4, 삼복승 1-4-6에 2번 곁들이기","course_note":"6개월 코스 연대율 — 1번 한성근 1코스 60.0%(5회) · 6번 김응선 6코스 37.5%(8회) · 4번 이상문 4코스 40.0%(5회) · 2번 박진서 2코스 50.0%(6회)","changes":["선수교체 2번: 이태희(지정연습 전 건강이상 퇴소) → 박진서"],"excl":[],"racers":[{"no":1,"name":"한성근","grade":"A1","note":"","age":39,"sex":"남","weight":56.0,"win":31.6,"yeon":52.6,"tri":63.2,"score":6.29,"score_rank":2,"st":0.18,"recent8":"4663 1453","motor":"062·6.11·45%/62%","motor_yeon":44.6,"motor_tri":61.7,"boat_yeon":36.1,"motor_rank":1,"boat_rank":2,"course_yeon":60.0,"course_n":5,"p1":0.4189,"top3":0.4189,"role":"A"},{"no":2,"name":"박진서","grade":"A1","note":"","age":45,"sex":"남","weight":54.0,"win":5.9,"yeon":29.4,"tri":64.7,"score":5.91,"score_rank":3,"st":0.23,"recent8":"4234 3331","motor":"009·4.54·22%/42%","motor_yeon":21.6,"motor_tri":42.3,"boat_yeon":22.5,"motor_rank":6,"boat_rank":6,"course_yeon":50.0,"course_n":6,"p1":0.1139,"top3":0.1139,"role":"변수"},{"no":3,"name":"조규태","grade":"B1","note":"","age":40,"sex":"남","weight":61.0,"win":10.0,"yeon":20.0,"tri":50.0,"score":4.9,"score_rank":5,"st":0.2,"recent8":"3554 5134","motor":"106·4.31·24%/39%","motor_yeon":24.4,"motor_tri":39.1,"boat_yeon":39.0,"motor_rank":5,"boat_rank":1,"course_yeon":33.3,"course_n":3,"p1":0.0716,"top3":0.0716,"role":""},{"no":4,"name":"이상문","grade":"B1","note":"","age":42,"sex":"남","weight":58.0,"win":29.4,"yeon":47.1,"tri":64.7,"score":5.29,"score_rank":4,"st":0.29,"recent8":"1661 2121","motor":"110·5.38·37%/53%","motor_yeon":37.3,"motor_tri":52.9,"boat_yeon":30.9,"motor_rank":3,"boat_rank":4,"course_yeon":40.0,"course_n":5,"p1":0.1419,"top3":0.1419,"role":"연계"},{"no":5,"name":"송효석","grade":"B1","note":"","age":46,"sex":"남","weight":56.0,"win":12.5,"yeon":31.3,"tri":43.8,"score":3.88,"score_rank":6,"st":0.27,"recent8":"3144 3562","motor":"073·5.86·42%/59%","motor_yeon":42.3,"motor_tri":59.4,"boat_yeon":35.2,"motor_rank":2,"boat_rank":3,"course_yeon":25.0,"course_n":4,"p1":0.0511,"top3":0.0511,"role":""},{"no":6,"name":"김응선","grade":"A1","note":"","age":41,"sex":"남","weight":54.0,"win":31.6,"yeon":57.9,"tri":68.4,"score":6.71,"score_rank":1,"st":0.19,"recent8":"2521 3252","motor":"037·5.38·36%/51%","motor_yeon":36.5,"motor_tri":50.7,"boat_yeon":28.0,"motor_rank":4,"boat_rank":5,"course_yeon":37.5,"course_n":8,"p1":0.2027,"top3":0.2027,"role":"B"}],"pairs":[{"a":1,"b":6,"p":0.2526},{"a":1,"b":4,"p":0.1715},{"a":1,"b":2,"p":0.1359},{"a":1,"b":3,"p":0.0839},{"a":4,"b":6,"p":0.0696},{"a":1,"b":5,"p":0.0594},{"a":2,"b":6,"p":0.055},{"a":2,"b":4,"p":0.0371},{"a":3,"b":6,"p":0.0338},{"a":5,"b":6,"p":0.0239},{"a":3,"b":4,"p":0.0228},{"a":2,"b":3,"p":0.018},{"a":4,"b":5,"p":0.0161},{"a":2,"b":5,"p":0.0127},{"a":3,"b":5,"p":0.0078}],"p_axis_top3":0.419,"pair":{"badge":"A 우위 · A 1착 축","note":"A 1번 한성근(득점 6.29·승률 32%·모터 2연 1위·보트 2위·1코스)이 단단한 축. A→4·A→2(1→4·1→2) 주력. 6번 김응선은 득점 1위지만 6코스 1착 0/22라 1착에서 빼고 1→6 받침으로만 씁니다(4→1 받침 함께).","main":[{"seq":"1→4","p":10.2},{"seq":"1→2","p":8.2}],"sub":[{"seq":"1→6","p":14.6},{"seq":"4→1","p":6.9}],"bomb":[]}},{"id":"K51-2R08","venue":"미사리","no":8,"time":"14:21","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":6,"top4":[5,2,1,4],"axis":5,"roles":["A","B","연계","변수"],"bonus":[{"no":4,"name":"이현준","score_rank":6,"motor_rank":2,"boat_rank":1,"boat_yeon":37.7,"pos":"in"}],"tagA":true,"tagB":true,"core":[{"a":2,"b":5,"p":0.1502},{"a":1,"b":5,"p":0.1396},{"a":1,"b":2,"p":0.0942},{"a":4,"b":5,"p":0.0618},{"a":2,"b":4,"p":0.0415},{"a":1,"b":4,"p":0.0386}],"tri3":[{"set":[1,2,5],"p":0.1514},{"set":[2,4,5],"p":0.0618}],"triex":[{"seq":[5,2,1],"p":0.0289},{"seq":[5,1,2],"p":0.0282},{"seq":[2,5,1],"p":0.0259}],"strong":false,"why":"1착 후보 A 5번 박원규 — 득점 8.50(1위)·승률 68%·삼연 84% / 모터 2연 6위·보트 3위(32.6%) · 1착 후보 B 2번 김민길 — 득점 5.56(2위)·승률 29%·삼연 59% / 모터 2연 5위·보트 4위(31.9%)","why2":"코스: 1코스 박설희(득점 4위)·2코스 김민길(득점 2위) → 안쪽 중간. A의 모터·보트가 모두 하위라 A가 2·3착으로 밀릴 수 있는 판 — A를 빼지 말고 B의 역전 1착을 함께 잡습니다. 2착 폭탄(B형): 4번 이현준(모터 2연 2위·보트 1위, 득점 6위) — 득점은 낮지만 장비가 둘 다 상위, 2착에 반드시 넣습니다.","bet":"쌍복승 5–2 / 5–1 / 2–1, 삼복승 1-2-5에 4번 곁들이기","course_note":"6개월 코스 연대율 — 5번 박원규 5코스 50.0%(8회) · 2번 김민길 2코스 80.0%(5회) · 1번 박설희 1코스 50.0%(4회) · 4번 이현준 4코스 20.0%(5회)","changes":[],"excl":[],"racers":[{"no":1,"name":"박설희","grade":"B2","note":"","age":44,"sex":"여","weight":61.0,"win":5.9,"yeon":29.4,"tri":35.3,"score":3.88,"score_rank":4,"st":0.22,"recent8":"4422 5526","motor":"099·5.77·41%/59%","motor_yeon":41.1,"motor_tri":58.6,"boat_yeon":32.6,"motor_rank":1,"boat_rank":3,"course_yeon":50.0,"course_n":4,"p1":0.1885,"top3":0.1885,"role":"연계"},{"no":2,"name":"김민길","grade":"A2","note":"","age":47,"sex":"남","weight":56.0,"win":29.4,"yeon":47.1,"tri":58.8,"score":5.56,"score_rank":2,"st":0.21,"recent8":"5441 3523","motor":"074·4.55·24%/43%","motor_yeon":23.7,"motor_tri":43.1,"boat_yeon":31.9,"motor_rank":5,"boat_rank":4,"course_yeon":80.0,"course_n":5,"p1":0.2012,"top3":0.2012,"role":"B"},{"no":3,"name":"정승호","grade":"B1","note":"","age":37,"sex":"남","weight":60.0,"win":11.8,"yeon":41.2,"tri":52.9,"score":5.18,"score_rank":3,"st":0.19,"recent8":"6522 6134","motor":"057·5.27·35%/52%","motor_yeon":34.9,"motor_tri":51.9,"boat_yeon":33.7,"motor_rank":3,"boat_rank":2,"course_yeon":20.0,"course_n":5,"p1":0.1793,"top3":0.1793,"role":""},{"no":4,"name":"이현준","grade":"B2","note":"","age":26,"sex":"남","weight":59.0,"win":0.0,"yeon":6.3,"tri":18.8,"score":1.69,"score_rank":6,"st":0.23,"recent8":"0545 4630","motor":"058·5.72·39%/59%","motor_yeon":39.1,"motor_tri":59.4,"boat_yeon":37.7,"motor_rank":2,"boat_rank":1,"course_yeon":20.0,"course_n":5,"p1":0.0879,"top3":0.0879,"role":"변수"},{"no":5,"name":"박원규","grade":"A1","note":"","age":33,"sex":"남","weight":57.0,"win":68.4,"yeon":73.7,"tri":84.2,"score":8.5,"score_rank":1,"st":0.18,"recent8":"1111 1111","motor":"012·3.95·20%/31%","motor_yeon":20.1,"motor_tri":31.3,"boat_yeon":32.6,"motor_rank":6,"boat_rank":3,"course_yeon":50.0,"course_n":8,"p1":0.2822,"top3":0.2822,"role":"A"},{"no":6,"name":"반혜진","grade":"B1","note":"","age":39,"sex":"여","weight":52.0,"win":5.9,"yeon":11.8,"tri":29.4,"score":3.79,"score_rank":5,"st":0.27,"recent8":"6336 5644","motor":"003·4.87·26%/46%","motor_yeon":26.1,"motor_tri":46.0,"boat_yeon":31.0,"motor_rank":4,"boat_rank":5,"course_yeon":25.0,"course_n":4,"p1":0.0609,"top3":0.0609,"role":""}],"pairs":[{"a":2,"b":5,"p":0.1502},{"a":1,"b":5,"p":0.1396},{"a":3,"b":5,"p":0.1322},{"a":1,"b":2,"p":0.0942},{"a":2,"b":3,"p":0.0891},{"a":1,"b":3,"p":0.0828},{"a":4,"b":5,"p":0.0618},{"a":5,"b":6,"p":0.0422},{"a":2,"b":4,"p":0.0415},{"a":1,"b":4,"p":0.0386},{"a":3,"b":4,"p":0.0365},{"a":2,"b":6,"p":0.0284},{"a":1,"b":6,"p":0.0264},{"a":3,"b":6,"p":0.0249},{"a":4,"b":6,"p":0.0116}],"p_axis_top3":0.282,"pair":{"badge":"★ 축밀림 · A↔B","note":"A 5번 박원규는 득점 1위·승률 68%지만 모터 2연 6위(최하) — ★축밀림. 1코스 약체 판(1번 박설희 득점 4위)이라 5번 코스가 핵심 — A↔B(5→2·2→5) 양방향 주력 + 5→1·5→3 받침 + ★ 4번 이현준(모터 2위·보트 1위·득점 6위) 2착 폭탄 5→4·2→4.","main":[{"seq":"5→2","p":7.9},{"seq":"2→5","p":7.1}],"sub":[{"seq":"5→1","p":7.4},{"seq":"5→3","p":7.0}],"bomb":[{"seq":"5→4","p":3.5},{"seq":"2→4","p":2.2}],"starbet":"쌍승은 A↔B(5→2·2→5) 양방향 주력 + 5번 코스(5→1·5→3) + ★ 이현준 2착 폭탄(5→4·2→4) — 한 명 더 사는 방향"}},{"id":"K51-2R09","venue":"미사리","no":9,"time":"14:45","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":7,"top4":[2,4,3,1],"axis":2,"roles":["A","B","연계","변수"],"bonus":[],"tagA":false,"tagB":false,"core":[{"a":2,"b":4,"p":0.1882},{"a":2,"b":3,"p":0.1637},{"a":1,"b":2,"p":0.1255},{"a":3,"b":4,"p":0.0982},{"a":1,"b":4,"p":0.0751},{"a":1,"b":3,"p":0.0652}],"tri3":[{"set":[2,3,4],"p":0.199},{"set":[1,2,4],"p":0.1471}],"triex":[{"seq":[2,4,3],"p":0.0407},{"seq":[2,3,4],"p":0.0386},{"seq":[4,2,3],"p":0.0348}],"strong":false,"why":"1착 후보 A 2번 김현덕 — 득점 5.41(2위)·승률 12%·삼연 59% / 모터 2연 1위·보트 6위(34.9%) · 1착 후보 B 4번 배혜민 — 득점 5.85(1위)·승률 18%·삼연 65% / 모터 2연 6위·보트 1위(47.2%)","why2":"코스: 1코스 고정환(득점 5위)·2코스 김현덕(득점 2위) → 안쪽 중간.","bet":"쌍복승 2–4 / 2–3 / 4–3, 삼복승 2-3-4에 1번 곁들이기","course_note":"6개월 코스 연대율 — 2번 김현덕 2코스 50.0%(6회) · 4번 배혜민 4코스 50.0%(4회) · 3번 김태훈 3코스 20.0%(5회) · 1번 고정환 1코스 40.0%(5회)","changes":[],"excl":[],"racers":[{"no":1,"name":"고정환","grade":"A2","note":"","age":39,"sex":"남","weight":58.0,"win":0.0,"yeon":15.8,"tri":21.1,"score":3.08,"score_rank":5,"st":0.22,"recent8":"6555 4252","motor":"032·6.29·42%/66%","motor_yeon":42.0,"motor_tri":65.5,"boat_yeon":38.0,"motor_rank":2,"boat_rank":4,"course_yeon":40.0,"course_n":5,"p1":0.1459,"top3":0.1459,"role":"변수"},{"no":2,"name":"김현덕","grade":"A2","note":"","age":42,"sex":"남","weight":56.0,"win":11.8,"yeon":47.1,"tri":58.8,"score":5.41,"score_rank":2,"st":0.27,"recent8":"2643 6151","motor":"029·6.17·46%/65%","motor_yeon":46.3,"motor_tri":65.0,"boat_yeon":34.9,"motor_rank":1,"boat_rank":6,"course_yeon":50.0,"course_n":6,"p1":0.3244,"top3":0.3244,"role":"A"},{"no":3,"name":"김태훈","grade":"B2","note":"","age":33,"sex":"남","weight":62.0,"win":12.5,"yeon":25.0,"tri":43.8,"score":4.47,"score_rank":3,"st":0.13,"recent8":"2156 1536","motor":"006·5.48·38%/54%","motor_yeon":38.0,"motor_tri":54.2,"boat_yeon":45.9,"motor_rank":3,"boat_rank":2,"course_yeon":20.0,"course_n":5,"p1":0.1862,"top3":0.1862,"role":"연계"},{"no":4,"name":"배혜민","grade":"A2","note":"","age":45,"sex":"남","weight":57.0,"win":17.6,"yeon":35.3,"tri":64.7,"score":5.85,"score_rank":1,"st":0.27,"recent8":"2543 1354","motor":"023·4.98·31%/48%","motor_yeon":31.0,"motor_tri":47.8,"boat_yeon":47.2,"motor_rank":6,"boat_rank":1,"course_yeon":50.0,"course_n":4,"p1":0.2111,"top3":0.2111,"role":"B"},{"no":5,"name":"박민영","grade":"B2","note":"","age":30,"sex":"여","weight":45.0,"win":6.7,"yeon":26.7,"tri":33.3,"score":4.2,"score_rank":4,"st":0.28,"recent8":"2341 2426","motor":"039·5.54·37%/56%","motor_yeon":37.1,"motor_tri":55.7,"boat_yeon":42.9,"motor_rank":4,"boat_rank":3,"course_yeon":0.0,"course_n":0,"p1":0.1044,"top3":0.1044,"role":""},{"no":6,"name":"오세준","grade":"B2","note":"","age":51,"sex":"남","weight":66.0,"win":0.0,"yeon":0.0,"tri":7.1,"score":0.39,"score_rank":6,"st":0.27,"recent8":"5655 5606","motor":"014·5.40·36%/54%","motor_yeon":36.4,"motor_tri":54.4,"boat_yeon":36.6,"motor_rank":5,"boat_rank":5,"course_yeon":0.0,"course_n":4,"p1":0.0278,"top3":0.0278,"role":""}],"pairs":[{"a":2,"b":4,"p":0.1882},{"a":2,"b":3,"p":0.1637},{"a":1,"b":2,"p":0.1255},{"a":3,"b":4,"p":0.0982},{"a":2,"b":5,"p":0.088},{"a":1,"b":4,"p":0.0751},{"a":1,"b":3,"p":0.0652},{"a":4,"b":5,"p":0.0526},{"a":3,"b":5,"p":0.0456},{"a":1,"b":5,"p":0.0349},{"a":2,"b":6,"p":0.0226},{"a":4,"b":6,"p":0.0135},{"a":3,"b":6,"p":0.0117},{"a":1,"b":6,"p":0.0089},{"a":5,"b":6,"p":0.0062}],"p_axis_top3":0.324,"pair":{"badge":"B 우위 · A↔B","note":"B 4번 배혜민이 득점 1위·보트 1위, A 2번 김현덕은 모터 1위지만 보트 6위. A↔B(4→2·2→4) 양방향 주력. 1코스 약체 판(1번 고정환 득점 5위)이라 5번 박민영(득점 4위·보트 3위)을 2→5·5→2 받침에 넣고, 2→3(김태훈)도 받침.","main":[{"seq":"4→2","p":8.7},{"seq":"2→4","p":10.1}],"sub":[{"seq":"2→3","p":8.9},{"seq":"2→5","p":5.0},{"seq":"5→2","p":3.8}],"bomb":[]}},{"id":"K51-2R10","venue":"미사리","no":10,"time":"15:09","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":6,"top4":[2,3,1,5],"axis":2,"roles":["A","B","연계","변수"],"bonus":[],"tagA":false,"tagB":false,"core":[{"a":2,"b":3,"p":0.1595},{"a":1,"b":2,"p":0.1459},{"a":2,"b":6,"p":0.0643},{"a":1,"b":3,"p":0.0523},{"a":3,"b":6,"p":0.0229},{"a":1,"b":6,"p":0.0209}],"tri3":[{"set":[1,2,3],"p":0.1223},{"set":[2,3,6],"p":0.0506},{"set":[1,2,6],"p":0.0457},{"set":[1,3,6],"p":0.0132}],"triex":[{"seq":[2,3,1],"p":0.0276},{"seq":[2,1,3],"p":0.0268},{"seq":[3,2,1],"p":0.0205}],"strong":true,"why":"1착 후보 A 2번 조성인 — 득점 5.38(1위)·승률 20%·삼연 65% / 모터 2연 4위·보트 2위(32.4%) · 1착 후보 B 3번 김국흠 — 득점 4.22(3위)·승률 6%·삼연 39% / 모터 2연 3위·보트 2위(32.4%)","why2":"코스: 1코스 김태영(득점 5위)·2코스 조성인(득점 1위) → 안쪽 중간. 1코스 약체 판(1코스 김태영 득점 5위) — 5번 김종목(득점 2위·승률 18%)을 2착 받침으로 활용. 6번 조미화(득점 6위)는 6코스 1착 0/22·저득점 6번 3착 내 0/7이라 쌍승 추천에서 제외합니다.","bet":"쌍복승 2–3 / 2–1 / 3–1, 삼복승 1-2-3에 6번 곁들이기","course_note":"6개월 코스 연대율 — 2번 조성인 2코스 60.0%(5회) · 3번 김국흠 3코스 25.0%(4회) · 1번 김태영 1코스 0.0%(4회) · 6번 조미화 6코스 0.0%(5회)","changes":[],"excl":[],"racers":[{"no":1,"name":"김태영","grade":"B1","note":"","age":36,"sex":"남","weight":58.0,"win":0.0,"yeon":5.3,"tri":26.3,"score":3.68,"score_rank":5,"st":0.25,"recent8":"6335 6435","motor":"031·5.80·43%/58%","motor_yeon":43.0,"motor_tri":58.4,"boat_yeon":31.7,"motor_rank":2,"boat_rank":3,"course_yeon":0.0,"course_n":4,"p1":0.143,"top3":0.143,"role":"연계"},{"no":2,"name":"조성인","grade":"A1","note":"","age":38,"sex":"남","weight":55.0,"win":20.0,"yeon":40.0,"tri":65.0,"score":5.38,"score_rank":1,"st":0.14,"recent8":"1322 1336","motor":"056·5.62·38%/56%","motor_yeon":38.3,"motor_tri":55.7,"boat_yeon":32.4,"motor_rank":4,"boat_rank":2,"course_yeon":60.0,"course_n":5,"p1":0.3702,"top3":0.3702,"role":"A"},{"no":3,"name":"김국흠","grade":"B1","note":"","age":55,"sex":"남","weight":60.0,"win":5.6,"yeon":22.2,"tri":38.9,"score":4.22,"score_rank":3,"st":0.25,"recent8":"4246 5442","motor":"086·5.81·41%/60%","motor_yeon":41.1,"motor_tri":60.0,"boat_yeon":32.4,"motor_rank":3,"boat_rank":2,"course_yeon":25.0,"course_n":4,"p1":0.1554,"top3":0.1554,"role":"B"},{"no":4,"name":"이재학","grade":"A2","note":"","age":53,"sex":"남","weight":56.0,"win":10.5,"yeon":21.1,"tri":36.8,"score":4.0,"score_rank":4,"st":0.27,"recent8":"4664 5616","motor":"046·5.36·38%/49%","motor_yeon":37.5,"motor_tri":48.6,"boat_yeon":31.6,"motor_rank":5,"boat_rank":4,"course_yeon":83.3,"course_n":6,"p1":0.1372,"top3":0.1372,"role":""},{"no":5,"name":"김종목","grade":"A2","note":"","age":52,"sex":"남","weight":56.0,"win":17.6,"yeon":41.2,"tri":52.9,"score":5.32,"score_rank":2,"st":0.31,"recent8":"1462 1326","motor":"104·4.43·25%/38%","motor_yeon":24.9,"motor_tri":38.2,"boat_yeon":28.3,"motor_rank":6,"boat_rank":5,"course_yeon":0.0,"course_n":5,"p1":0.1288,"top3":0.1288,"role":""},{"no":6,"name":"조미화","grade":"B2","note":"","age":33,"sex":"여","weight":52.0,"win":0.0,"yeon":0.0,"tri":0.0,"score":1.0,"score_rank":6,"st":0.25,"recent8":"5646 6666","motor":"010·7.12·59%/72%","motor_yeon":59.0,"motor_tri":72.4,"boat_yeon":45.7,"motor_rank":1,"boat_rank":1,"course_yeon":0.0,"course_n":5,"p1":0.0653,"top3":0.0653,"role":"변수"}],"pairs":[{"a":2,"b":3,"p":0.1595},{"a":1,"b":2,"p":0.1459},{"a":2,"b":4,"p":0.1395},{"a":2,"b":5,"p":0.1304},{"a":2,"b":6,"p":0.0643},{"a":1,"b":3,"p":0.0523},{"a":3,"b":4,"p":0.05},{"a":3,"b":5,"p":0.0467},{"a":1,"b":4,"p":0.0456},{"a":1,"b":5,"p":0.0426},{"a":4,"b":5,"p":0.0408},{"a":3,"b":6,"p":0.0229},{"a":1,"b":6,"p":0.0209},{"a":4,"b":6,"p":0.02},{"a":5,"b":6,"p":0.0187}],"p_axis_top3":0.37,"pair":{"badge":"A↔B · 5번 받침","note":"A 2번 조성인은 득점 1위지만 승률 20%·모터 4위로 1착 신뢰가 낮은 판. A↔B(2→3·3→2) 양방향 주력 + 1코스 약체 판(1번 김태영 득점 5위)이라 5번 김종목(득점 2위·승률 18%)을 2→5·5→2·2→1 받침에. 6번 조미화(득점 6위)는 6코스 1착 0/22·저득점 6번 3착 내 0/7이라 쌍승 추천에서 뺍니다.","main":[{"seq":"2→3","p":9.1},{"seq":"3→2","p":6.8}],"sub":[{"seq":"2→1","p":8.4},{"seq":"2→5","p":7.6},{"seq":"5→2","p":5.5}],"bomb":[]}},{"id":"K51-2R11","venue":"미사리","no":11,"time":"15:33","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":11,"top4":[4,3,5,1],"axis":4,"roles":["A","B","연계","변수"],"bonus":[],"tagA":false,"tagB":false,"core":[{"a":3,"b":4,"p":0.1733},{"a":4,"b":5,"p":0.1319},{"a":1,"b":4,"p":0.1247},{"a":3,"b":5,"p":0.0839},{"a":1,"b":3,"p":0.0794},{"a":1,"b":5,"p":0.0602}],"tri3":[{"set":[3,4,5],"p":0.1514},{"set":[1,3,4],"p":0.1422}],"triex":[{"seq":[4,3,5],"p":0.0311},{"seq":[4,3,1],"p":0.0296},{"seq":[4,5,3],"p":0.0284}],"strong":false,"why":"1착 후보 A 4번 한종석 — 득점 5.40(1위)·승률 40%·삼연 55% / 모터 2연 2위·보트 5위(27.7%) · 1착 후보 B 3번 손제민 — 득점 5.38(2위)·승률 23%·삼연 54% / 모터 2연 5위·보트 3위(34.0%)","why2":"코스: 1코스 서휘(득점 5위)·2코스 한유형(득점 6위) → 안쪽 약세. 모터·보트 동시 상위: 5번 정훈민.","bet":"쌍복승 4–3 / 4–5 / 3–5, 삼복승 3-4-5에 1번 곁들이기","course_note":"6개월 코스 연대율 — 4번 한종석 4코스 25.0%(4회) · 3번 손제민 3코스 33.3%(3회) · 5번 정훈민 5코스 0.0%(4회) · 1번 서휘 1코스 60.0%(5회)","changes":[],"excl":[],"racers":[{"no":1,"name":"서휘","grade":"A1","note":"","age":40,"sex":"남","weight":55.0,"win":11.8,"yeon":35.3,"tri":58.8,"score":3.82,"score_rank":5,"st":0.15,"recent8":"2220 1653","motor":"005·5.34·33%/55%","motor_yeon":33.4,"motor_tri":54.7,"boat_yeon":36.1,"motor_rank":3,"boat_rank":2,"course_yeon":60.0,"course_n":5,"p1":0.1551,"top3":0.1551,"role":"변수"},{"no":2,"name":"한유형","grade":"B2","note":"","age":38,"sex":"여","weight":50.0,"win":5.6,"yeon":5.6,"tri":22.2,"score":2.72,"score_rank":6,"st":0.22,"recent8":"4445 6331","motor":"033·4.95·32%/48%","motor_yeon":31.5,"motor_tri":48.0,"boat_yeon":31.6,"motor_rank":4,"boat_rank":4,"course_yeon":0.0,"course_n":4,"p1":0.0483,"top3":0.0483,"role":""},{"no":3,"name":"손제민","grade":"B2","note":"","age":44,"sex":"남","weight":57.0,"win":23.1,"yeon":46.2,"tri":53.8,"score":5.38,"score_rank":2,"st":0.19,"recent8":"2124 6425","motor":"024·4.76·30%/43%","motor_yeon":30.2,"motor_tri":43.1,"boat_yeon":34.0,"motor_rank":5,"boat_rank":3,"course_yeon":33.3,"course_n":3,"p1":0.2091,"top3":0.2091,"role":"B"},{"no":4,"name":"한종석","grade":"A2","note":"","age":43,"sex":"남","weight":59.0,"win":40.0,"yeon":40.0,"tri":55.0,"score":5.4,"score_rank":1,"st":0.22,"recent8":"1566 0436","motor":"054·5.90·41%/58%","motor_yeon":41.2,"motor_tri":58.1,"boat_yeon":27.7,"motor_rank":2,"boat_rank":5,"course_yeon":25.0,"course_n":4,"p1":0.3064,"top3":0.3064,"role":"A"},{"no":5,"name":"정훈민","grade":"B2","note":"","age":40,"sex":"남","weight":54.0,"win":6.7,"yeon":26.7,"tri":46.7,"score":4.9,"score_rank":3,"st":0.23,"recent8":"5342 5425","motor":"017·5.86·42%/58%","motor_yeon":42.4,"motor_tri":58.3,"boat_yeon":36.1,"motor_rank":1,"boat_rank":2,"course_yeon":0.0,"course_n":4,"p1":0.1632,"top3":0.1632,"role":"연계"},{"no":6,"name":"김은지","grade":"B1","note":"","age":38,"sex":"여","weight":51.0,"win":15.8,"yeon":21.1,"tri":47.4,"score":4.66,"score_rank":4,"st":0.18,"recent8":"6354 5413","motor":"096·4.76·26%/47%","motor_yeon":26.0,"motor_tri":47.3,"boat_yeon":51.2,"motor_rank":6,"boat_rank":1,"course_yeon":0.0,"course_n":4,"p1":0.1179,"top3":0.1179,"role":""}],"pairs":[{"a":3,"b":4,"p":0.1733},{"a":4,"b":5,"p":0.1319},{"a":1,"b":4,"p":0.1247},{"a":4,"b":6,"p":0.0931},{"a":3,"b":5,"p":0.0839},{"a":1,"b":3,"p":0.0794},{"a":1,"b":5,"p":0.0602},{"a":3,"b":6,"p":0.0591},{"a":5,"b":6,"p":0.0448},{"a":1,"b":6,"p":0.0424},{"a":2,"b":4,"p":0.0369},{"a":2,"b":3,"p":0.0234},{"a":2,"b":5,"p":0.0177},{"a":1,"b":2,"p":0.0167},{"a":2,"b":6,"p":0.0124}],"p_axis_top3":0.306,"pair":{"badge":"A↔B 대등","note":"A 4번 한종석(승률 40%·모터 2위지만 보트 5위)과 B 3번 손제민(모터 5위·보트 3위) 둘 다 장비에 구멍 — A↔B(4→3·3→4) 양방향 주력. 1코스 약체 판이라 5번 정훈민(모터 1위·보트 2위)을 4→5·5→4로, 4→1(서휘) 받침까지.","main":[{"seq":"4→3","p":9.2},{"seq":"3→4","p":8.1}],"sub":[{"seq":"4→5","p":7.2},{"seq":"5→4","p":6.0},{"seq":"4→1","p":6.9}],"bomb":[]}},{"id":"K51-2R12","venue":"미사리","no":12,"time":"15:57","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":8,"top4":[5,1,6,2],"axis":5,"roles":["A","B","연계","변수"],"bonus":[],"tagA":false,"tagB":false,"core":[{"a":1,"b":5,"p":0.2009},{"a":5,"b":6,"p":0.1435},{"a":1,"b":6,"p":0.1324},{"a":2,"b":5,"p":0.0967},{"a":1,"b":2,"p":0.0892},{"a":2,"b":6,"p":0.0635}],"tri3":[{"set":[1,5,6],"p":0.2251},{"set":[1,2,5],"p":0.1443}],"triex":[{"seq":[5,1,6],"p":0.0432},{"seq":[1,5,6],"p":0.0422},{"seq":[5,6,1],"p":0.0377}],"strong":false,"why":"1착 후보 A 5번 정주현 — 득점 7.25(1위)·승률 35%·삼연 80% / 모터 2연 3위·보트 2위(40.6%) · 1착 후보 B 1번 주은석 — 득점 5.90(3위)·승률 47%·삼연 73% / 모터 2연 4위·보트 3위(32.4%)","why2":"코스: 1코스 주은석(득점 3위)·2코스 곽현성(득점 5위) → 안쪽 약세. 모터·보트 동시 상위: 6번 김선웅. 특이사항 1번 F 후 출전.","bet":"쌍복승 5–1 / 5–6 / 1–6, 삼복승 1-5-6에 2번 곁들이기","course_note":"6개월 코스 연대율 — 5번 정주현 5코스 60.0%(5회) · 1번 주은석 1코스 100.0%(5회) · 6번 김선웅 6코스 0.0%(5회) · 2번 곽현성 2코스 33.3%(3회)","changes":["보트교체 3번 이종인: 035호 → 047호(1일차 추돌 파손)"],"excl":[],"racers":[{"no":1,"name":"주은석","grade":"B2","note":"F 후 출전","age":44,"sex":"남","weight":61.0,"win":46.7,"yeon":66.7,"tri":73.3,"score":5.9,"score_rank":3,"st":0.15,"recent8":"0121 1213","motor":"085·4.91·29%/44%","motor_yeon":29.1,"motor_tri":44.2,"boat_yeon":32.4,"motor_rank":4,"boat_rank":3,"course_yeon":100.0,"course_n":5,"p1":0.2617,"top3":0.2617,"role":"B"},{"no":2,"name":"곽현성","grade":"B2","note":"","age":54,"sex":"남","weight":55.0,"win":5.3,"yeon":15.8,"tri":52.6,"score":3.68,"score_rank":5,"st":0.29,"recent8":"0433 4134","motor":"067·6.55·49%/68%","motor_yeon":49.0,"motor_tri":67.8,"boat_yeon":26.9,"motor_rank":1,"boat_rank":4,"course_yeon":33.3,"course_n":3,"p1":0.1358,"top3":0.1358,"role":"변수"},{"no":3,"name":"이종인","grade":"B1","note":"","age":48,"sex":"남","weight":57.0,"win":5.9,"yeon":17.6,"tri":52.9,"score":4.59,"score_rank":4,"st":0.27,"recent8":"6462 4545","motor":"020·4.22·20%/36%","motor_yeon":19.7,"motor_tri":35.8,"boat_yeon":22.1,"motor_rank":6,"boat_rank":5,"course_yeon":0.0,"course_n":3,"p1":0.0811,"top3":0.0811,"role":""},{"no":4,"name":"신선길","grade":"B2","note":"","age":37,"sex":"남","weight":59.0,"win":0.0,"yeon":6.3,"tri":6.3,"score":2.44,"score_rank":6,"st":0.22,"recent8":"4552 6545","motor":"087·4.74·26%/45%","motor_yeon":26.3,"motor_tri":45.1,"boat_yeon":21.0,"motor_rank":5,"boat_rank":6,"course_yeon":0.0,"course_n":4,"p1":0.0467,"top3":0.0467,"role":""},{"no":5,"name":"정주현","grade":"A1","note":"","age":42,"sex":"남","weight":51.0,"win":35.0,"yeon":60.0,"tri":80.0,"score":7.25,"score_rank":1,"st":0.23,"recent8":"3242 3521","motor":"038·4.84·30%/45%","motor_yeon":29.9,"motor_tri":45.3,"boat_yeon":40.6,"motor_rank":3,"boat_rank":2,"course_yeon":60.0,"course_n":5,"p1":0.2798,"top3":0.2798,"role":"A"},{"no":6,"name":"김선웅","grade":"A2","note":"","age":42,"sex":"남","weight":61.0,"win":15.8,"yeon":42.1,"tri":68.4,"score":5.95,"score_rank":2,"st":0.19,"recent8":"5221 4525","motor":"043·5.70·38%/58%","motor_yeon":38.0,"motor_tri":57.5,"boat_yeon":42.3,"motor_rank":2,"boat_rank":1,"course_yeon":0.0,"course_n":5,"p1":0.1949,"top3":0.1949,"role":"연계"}],"pairs":[{"a":1,"b":5,"p":0.2009},{"a":5,"b":6,"p":0.1435},{"a":1,"b":6,"p":0.1324},{"a":2,"b":5,"p":0.0967},{"a":1,"b":2,"p":0.0892},{"a":2,"b":6,"p":0.0635},{"a":3,"b":5,"p":0.0562},{"a":1,"b":3,"p":0.0519},{"a":3,"b":6,"p":0.0368},{"a":4,"b":5,"p":0.0319},{"a":1,"b":4,"p":0.0294},{"a":2,"b":3,"p":0.0247},{"a":4,"b":6,"p":0.0209},{"a":2,"b":4,"p":0.014},{"a":3,"b":4,"p":0.0081}],"p_axis_top3":0.28,"pair":{"badge":"A↔B 근소","note":"A 5번 정주현(득점 1위·승률 35%)과 B 1번 주은석(승률 47%·1코스 100%)이 모델 1착 확률 28% 대 26%로 거의 붙음 — A↔B(5→1·1→5) 양방향 주력. 6번 김선웅(득점 2위)은 6코스라 5→6·1→6 받침으로만, 5→2 받침까지.","main":[{"seq":"5→1","p":10.2},{"seq":"1→5","p":9.9}],"sub":[{"seq":"5→6","p":7.6},{"seq":"1→6","p":6.9},{"seq":"5→2","p":5.3}],"bomb":[]}},{"id":"K51-2R13","venue":"미사리","no":13,"time":"16:21","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":11,"top4":[4,3,5,2],"axis":4,"roles":["A","B","연계","변수"],"bonus":[],"tagA":true,"tagB":false,"core":[{"a":3,"b":4,"p":0.2355},{"a":4,"b":5,"p":0.1502},{"a":2,"b":4,"p":0.1171},{"a":3,"b":5,"p":0.0664},{"a":2,"b":3,"p":0.0516},{"a":2,"b":5,"p":0.0327}],"tri3":[{"set":[3,4,5],"p":0.1846},{"set":[2,3,4],"p":0.1405},{"set":[2,4,5],"p":0.083},{"set":[2,3,5],"p":0.0296}],"triex":[{"seq":[4,3,5],"p":0.0452},{"seq":[4,5,3],"p":0.0385},{"seq":[4,3,2],"p":0.0357}],"strong":true,"why":"1착 후보 A 4번 김효년 — 득점 7.39(1위)·승률 56%·삼연 72% / 모터 2연 3위·보트 3위(29.2%) · 1착 후보 B 3번 김지현 — 득점 4.94(3위)·승률 11%·삼연 56% / 모터 2연 2위·보트 2위(45.2%)","why2":"코스: 1코스 이은지(득점 6위)·2코스 사재준(득점 5위) → 안쪽 약세. A의 모터·보트가 모두 하위라 A가 2·3착으로 밀릴 수 있는 판 — A를 빼지 말고 B의 역전 1착을 함께 잡습니다. 모터·보트 동시 상위: 3번 김지현.","bet":"쌍복승 4–3 / 4–5 / 3–5, 삼복승 3-4-5에 2번 곁들이기","course_note":"6개월 코스 연대율 — 4번 김효년 4코스 37.5%(8회) · 3번 김지현 3코스 25.0%(4회) · 5번 윤영근 5코스 0.0%(5회) · 2번 사재준 2코스 20.0%(5회)","changes":[],"excl":[],"racers":[{"no":1,"name":"이은지","grade":"B2","note":"","age":34,"sex":"여","weight":52.0,"win":0.0,"yeon":0.0,"tri":0.0,"score":0.93,"score_rank":6,"st":0.34,"recent8":"6646 6666","motor":"008·5.33·38%/52%","motor_yeon":38.5,"motor_tri":51.8,"boat_yeon":25.9,"motor_rank":5,"boat_rank":5,"course_yeon":0.0,"course_n":4,"p1":0.0537,"top3":0.0537,"role":""},{"no":2,"name":"사재준","grade":"B1","note":"","age":52,"sex":"남","weight":60.0,"win":5.3,"yeon":5.3,"tri":15.8,"score":2.61,"score_rank":5,"st":0.22,"recent8":"6544 5665","motor":"018·5.59·40%/56%","motor_yeon":40.3,"motor_tri":55.8,"boat_yeon":47.3,"motor_rank":4,"boat_rank":1,"course_yeon":20.0,"course_n":5,"p1":0.1065,"top3":0.1065,"role":"변수"},{"no":3,"name":"김지현","grade":"A1","note":"","age":39,"sex":"여","weight":50.0,"win":11.1,"yeon":22.2,"tri":55.6,"score":4.94,"score_rank":3,"st":0.2,"recent8":"3563 5421","motor":"107·5.96·45%/60%","motor_yeon":45.1,"motor_tri":60.3,"boat_yeon":45.2,"motor_rank":2,"boat_rank":2,"course_yeon":25.0,"course_n":4,"p1":0.2041,"top3":0.2041,"role":"B"},{"no":4,"name":"김효년","grade":"A1","note":"","age":52,"sex":"남","weight":54.0,"win":55.6,"yeon":66.7,"tri":72.2,"score":7.39,"score_rank":1,"st":0.21,"recent8":"5112 1141","motor":"016·6.12·42%/64%","motor_yeon":41.5,"motor_tri":64.5,"boat_yeon":29.2,"motor_rank":3,"boat_rank":3,"course_yeon":37.5,"course_n":8,"p1":0.3962,"top3":0.3962,"role":"A"},{"no":5,"name":"윤영근","grade":"B1","note":"","age":57,"sex":"남","weight":55.0,"win":5.9,"yeon":5.9,"tri":47.1,"score":4.21,"score_rank":4,"st":0.23,"recent8":"3633 4334","motor":"011·6.45·52%/63%","motor_yeon":51.7,"motor_tri":63.3,"boat_yeon":24.4,"motor_rank":1,"boat_rank":6,"course_yeon":0.0,"course_n":5,"p1":0.1349,"top3":0.1349,"role":"연계"},{"no":6,"name":"김동경","grade":"B1","note":"","age":47,"sex":"남","weight":60.0,"win":17.6,"yeon":35.3,"tri":52.9,"score":5.47,"score_rank":2,"st":0.27,"recent8":"4663 2433","motor":"002·4.54·25%/42%","motor_yeon":24.7,"motor_tri":41.8,"boat_yeon":26.5,"motor_rank":6,"boat_rank":4,"course_yeon":20.0,"course_n":5,"p1":0.1047,"top3":0.1047,"role":""}],"pairs":[{"a":3,"b":4,"p":0.2355},{"a":4,"b":5,"p":0.1502},{"a":2,"b":4,"p":0.1171},{"a":4,"b":6,"p":0.115},{"a":3,"b":5,"p":0.0664},{"a":1,"b":4,"p":0.0577},{"a":2,"b":3,"p":0.0516},{"a":3,"b":6,"p":0.0507},{"a":2,"b":5,"p":0.0327},{"a":5,"b":6,"p":0.0321},{"a":1,"b":3,"p":0.0253},{"a":2,"b":6,"p":0.0249},{"a":1,"b":5,"p":0.016},{"a":1,"b":2,"p":0.0124},{"a":1,"b":6,"p":0.0122}],"p_axis_top3":0.396,"pair":{"badge":"★ A형 축밀림","note":"A 4번 김효년(득점 1위·승률 56%)이 강하지만 모터·보트 둘 다 3위로 축이 흔들리는 ★A형. A↔B(4→3·3→4) 양방향 주력 + 1코스 약체 판이라 5번 윤영근(모터 1위)을 4→5·5→4 받침으로.","main":[{"seq":"4→3","p":13.4},{"seq":"3→4","p":10.2}],"sub":[{"seq":"4→5","p":8.9},{"seq":"5→4","p":6.2}],"bomb":[],"starbet":"쌍승은 A↔B(4→3·3→4) 양방향 주력 + 4→5·5→4(5번 윤영근) 받침 — A를 빼지 말고 B 역전을 함께"}},{"id":"K51-2R14","venue":"미사리","no":14,"time":"16:45","grade":"플라이","dist":"1200m","n":6,"cond":"플라잉 2주회(1200m)","inner":10,"top4":[5,6,3,1],"axis":5,"roles":["A","2착","연계","변수"],"bonus":[],"tagA":false,"tagB":false,"core":[{"a":5,"b":6,"p":0.1913},{"a":3,"b":5,"p":0.151},{"a":1,"b":5,"p":0.1204},{"a":3,"b":6,"p":0.0858},{"a":1,"b":6,"p":0.0683},{"a":1,"b":3,"p":0.0537}],"tri3":[{"set":[3,5,6],"p":0.1785},{"set":[1,5,6],"p":0.1385},{"set":[1,3,5],"p":0.1049},{"set":[1,3,6],"p":0.0521}],"triex":[{"seq":[5,6,3],"p":0.038},{"seq":[5,3,6],"p":0.0349},{"seq":[6,5,3],"p":0.0319}],"strong":true,"why":"1착 후보 A 5번 김인혜 — 득점 5.97(1위)·승률 26%·삼연 58% / 모터 2연 3위·보트 2위(33.8%) · 2착 받침 6번(6코스) 이경섭 — 득점 5.00(2위)·승률 6%·삼연 53% / 모터 2연 1위·보트 6위(23.4%)","why2":"코스: 1코스 김민천(득점 4위)·2코스 이현지(득점 6위) → 안쪽 약세.","bet":"쌍복승 5–6 / 5–3 / 6–3, 삼복승 3-5-6에 1번 곁들이기","course_note":"6개월 코스 연대율 — 5번 김인혜 5코스 25.0%(4회) · 6번 이경섭 6코스 20.0%(5회) · 3번 최재원 3코스 16.7%(6회) · 1번 김민천 1코스 80.0%(5회)","changes":[],"excl":[],"racers":[{"no":1,"name":"김민천","grade":"A2","note":"","age":50,"sex":"남","weight":57.0,"win":6.7,"yeon":20.0,"tri":33.3,"score":3.6,"score_rank":4,"st":0.26,"recent8":"1665 4636","motor":"079·5.17·35%/48%","motor_yeon":34.6,"motor_tri":48.1,"boat_yeon":33.7,"motor_rank":2,"boat_rank":3,"course_yeon":80.0,"course_n":5,"p1":0.1359,"top3":0.1359,"role":"변수"},{"no":2,"name":"이현지","grade":"B2","note":"","age":26,"sex":"여","weight":52.0,"win":6.3,"yeon":6.3,"tri":12.5,"score":2.63,"score_rank":6,"st":0.27,"recent8":"4464 6566","motor":"013·4.81·28%/44%","motor_yeon":28.2,"motor_tri":44.5,"boat_yeon":32.3,"motor_rank":4,"boat_rank":4,"course_yeon":0.0,"course_n":5,"p1":0.062,"top3":0.062,"role":""},{"no":3,"name":"최재원","grade":"B1","note":"","age":58,"sex":"남","weight":59.0,"win":15.8,"yeon":31.6,"tri":47.4,"score":4.89,"score_rank":3,"st":0.21,"recent8":"2312 4564","motor":"078·4.40·25%/36%","motor_yeon":25.4,"motor_tri":36.1,"boat_yeon":27.2,"motor_rank":6,"boat_rank":5,"course_yeon":16.7,"course_n":6,"p1":0.1676,"top3":0.1676,"role":"연계"},{"no":4,"name":"구현구","grade":"B2","note":"","age":48,"sex":"남","weight":65.0,"win":6.3,"yeon":6.3,"tri":37.5,"score":3.56,"score_rank":5,"st":0.24,"recent8":"3543 3653","motor":"028·4.73·28%/45%","motor_yeon":27.8,"motor_tri":44.7,"boat_yeon":34.8,"motor_rank":5,"boat_rank":1,"course_yeon":0.0,"course_n":4,"p1":0.0934,"top3":0.0934,"role":""},{"no":5,"name":"김인혜","grade":"A1","note":"","age":36,"sex":"여","weight":51.0,"win":26.3,"yeon":36.8,"tri":57.9,"score":5.97,"score_rank":1,"st":0.19,"recent8":"4432 6512","motor":"061·4.91·28%/45%","motor_yeon":28.5,"motor_tri":45.1,"boat_yeon":33.8,"motor_rank":3,"boat_rank":2,"course_yeon":25.0,"course_n":4,"p1":0.3334,"top3":0.3334,"role":"A"},{"no":6,"name":"이경섭","grade":"B2","note":"","age":43,"sex":"남","weight":60.0,"win":5.9,"yeon":23.5,"tri":52.9,"score":5.0,"score_rank":2,"st":0.2,"recent8":"6652 3331","motor":"088·6.67·50%/71%","motor_yeon":49.7,"motor_tri":70.7,"boat_yeon":23.4,"motor_rank":1,"boat_rank":6,"course_yeon":20.0,"course_n":5,"p1":0.2077,"top3":0.2077,"role":"B"}],"pairs":[{"a":5,"b":6,"p":0.1913},{"a":3,"b":5,"p":0.151},{"a":1,"b":5,"p":0.1204},{"a":3,"b":6,"p":0.0858},{"a":4,"b":5,"p":0.0811},{"a":1,"b":6,"p":0.0683},{"a":1,"b":3,"p":0.0537},{"a":2,"b":5,"p":0.053},{"a":4,"b":6,"p":0.0459},{"a":3,"b":4,"p":0.0361},{"a":2,"b":6,"p":0.03},{"a":1,"b":4,"p":0.0287},{"a":2,"b":3,"p":0.0236},{"a":1,"b":2,"p":0.0187},{"a":2,"b":4,"p":0.0126}],"p_axis_top3":0.333,"pair":{"badge":"A 우위 · A 1착 축","note":"A 5번 김인혜(득점 1위·승률 26%·보트 2위) 우위 — 1코스 약체 판이라 5번 코스가 핵심. 5→3·5→1 주력, 3→5·5→6 받침. 6번 이경섭(모터 1위·보트 6위)은 6코스 1착 0/22라 1착 없이 5→6으로만 씁니다.","main":[{"seq":"5→3","p":8.4},{"seq":"5→1","p":6.8}],"sub":[{"seq":"5→6","p":10.4},{"seq":"3→5","p":6.7}],"bomb":[]}},{"id":"K51-2R15","venue":"미사리","no":15,"time":"17:09","grade":"온라인","dist":"1535m","n":6,"cond":"온라인 2주회(1535m)","inner":7,"top4":[5,4,1,2],"axis":5,"roles":["A","B","연계","변수"],"bonus":[{"no":1,"name":"기광서","score_rank":4,"motor_rank":2,"boat_rank":2,"boat_yeon":39.7,"pos":"in"}],"tagA":false,"tagB":true,"core":[{"a":1,"b":5,"p":0.1428},{"a":4,"b":5,"p":0.1428},{"a":1,"b":4,"p":0.1363},{"a":2,"b":5,"p":0.0915},{"a":1,"b":2,"p":0.0873},{"a":2,"b":4,"p":0.0873}],"tri3":[{"set":[1,4,5],"p":0.183},{"set":[2,4,5],"p":0.1095}],"triex":[{"seq":[5,4,1],"p":0.0309},{"seq":[5,1,4],"p":0.0309},{"seq":[4,5,1],"p":0.0306}],"strong":false,"why":"1착 후보 A 5번 최인원 — 득점 7.33(2위)·승률 50%·삼연 67% / 모터 2연 3위·보트 1위(51.1%) · 1착 후보 B 4번 김영민 — 득점 8.00(1위)·승률 33%·삼연 100% / 모터 2연 4위·보트 6위(21.9%)","why2":"코스: 1코스 기광서(득점 4위)·2코스 박원규(득점 3위) → 안쪽 중간. 2착 폭탄(B형): 1번 기광서(모터 2연 2위·보트 2위, 득점 4위) — 득점은 낮지만 장비가 둘 다 상위, 2착에 반드시 넣습니다.","bet":"쌍복승 5–4 / 5–1 / 4–1, 삼복승 1-4-5에 2번 곁들이기","course_note":"6개월 코스 연대율 — 5번 최인원 5코스 50.0%(2회) · 4번 김영민 4코스 0.0%(1회) · 1번 기광서 1코스 100.0%(1회) · 2번 박원규 2코스 0.0%(1회)","changes":["선수교체 5번: 김미연(지정연습 전 건강이상 퇴소) → 최인원"],"excl":[],"racers":[{"no":1,"name":"기광서","grade":"A2","note":"","age":42,"sex":"남","weight":57.0,"win":16.7,"yeon":50.0,"tri":83.3,"score":6.67,"score_rank":4,"st":18.06,"recent8":"3251 3252","motor":"080·6.05·44%/62%","motor_yeon":43.5,"motor_tri":61.8,"boat_yeon":39.7,"motor_rank":2,"boat_rank":2,"course_yeon":100.0,"course_n":1,"p1":0.2291,"top3":0.2291,"role":"연계"},{"no":2,"name":"박원규","grade":"A1","note":"","age":33,"sex":"남","weight":57.0,"win":33.3,"yeon":50.0,"tri":83.3,"score":6.92,"score_rank":3,"st":17.87,"recent8":"1533 2134","motor":"012·3.95·20%/31%","motor_yeon":20.1,"motor_tri":31.3,"boat_yeon":32.6,"motor_rank":6,"boat_rank":4,"course_yeon":0.0,"course_n":1,"p1":0.1536,"top3":0.1536,"role":"변수"},{"no":3,"name":"임태경","grade":"B1","note":"","age":38,"sex":"여","weight":50.0,"win":16.7,"yeon":33.3,"tri":33.3,"score":3.83,"score_rank":6,"st":18.1,"recent8":"2565 6153","motor":"015·4.73·28%/44%","motor_yeon":27.8,"motor_tri":44.3,"boat_yeon":25.3,"motor_rank":5,"boat_rank":5,"course_yeon":0.0,"course_n":0,"p1":0.0483,"top3":0.0483,"role":""},{"no":4,"name":"김영민","grade":"B1","note":"","age":43,"sex":"남","weight":55.0,"win":33.3,"yeon":66.7,"tri":100.0,"score":8.0,"score_rank":1,"st":17.93,"recent8":"3312 1242","motor":"047·5.08·32%/48%","motor_yeon":31.9,"motor_tri":48.1,"boat_yeon":21.9,"motor_rank":4,"boat_rank":6,"course_yeon":0.0,"course_n":1,"p1":0.2292,"top3":0.2292,"role":"B"},{"no":5,"name":"최인원","grade":"B1","note":"","age":36,"sex":"남","weight":55.0,"win":50.0,"yeon":66.7,"tri":66.7,"score":7.33,"score_rank":2,"st":17.9,"recent8":"5142 1153","motor":"064·5.13·35%/50%","motor_yeon":34.8,"motor_tri":50.2,"boat_yeon":51.1,"motor_rank":3,"boat_rank":1,"course_yeon":50.0,"course_n":2,"p1":0.2386,"top3":0.2386,"role":"A"},{"no":6,"name":"이동준","grade":"A1","note":"","age":41,"sex":"남","weight":56.0,"win":0.0,"yeon":16.7,"tri":66.7,"score":5.5,"score_rank":5,"st":17.93,"recent8":"4233 4316","motor":"034·6.35·52%/64%","motor_yeon":52.2,"motor_tri":64.0,"boat_yeon":33.2,"motor_rank":1,"boat_rank":3,"course_yeon":0.0,"course_n":2,"p1":0.1011,"top3":0.1011,"role":""}],"pairs":[{"a":4,"b":5,"p":0.1428},{"a":1,"b":5,"p":0.1428},{"a":1,"b":4,"p":0.1363},{"a":2,"b":5,"p":0.0915},{"a":2,"b":4,"p":0.0873},{"a":1,"b":2,"p":0.0873},{"a":5,"b":6,"p":0.0585},{"a":4,"b":6,"p":0.0558},{"a":1,"b":6,"p":0.0558},{"a":2,"b":6,"p":0.0356},{"a":3,"b":5,"p":0.0272},{"a":3,"b":4,"p":0.026},{"a":1,"b":3,"p":0.026},{"a":2,"b":3,"p":0.0166},{"a":3,"b":6,"p":0.0106}],"p_axis_top3":0.239,"pair":{"badge":"B 우위 · ★ 3파전","note":"B 4번 김영민(득점 1위) 쪽이지만 A 5번 최인원(승률 50%·보트 1위)·★ 1번 기광서(모터 2위·보트 2위)까지 1착 확률 23%대 3파전 — 1코스 약체 판이라 5번 최인원이 핵심. A↔B(4→5·5→4) 주력 + A/B→★(5→1·4→1) 2착 폭탄, ★→A·B(1→5·1→4) 받침.","main":[{"seq":"4→5","p":7.1},{"seq":"5→4","p":7.2}],"sub":[{"seq":"1→5","p":7.1},{"seq":"1→4","p":6.8}],"bomb":[{"seq":"5→1","p":7.2},{"seq":"4→1","p":6.8}],"starbet":"쌍승은 A↔B(4→5·5→4) 양방향 + ★ 기광서 2착 폭탄(5→1·4→1) + 1→5·1→4 받침 — 세 명이 거의 동률"}},{"id":"K51-2R16","venue":"미사리","no":16,"time":"17:33","grade":"온라인","dist":"1535m","n":6,"cond":"온라인 2주회(1535m)","inner":7,"top4":[1,3,6,2],"axis":1,"roles":["A","B","연계","변수"],"bonus":[],"tagA":false,"tagB":false,"core":[{"a":1,"b":3,"p":0.2404},{"a":1,"b":6,"p":0.1371},{"a":3,"b":6,"p":0.1104},{"a":1,"b":2,"p":0.1014},{"a":2,"b":3,"p":0.0815},{"a":2,"b":6,"p":0.0461}],"tri3":[{"set":[1,3,6],"p":0.2257},{"set":[1,2,3],"p":0.1616}],"triex":[{"seq":[1,3,6],"p":0.0486},{"seq":[3,1,6],"p":0.0452},{"seq":[1,6,3],"p":0.0388}],"strong":false,"why":"1착 후보 A 1번 김민준 — 득점 5.92(3위)·승률 33%·삼연 50% / 모터 2연 1위·보트 1위(46.0%) · 1착 후보 B 3번 김동민 — 득점 6.25(2위)·승률 17%·삼연 83% / 모터 2연 3위·보트 5위(29.5%)","why2":"코스: 1코스 김민준(득점 3위)·2코스 박민영(득점 4위) → 안쪽 중간. 모터·보트 동시 상위: 1번 김민준.","bet":"쌍복승 1–3 / 1–6 / 3–6, 삼복승 1-3-6에 2번 곁들이기","course_note":"6개월 코스 연대율 — 1번 김민준 1코스 0.0%(0회) · 3번 김동민 3코스 0.0%(0회) · 6번 박진서 6코스 0.0%(1회) · 2번 박민영 2코스 0.0%(0회)","changes":[],"excl":[],"racers":[{"no":1,"name":"김민준","grade":"A1","note":"","age":38,"sex":"남","weight":57.0,"win":33.3,"yeon":50.0,"tri":50.0,"score":5.92,"score_rank":3,"st":18.13,"recent8":"1162 4434","motor":"049·6.04·45%/64%","motor_yeon":45.2,"motor_tri":64.5,"boat_yeon":46.0,"motor_rank":1,"boat_rank":1,"course_yeon":0.0,"course_n":0,"p1":0.3184,"top3":0.3184,"role":"A"},{"no":2,"name":"박민영","grade":"B2","note":"","age":30,"sex":"여","weight":45.0,"win":0.0,"yeon":16.7,"tri":33.3,"score":4.17,"score_rank":4,"st":18.11,"recent8":"5253 4436","motor":"039·5.54·37%/56%","motor_yeon":37.1,"motor_tri":55.7,"boat_yeon":42.9,"motor_rank":4,"boat_rank":2,"course_yeon":0.0,"course_n":0,"p1":0.1221,"top3":0.1221,"role":"변수"},{"no":3,"name":"김동민","grade":"A1","note":"","age":48,"sex":"남","weight":54.0,"win":16.7,"yeon":66.7,"tri":83.3,"score":6.25,"score_rank":2,"st":17.97,"recent8":"5212 3244","motor":"051·5.56·38%/55%","motor_yeon":38.1,"motor_tri":55.4,"boat_yeon":29.5,"motor_rank":3,"boat_rank":5,"course_yeon":0.0,"course_n":0,"p1":0.2667,"top3":0.2667,"role":"B"},{"no":4,"name":"신동길","grade":"B2","note":"","age":48,"sex":"남","weight":58.0,"win":0.0,"yeon":16.7,"tri":16.7,"score":2.5,"score_rank":5,"st":18.18,"recent8":"4526 5663","motor":"025·4.53·24%/43%","motor_yeon":23.7,"motor_tri":42.7,"boat_yeon":36.7,"motor_rank":5,"boat_rank":3,"course_yeon":0.0,"course_n":1,"p1":0.0524,"top3":0.0524,"role":""},{"no":5,"name":"김준영","grade":"B2","note":"","age":24,"sex":"남","weight":58.0,"win":0.0,"yeon":25.0,"tri":25.0,"score":2.38,"score_rank":6,"st":18.0,"recent8":"5662","motor":"055·5.73·41%/54%","motor_yeon":40.6,"motor_tri":54.4,"boat_yeon":31.7,"motor_rank":2,"boat_rank":4,"course_yeon":0.0,"course_n":0,"p1":0.0784,"top3":0.0784,"role":""},{"no":6,"name":"박진서","grade":"A1","note":"","age":45,"sex":"남","weight":54.0,"win":33.3,"yeon":66.7,"tri":66.7,"score":6.33,"score_rank":1,"st":18.0,"recent8":"2562 1134","motor":"009·4.54·22%/42%","motor_yeon":21.6,"motor_tri":42.3,"boat_yeon":22.5,"motor_rank":6,"boat_rank":6,"course_yeon":0.0,"course_n":1,"p1":0.1618,"top3":0.1618,"role":"연계"}],"pairs":[{"a":1,"b":3,"p":0.2404},{"a":1,"b":6,"p":0.1371},{"a":3,"b":6,"p":0.1104},{"a":1,"b":2,"p":0.1014},{"a":2,"b":3,"p":0.0815},{"a":1,"b":5,"p":0.0637},{"a":3,"b":5,"p":0.0512},{"a":2,"b":6,"p":0.0461},{"a":1,"b":4,"p":0.0421},{"a":3,"b":4,"p":0.0338},{"a":5,"b":6,"p":0.0289},{"a":2,"b":5,"p":0.0213},{"a":4,"b":6,"p":0.0191},{"a":2,"b":4,"p":0.0141},{"a":4,"b":5,"p":0.0088}],"p_axis_top3":0.318,"pair":{"badge":"A 우위 · 최강 장비","note":"A 1번 김민준 — 모터 2연 1위·보트 1위(둘 다 1위)로 오늘 가장 단단한 장비 축. A→B·A→2(1→3·1→2) 주력 + 3→1 받침. 6번 박진서(득점 1위)는 6코스 1착 0/22라 1→6 받침으로만 씁니다.","main":[{"seq":"1→3","p":12.5},{"seq":"1→2","p":5.7}],"sub":[{"seq":"3→1","p":11.6},{"seq":"1→6","p":7.6}],"bomb":[]}},{"id":"K51-2R17","venue":"미사리","no":17,"time":"17:57","grade":"온라인","dist":"1535m","n":6,"cond":"온라인 2주회(1535m)","inner":6,"top4":[1,6,2,4],"axis":1,"roles":["A","2착","연계","변수"],"bonus":[{"no":2,"name":"한진","score_rank":4,"motor_rank":1,"boat_rank":1,"boat_yeon":40.5,"pos":"in"}],"tagA":false,"tagB":true,"core":[{"a":1,"b":6,"p":0.1994},{"a":1,"b":2,"p":0.1279},{"a":1,"b":4,"p":0.1153},{"a":2,"b":6,"p":0.096},{"a":4,"b":6,"p":0.0865},{"a":2,"b":4,"p":0.0552}],"tri3":[{"set":[1,2,6],"p":0.1754},{"set":[1,4,6],"p":0.1562}],"triex":[{"seq":[1,6,2],"p":0.0365},{"seq":[6,1,2],"p":0.0334},{"seq":[1,6,4],"p":0.0332}],"strong":false,"why":"1착 후보 A 1번 김국흠 — 득점 5.42(2위)·승률 17%·삼연 67% / 모터 2연 2위·보트 5위(32.4%) · 2착 받침 6번(6코스) 박설희 — 득점 5.75(1위)·승률 17%·삼연 50% / 모터 2연 2위·보트 4위(32.6%)","why2":"코스: 1코스 김국흠(득점 2위)·2코스 한진(득점 4위) → 안쪽 중간. 2착 폭탄(B형): 2번 한진(모터 2연 1위·보트 1위, 득점 4위) — 득점은 낮지만 장비가 둘 다 상위, 2착에 반드시 넣습니다.","bet":"쌍복승 1–6 / 1–2 / 6–2, 삼복승 1-2-6에 4번 곁들이기","course_note":"6개월 코스 연대율 — 1번 김국흠 1코스 0.0%(0회) · 6번 박설희 6코스 0.0%(0회) · 2번 한진 2코스 0.0%(1회) · 4번 조규태 4코스 0.0%(1회)","changes":[],"excl":[],"racers":[{"no":1,"name":"김국흠","grade":"B1","note":"","age":55,"sex":"남","weight":60.0,"win":16.7,"yeon":33.3,"tri":66.7,"score":5.42,"score_rank":2,"st":18.16,"recent8":"2531 3433","motor":"086·5.81·41%/60%","motor_yeon":41.1,"motor_tri":60.0,"boat_yeon":32.4,"motor_rank":2,"boat_rank":5,"course_yeon":0.0,"course_n":0,"p1":0.3036,"top3":0.3036,"role":"A"},{"no":2,"name":"한진","grade":"A2","note":"","age":50,"sex":"남","weight":60.0,"win":0.0,"yeon":16.7,"tri":50.0,"score":4.25,"score_rank":4,"st":18.43,"recent8":"4352 3645","motor":"066·6.54·49%/70%","motor_yeon":48.7,"motor_tri":69.9,"boat_yeon":40.5,"motor_rank":1,"boat_rank":1,"course_yeon":0.0,"course_n":1,"p1":0.1604,"top3":0.1604,"role":"연계"},{"no":3,"name":"김승택","grade":"A2","note":"","age":46,"sex":"남","weight":65.0,"win":16.7,"yeon":16.7,"tri":33.3,"score":3.83,"score_rank":5,"st":18.28,"recent8":"5515 3623","motor":"048·5.19·34%/49%","motor_yeon":33.5,"motor_tri":48.7,"boat_yeon":32.7,"motor_rank":3,"boat_rank":3,"course_yeon":0.0,"course_n":1,"p1":0.095,"top3":0.095,"role":""},{"no":4,"name":"조규태","grade":"B1","note":"","age":40,"sex":"남","weight":61.0,"win":0.0,"yeon":33.3,"tri":66.7,"score":5.33,"score_rank":3,"st":18.27,"recent8":"3322 5441","motor":"106·4.31·24%/39%","motor_yeon":24.4,"motor_tri":39.1,"boat_yeon":39.0,"motor_rank":5,"boat_rank":2,"course_yeon":0.0,"course_n":1,"p1":0.1457,"top3":0.1457,"role":"변수"},{"no":5,"name":"홍기철","grade":"B1","note":"","age":44,"sex":"남","weight":67.0,"win":0.0,"yeon":33.3,"tri":33.3,"score":2.83,"score_rank":6,"st":18.38,"recent8":"2604 5256","motor":"103·5.20·32%/52%","motor_yeon":32.1,"motor_tri":52.5,"boat_yeon":25.8,"motor_rank":4,"boat_rank":6,"course_yeon":100.0,"course_n":1,"p1":0.0564,"top3":0.0564,"role":""},{"no":6,"name":"박설희","grade":"B2","note":"","age":44,"sex":"여","weight":61.0,"win":16.7,"yeon":50.0,"tri":50.0,"score":5.75,"score_rank":1,"st":18.2,"recent8":"2164 2446","motor":"099·5.77·41%/59%","motor_yeon":41.1,"motor_tri":58.6,"boat_yeon":32.6,"motor_rank":2,"boat_rank":4,"course_yeon":0.0,"course_n":0,"p1":0.2389,"top3":0.2389,"role":"B"}],"pairs":[{"a":1,"b":6,"p":0.1994},{"a":1,"b":2,"p":0.1279},{"a":1,"b":4,"p":0.1153},{"a":2,"b":6,"p":0.096},{"a":4,"b":6,"p":0.0865},{"a":1,"b":3,"p":0.0733},{"a":2,"b":4,"p":0.0552},{"a":3,"b":6,"p":0.0549},{"a":1,"b":5,"p":0.0427},{"a":2,"b":3,"p":0.035},{"a":5,"b":6,"p":0.032},{"a":3,"b":4,"p":0.0315},{"a":2,"b":5,"p":0.0204},{"a":4,"b":5,"p":0.0183},{"a":3,"b":5,"p":0.0116}],"p_axis_top3":0.304,"pair":{"badge":"A 우위 · ★ 2착 폭탄","note":"A 1번 김국흠이 1착 축(승률 17%·보트 5위는 약점). 6번 박설희(득점 1위)는 6코스 1착 0/22라 1착에서 빼고 1→6 받침으로만. ★ 2번 한진(모터·보트 1위·득점 4위)이 2착에 오면 배당이 커지는 판 — 1→4 주력 + ★ 1→2 2착 폭탄, ★→A(2→1)·4→1 받침.","main":[{"seq":"1→4","p":6.4}],"sub":[{"seq":"1→6","p":10.4},{"seq":"2→1","p":5.8},{"seq":"4→1","p":5.2}],"bomb":[{"seq":"1→2","p":7.0}],"starbet":"쌍승은 1→4 주력 + ★ 한진 2착 폭탄(1→2) + 1→6·2→1·4→1 받침 — 6번 박설희는 6코스라 2착으로만"}}],"pairUpdate":"13:50 갱신 · 남은 7R~17R 쌍승 중심 재구성 (6번 코스 1착 제외 · 1코스 약체 판 5번 코스 활용)"};
-const COL = {1:['#F8FAFC','#0B1220'],2:['#1F2937','#F8FAFC'],3:['#EF4444','#FFFFFF'],
-  4:['#3B82F6','#FFFFFF'],5:['#FACC15','#111111'],6:['#22C55E','#052E16'],7:['#FB923C','#241000']};
-const pct = p => Math.round(p*100)+'%';
+const DATA = {"date":"2026-12-18","weekday":"금","meet":"제50회 1일차","venues":"창원 5경주(우수) + 광명 16경주(선발 1~5·우수 6~12·특선 13~16) = 21경주","notices":["KCYCLE 확정출주표(50회 1일, 12/17 19:30 게시) 기준 21경주 · 전 경주 5주회 선두고정 1691m · 결장·선수교체 속보 없음","⚠️ 편성 불일치: 부산 스포원·창원레포츠파크 공지·레이스나우는 창원 06(10:35)+부산 01~06(12:55~14:51)+광명 07~16 = 22경주로 안내. KCYCLE 확정표에는 창원 06과 부산 01~06이 없고 같은 시각에 광명 01~06(선발 1~5·우수 06)이 실려 있습니다. 이 보드는 KCYCLE 확정출주표(발권 기준)대로 21경주로 편성했습니다."],"star_list":[{"venue":"창원","no":2,"time":"11:23","tags":"축 밀림 주의 · 하위득점 3착 폭탄"},{"venue":"창원","no":3,"time":"11:46","tags":"축 밀림 주의 · 하위득점 3착 폭탄"},{"venue":"창원","no":5,"time":"12:32","tags":"하위득점 3착 폭탄 · 삼연 공백"},{"venue":"광명","no":2,"time":"13:18","tags":"축 밀림 주의 · 1·2위 득점 동률"},{"venue":"광명","no":9,"time":"16:03","tags":"하위득점 3착 폭탄"},{"venue":"광명","no":11,"time":"16:51","tags":"축 밀림 주의 · 전원 등급 변동"},{"venue":"광명","no":13,"time":"17:44","tags":"축 밀림 주의 · 하위득점 3착 폭탄 · 삼연 공백 · 전원 등급 변동"}],"races":[{"venue":"창원","no":1,"grade":"우수","time":"11:00","cond":"5주회 선두고정(1691m)","n":7,"top4":[2,5,3,6],"axis":2,"slot2":5,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":2,"b":5,"p":0.2052},{"a":2,"b":3,"p":0.1613},{"a":2,"b":6,"p":0.1395}],"tri4":[{"set":[2,3,5],"p":0.1573},{"set":[2,5,6],"p":0.1358},{"set":[2,3,6],"p":0.1032},{"set":[2,4,5],"p":0.0739}],"pairs":[{"a":2,"b":5,"p":0.2052},{"a":2,"b":3,"p":0.1613},{"a":2,"b":6,"p":0.1395},{"a":2,"b":4,"p":0.0802},{"a":2,"b":7,"p":0.0676},{"a":3,"b":5,"p":0.0533},{"a":5,"b":6,"p":0.0449},{"a":1,"b":2,"p":0.044},{"a":3,"b":6,"p":0.0344},{"a":4,"b":5,"p":0.0257},{"a":5,"b":7,"p":0.0211},{"a":3,"b":4,"p":0.0205}],"why":"1번 칸 2번 이형민 — 득점 96.29(경주 1위)·승률 31%·삼연 79%(1위), 마크·200m 11\"31","why2":"2번 칸 5번 김범중 — 삼연 73%(2위)·득점 94.25(2위)·마크, 등급 A1→A2 · 3·4번 칸 3번 김선구(삼연 62%(3위))·6번 임대성(삼연 58%(4위))","guide":"삼복 4구멍 2-3-5 · 2-5-6 · 2-3-6 · 2-4-5 중심 / 쌍복승 2–5 21% · 내선(1~3번) 3명","star":"","star_tags":"","gap12":2.04,"tri60":3,"inner":3,"racers":[{"no":1,"name":"천호성","career":"18기/39세","gear":3.92,"t200":"11\"37","train":"부산","win":5.0,"yeon":12.0,"tri":23.0,"top3":13,"starts":57,"grade":"A3","pgrade":"A2","score_v":90.32,"score_o":89.99,"orank":298,"orank_tot":574,"style":"마크","trank":7,"srank":7,"p1":0.0382,"top2":0.1084},{"no":2,"name":"이형민","career":"24기/36세","gear":3.93,"t200":"11\"31","train":"창원상남","win":31.0,"yeon":56.0,"tri":79.0,"top3":31,"starts":39,"grade":"A1","pgrade":"A1","score_v":96.29,"score_o":97.63,"orank":61,"orank_tot":574,"style":"마크","trank":1,"srank":1,"p1":0.4211,"top2":0.8096},{"no":3,"name":"김선구","career":"27기/29세","gear":3.92,"t200":"11\"28","train":"신사","win":2.0,"yeon":36.0,"tri":62.0,"top3":29,"starts":47,"grade":"A1","pgrade":"A1","score_v":94.03,"score_o":94.32,"orank":150,"orank_tot":574,"style":"마크","trank":3,"srank":3,"p1":0.1337,"top2":0.3508},{"no":4,"name":"신동현","career":"23기/36세","gear":3.92,"t200":"11\"14","train":"청주","win":15.0,"yeon":24.0,"tri":49.0,"top3":27,"starts":55,"grade":"A3","pgrade":"A2","score_v":91.57,"score_o":88.54,"orank":366,"orank_tot":574,"style":"마크","trank":5,"srank":6,"p1":0.0683,"top2":0.1904},{"no":5,"name":"김범중","career":"26기/28세","gear":3.92,"t200":"11\"50","train":"금정","win":10.0,"yeon":41.0,"tri":73.0,"top3":30,"starts":41,"grade":"A2","pgrade":"A1","score_v":94.25,"score_o":92.42,"orank":206,"orank_tot":574,"style":"마크","trank":2,"srank":2,"p1":0.1661,"top2":0.4202},{"no":6,"name":"임대성","career":"28기/26세","gear":3.92,"t200":"11\"36","train":"충남계룡","win":18.0,"yeon":40.0,"tri":58.0,"top3":32,"starts":55,"grade":"A1","pgrade":"A1","score_v":93.05,"score_o":93.8,"orank":164,"orank_tot":574,"style":"선행","trank":4,"srank":4,"p1":0.1151,"top2":0.3095},{"no":7,"name":"이용희","career":"13기/45세","gear":3.92,"t200":"11\"33","train":"동서울","win":0.0,"yeon":11.0,"tri":33.0,"top3":15,"starts":45,"grade":"A3","pgrade":"A2","score_v":91.92,"score_o":89.15,"orank":333,"orank_tot":574,"style":"마크","trank":6,"srank":5,"p1":0.0576,"top2":0.1611}]},{"venue":"창원","no":2,"grade":"우수","time":"11:23","cond":"5주회 선두고정(1691m)","n":7,"top4":[6,5,1,2],"axis":6,"slot2":5,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":1,"b":6,"p":0.2378},{"a":5,"b":6,"p":0.1086},{"a":6,"b":7,"p":0.102}],"tri4":[{"set":[1,5,6],"p":0.1603},{"set":[1,2,6],"p":0.148},{"set":[1,6,7],"p":0.1452},{"set":[2,5,6],"p":0.0602}],"pairs":[{"a":1,"b":6,"p":0.2378},{"a":5,"b":6,"p":0.1086},{"a":6,"b":7,"p":0.102},{"a":2,"b":6,"p":0.1015},{"a":1,"b":5,"p":0.0753},{"a":1,"b":7,"p":0.0681},{"a":1,"b":2,"p":0.0673},{"a":3,"b":6,"p":0.0382},{"a":5,"b":7,"p":0.0325},{"a":2,"b":5,"p":0.0314},{"a":2,"b":7,"p":0.0292},{"a":1,"b":3,"p":0.0259}],"why":"1번 칸 6번 김원정 — 득점 95.23(경주 2위)·승률 26%·삼연 71%(2위), 추입·200m 11\"58","why2":"2번 칸 5번 신광호 — 삼연 75%(1위)·득점 91.52(5위)·선행, 등급 B1→A2 · 3·4번 칸 1번 마민준(삼연 24%(5위))·2번 오기호(삼연 42%(4위))","guide":"삼복 4구멍 1-5-6 · 1-2-6 · 1-6-7 · 2-5-6 중심 / 쌍복승 1–6 24% · 내선(1~3번) 3명 · 1·2위 득점차 0.32, 삼연 상위 저득점 5번","star":"축 밀림 주의 · 하위득점 3착 폭탄","star_tags":"축 밀림 주의 · 하위득점 3착 폭탄","gap12":0.32,"tri60":2,"inner":3,"racers":[{"no":1,"name":"마민준","career":"29기/26세","gear":3.93,"t200":"11\"47","train":"부산","win":12.0,"yeon":20.0,"tri":24.0,"top3":12,"starts":50,"grade":"A1","pgrade":"S3","score_v":95.55,"score_o":94.47,"orank":144,"orank_tot":574,"style":"선행","trank":5,"srank":1,"p1":0.2436,"top2":0.5562},{"no":2,"name":"오기호","career":"24기/32세","gear":3.92,"t200":"11\"60","train":"동서울","win":12.0,"yeon":25.0,"tri":42.0,"top3":25,"starts":59,"grade":"A3","pgrade":"A3","score_v":92.59,"score_o":89.83,"orank":305,"orank_tot":574,"style":"선행","trank":4,"srank":3,"p1":0.1124,"top2":0.2962},{"no":3,"name":"장태찬","career":"11기/50세","gear":3.92,"t200":"11\"61","train":"대전","win":0.0,"yeon":0.0,"tri":20.0,"top3":3,"starts":15,"grade":"A3","pgrade":"A3","score_v":90.38,"score_o":90.23,"orank":290,"orank_tot":574,"style":"젖히기","trank":6,"srank":6,"p1":0.0432,"top2":0.1209},{"no":4,"name":"김근영","career":"11기/45세","gear":3.92,"t200":"11\"03","train":"청평","win":3.0,"yeon":3.0,"tri":8.0,"top3":3,"starts":39,"grade":"A3","pgrade":"A2","score_v":88.22,"score_o":87.45,"orank":402,"orank_tot":574,"style":"마크","trank":7,"srank":7,"p1":0.022,"top2":0.0608},{"no":5,"name":"신광호","career":"30기/25세","gear":3.93,"t200":"11\"76","train":"청주","win":28.0,"yeon":60.0,"tri":75.0,"top3":45,"starts":60,"grade":"A2","pgrade":"B1","score_v":91.52,"score_o":91.91,"orank":227,"orank_tot":574,"style":"선행","trank":1,"srank":5,"p1":0.1225,"top2":0.3171},{"no":6,"name":"김원정","career":"16기/41세","gear":3.92,"t200":"11\"58","train":"월평","win":26.0,"yeon":48.0,"tri":71.0,"top3":41,"starts":58,"grade":"A1","pgrade":"A1","score_v":95.23,"score_o":97.12,"orank":71,"orank_tot":574,"style":"추입","trank":2,"srank":2,"p1":0.3432,"top2":0.7036},{"no":7,"name":"김로운","career":"28기/27세","gear":3.92,"t200":"11\"21","train":"금정","win":27.0,"yeon":43.0,"tri":59.0,"top3":33,"starts":56,"grade":"A2","pgrade":"B1","score_v":91.68,"score_o":92.42,"orank":207,"orank_tot":574,"style":"선행","trank":3,"srank":4,"p1":0.1132,"top2":0.2951}]},{"venue":"창원","no":3,"grade":"우수","time":"11:46","cond":"5주회 선두고정(1691m)","n":7,"top4":[1,5,3,7],"axis":1,"slot2":5,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":1,"b":5,"p":0.4486},{"a":1,"b":3,"p":0.0736},{"a":1,"b":7,"p":0.0707}],"tri4":[{"set":[1,3,5],"p":0.222},{"set":[1,5,7],"p":0.2116},{"set":[1,5,6],"p":0.1754},{"set":[1,2,5],"p":0.1279}],"pairs":[{"a":1,"b":5,"p":0.4486},{"a":1,"b":3,"p":0.0736},{"a":1,"b":7,"p":0.0707},{"a":3,"b":5,"p":0.0685},{"a":5,"b":7,"p":0.0652},{"a":1,"b":6,"p":0.0565},{"a":5,"b":6,"p":0.0551},{"a":1,"b":2,"p":0.0424},{"a":2,"b":5,"p":0.0406},{"a":1,"b":4,"p":0.0143},{"a":4,"b":5,"p":0.0137},{"a":3,"b":7,"p":0.0099}],"why":"1번 칸 1번 오은섭 — 득점 95.26(경주 2위)·승률 41%·삼연 71%(1위), 선행·200m 11\"52","why2":"2번 칸 5번 정윤혁 — 삼연 59%(3위)·득점 95.68(1위)·추입, 등급 S3→A1 · 3·4번 칸 3번 주병환(삼연 48%(4위))·7번 임진섭(삼연 31%(5위))","guide":"삼복 4구멍 1-3-5 · 1-5-7 · 1-5-6 · 1-2-5 중심 / 쌍복승 1–5 45% · 내선(1~3번) 3명 · 1·2위 득점차 0.42, 삼연 상위 저득점 6번","star":"축 밀림 주의 · 하위득점 3착 폭탄","star_tags":"축 밀림 주의 · 하위득점 3착 폭탄","gap12":0.42,"tri60":2,"inner":3,"racers":[{"no":1,"name":"오은섭","career":"29기/27세","gear":3.92,"t200":"11\"52","train":"서울개인","win":41.0,"yeon":63.0,"tri":71.0,"top3":40,"starts":56,"grade":"A1","pgrade":"A1","score_v":95.26,"score_o":96.72,"orank":83,"orank_tot":574,"style":"선행","trank":1,"srank":2,"p1":0.3796,"top2":0.7798},{"no":2,"name":"장경동","career":"16기/41세","gear":3.92,"t200":"11\"13","train":"신사","win":4.0,"yeon":16.0,"tri":21.0,"top3":12,"starts":56,"grade":"A3","pgrade":"A2","score_v":90.44,"score_o":90.15,"orank":294,"orank_tot":574,"style":"추입","trank":6,"srank":5,"p1":0.042,"top2":0.1359},{"no":3,"name":"주병환","career":"21기/40세","gear":3.92,"t200":"11\"45","train":"월평","win":6.0,"yeon":26.0,"tri":48.0,"top3":26,"starts":54,"grade":"A2","pgrade":"A2","score_v":91.56,"score_o":92.91,"orank":194,"orank_tot":574,"style":"마크","trank":4,"srank":4,"p1":0.0716,"top2":0.2245},{"no":4,"name":"박진우","career":"06기/49세","gear":3.92,"t200":"11\"28","train":"팔당","win":0.0,"yeon":0.0,"tri":3.0,"top3":1,"starts":36,"grade":"A3","pgrade":"A3","score_v":87.51,"score_o":87.98,"orank":384,"orank_tot":574,"style":"마크","trank":7,"srank":7,"p1":0.0148,"top2":0.0486},{"no":5,"name":"정윤혁","career":"29기/28세","gear":3.93,"t200":"11\"37","train":"동서울","win":41.0,"yeon":50.0,"tri":59.0,"top3":13,"starts":22,"grade":"A1","pgrade":"S3","score_v":95.68,"score_o":95.58,"orank":115,"orank_tot":574,"style":"추입","trank":3,"srank":1,"p1":0.3678,"top2":0.7652},{"no":6,"name":"신주헌","career":"30기/24세","gear":3.92,"t200":"11\"08","train":"수성","win":17.0,"yeon":35.0,"tri":63.0,"top3":34,"starts":54,"grade":"A3","pgrade":"B1","score_v":90.07,"score_o":89.98,"orank":299,"orank_tot":574,"style":"선행","trank":2,"srank":6,"p1":0.0562,"top2":0.1809},{"no":7,"name":"임진섭","career":"21기/38세","gear":3.93,"t200":"11\"29","train":"대구","win":4.0,"yeon":11.0,"tri":31.0,"top3":17,"starts":55,"grade":"A2","pgrade":"A2","score_v":91.95,"score_o":91.63,"orank":237,"orank_tot":574,"style":"마크","trank":5,"srank":3,"p1":0.068,"top2":0.215}]},{"venue":"창원","no":4,"grade":"우수","time":"12:09","cond":"5주회 선두고정(1691m)","n":7,"top4":[5,2,7,3],"axis":5,"slot2":2,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":2,"b":5,"p":0.3156},{"a":5,"b":7,"p":0.1535},{"a":3,"b":5,"p":0.0913}],"tri4":[{"set":[2,5,7],"p":0.2563},{"set":[2,3,5],"p":0.1449},{"set":[2,5,6],"p":0.0904},{"set":[2,4,5],"p":0.088}],"pairs":[{"a":2,"b":5,"p":0.3156},{"a":5,"b":7,"p":0.1535},{"a":3,"b":5,"p":0.0913},{"a":2,"b":7,"p":0.078},{"a":5,"b":6,"p":0.0592},{"a":4,"b":5,"p":0.0591},{"a":2,"b":3,"p":0.0443},{"a":1,"b":5,"p":0.0377},{"a":2,"b":6,"p":0.0285},{"a":2,"b":4,"p":0.0265},{"a":3,"b":7,"p":0.0213},{"a":1,"b":2,"p":0.0176}],"why":"1번 칸 5번 이찬우 — 득점 96.36(경주 1위)·승률 32%·삼연 75%(1위), 추입·200m 11\"46","why2":"2번 칸 2번 김민수 — 삼연 68%(2위)·득점 95.12(2위)·선행 · 3·4번 칸 7번 김태현(삼연 52%(4위))·3번 김지호(삼연 62%(3위))","guide":"삼복 4구멍 2-5-7 · 2-3-5 · 2-5-6 · 2-4-5 중심 / 쌍복승 2–5 32% · 내선(1~3번) 3명 · 1·2위 득점차 1.24","star":"","star_tags":"","gap12":1.24,"tri60":3,"inner":3,"racers":[{"no":1,"name":"전영조","career":"20기/39세","gear":3.92,"t200":"11\"13","train":"부산","win":18.0,"yeon":25.0,"tri":37.0,"top3":22,"starts":60,"grade":"A3","pgrade":"B1","score_v":88.64,"score_o":88.25,"orank":378,"orank_tot":574,"style":"추입","trank":5,"srank":7,"p1":0.0311,"top2":0.0951},{"no":2,"name":"김민수","career":"25기/31세","gear":3.93,"t200":"11\"84","train":"금정","win":14.0,"yeon":43.0,"tri":68.0,"top3":38,"starts":56,"grade":"A2","pgrade":"A2","score_v":95.12,"score_o":93.35,"orank":179,"orank_tot":574,"style":"선행","trank":2,"srank":2,"p1":0.2441,"top2":0.5746},{"no":3,"name":"김지호","career":"30기/29세","gear":3.92,"t200":"11\"63","train":"김포","win":35.0,"yeon":48.0,"tri":62.0,"top3":32,"starts":52,"grade":"A2","pgrade":"B1","score_v":90.56,"score_o":91.01,"orank":261,"orank_tot":574,"style":"선행","trank":3,"srank":6,"p1":0.0757,"top2":0.2209},{"no":4,"name":"이으뜸","career":"20기/37세","gear":3.92,"t200":"11\"44","train":"신사","win":7.0,"yeon":7.0,"tri":21.0,"top3":3,"starts":14,"grade":"A3","pgrade":"A1","score_v":91.08,"score_o":90.2,"orank":291,"orank_tot":574,"style":"젖히기","trank":7,"srank":5,"p1":0.0471,"top2":0.1407},{"no":5,"name":"이찬우","career":"21기/37세","gear":3.92,"t200":"11\"46","train":"청주","win":32.0,"yeon":58.0,"tri":75.0,"top3":43,"starts":57,"grade":"A1","pgrade":"A2","score_v":96.36,"score_o":96.52,"orank":87,"orank_tot":574,"style":"추입","trank":1,"srank":1,"p1":0.4249,"top2":0.823},{"no":6,"name":"배정현","career":"21기/38세","gear":3.92,"t200":"11\"75","train":"창원상남","win":4.0,"yeon":16.0,"tri":25.0,"top3":14,"starts":57,"grade":"A3","pgrade":"A1","score_v":91.27,"score_o":89.21,"orank":329,"orank_tot":574,"style":"마크","trank":6,"srank":4,"p1":0.0502,"top2":0.1463},{"no":7,"name":"김태현","career":"25기/31세","gear":3.93,"t200":"11\"38","train":"경남진해","win":12.0,"yeon":30.0,"tri":52.0,"top3":26,"starts":50,"grade":"A1","pgrade":"A1","score_v":93.56,"score_o":93.96,"orank":161,"orank_tot":574,"style":"마크","trank":4,"srank":3,"p1":0.1269,"top2":0.3495}]},{"venue":"창원","no":5,"grade":"우수","time":"12:32","cond":"5주회 선두고정(1691m)","n":7,"top4":[3,1,6,5],"axis":3,"slot2":1,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":3,"b":6,"p":0.2438},{"a":1,"b":3,"p":0.2299},{"a":3,"b":5,"p":0.1014}],"tri4":[{"set":[1,3,6],"p":0.2628},{"set":[3,5,6],"p":0.1073},{"set":[1,3,5],"p":0.1005},{"set":[3,6,7],"p":0.0756}],"pairs":[{"a":3,"b":6,"p":0.2438},{"a":1,"b":3,"p":0.2299},{"a":3,"b":5,"p":0.1014},{"a":3,"b":7,"p":0.0749},{"a":1,"b":6,"p":0.0677},{"a":2,"b":3,"p":0.0598},{"a":3,"b":4,"p":0.0355},{"a":5,"b":6,"p":0.0299},{"a":1,"b":5,"p":0.0287},{"a":6,"b":7,"p":0.0218},{"a":1,"b":7,"p":0.0207},{"a":2,"b":6,"p":0.0172}],"why":"1번 칸 3번 김주호 — 득점 97.68(경주 1위)·승률 28%·삼연 47%(3위), 선행·200m 11\"17","why2":"2번 칸 1번 김두용 — 삼연 55%(1위)·득점 94.30(3위)·마크, 등급 A2→A1 · 3·4번 칸 6번 김태율(삼연 44%(4위))·5번 노태경(삼연 48%(2위))","guide":"삼복 4구멍 1-3-6 · 3-5-6 · 1-3-5 · 3-6-7 중심 / 쌍복승 3–6 24% · 내선(1~3번) 3명 · 삼연 60% 이상 0명, 삼연 상위 저득점 5번","star":"하위득점 3착 폭탄 · 삼연 공백","star_tags":"하위득점 3착 폭탄 · 삼연 공백","gap12":2.75,"tri60":0,"inner":3,"racers":[{"no":1,"name":"김두용","career":"27기/30세","gear":3.92,"t200":"10\"99","train":"수성","win":12.0,"yeon":28.0,"tri":55.0,"top3":32,"starts":58,"grade":"A1","pgrade":"A2","score_v":94.3,"score_o":94.37,"orank":146,"orank_tot":574,"style":"마크","trank":1,"srank":3,"p1":0.1619,"top2":0.4297},{"no":2,"name":"김지식","career":"23기/36세","gear":3.92,"t200":"11\"28","train":"미원","win":0.0,"yeon":19.0,"tri":25.0,"top3":4,"starts":16,"grade":"A3","pgrade":"A3","score_v":91.02,"score_o":89.74,"orank":307,"orank_tot":574,"style":"마크","trank":6,"srank":6,"p1":0.0441,"top2":0.1297},{"no":3,"name":"김주호","career":"23기/35세","gear":3.92,"t200":"11\"17","train":"동서울","win":28.0,"yeon":42.0,"tri":47.0,"top3":25,"starts":53,"grade":"A1","pgrade":"S3","score_v":97.68,"score_o":95.58,"orank":115,"orank_tot":574,"style":"선행","trank":3,"srank":1,"p1":0.4593,"top2":0.865},{"no":4,"name":"손진철","career":"13기/44세","gear":3.92,"t200":"11\"71","train":"월평","win":2.0,"yeon":9.0,"tri":16.0,"top3":9,"starts":58,"grade":"A3","pgrade":"A3","score_v":89.8,"score_o":89.1,"orank":334,"orank_tot":574,"style":"마크","trank":7,"srank":7,"p1":0.0278,"top2":0.0838},{"no":5,"name":"노태경","career":"13기/43세","gear":3.92,"t200":"11\"46","train":"동광주","win":18.0,"yeon":32.0,"tri":48.0,"top3":27,"starts":56,"grade":"A3","pgrade":"B1","score_v":91.9,"score_o":90.43,"orank":280,"orank_tot":574,"style":"마크","trank":2,"srank":4,"p1":0.0775,"top2":0.224},{"no":6,"name":"김태율","career":"28기/27세","gear":3.93,"t200":"11\"34","train":"창원상남","win":15.0,"yeon":31.0,"tri":44.0,"top3":24,"starts":55,"grade":"A2","pgrade":"S3","score_v":94.93,"score_o":93.29,"orank":180,"orank_tot":574,"style":"마크","trank":4,"srank":2,"p1":0.1727,"top2":0.4504},{"no":7,"name":"주윤호","career":"16기/42세","gear":3.92,"t200":"11\"38","train":"경기개인","win":6.0,"yeon":21.0,"tri":37.0,"top3":19,"starts":52,"grade":"A2","pgrade":"A2","score_v":91.54,"score_o":91.89,"orank":229,"orank_tot":574,"style":"마크","trank":5,"srank":5,"p1":0.0567,"top2":0.1674}]},{"venue":"광명","no":1,"grade":"선발","time":"12:55","cond":"5주회 선두고정(1691m)","n":7,"top4":[1,3,4,2],"axis":1,"slot2":3,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":1,"b":3,"p":0.4032},{"a":1,"b":4,"p":0.1431},{"a":1,"b":2,"p":0.0904}],"tri4":[{"set":[1,3,4],"p":0.3139},{"set":[1,2,3],"p":0.1941},{"set":[1,3,7],"p":0.1095},{"set":[1,3,5],"p":0.0787}],"pairs":[{"a":1,"b":3,"p":0.4032},{"a":1,"b":4,"p":0.1431},{"a":1,"b":2,"p":0.0904},{"a":3,"b":4,"p":0.0795},{"a":1,"b":7,"p":0.0517},{"a":2,"b":3,"p":0.0509},{"a":1,"b":5,"p":0.0369},{"a":3,"b":7,"p":0.0291},{"a":1,"b":6,"p":0.0224},{"a":3,"b":5,"p":0.0212},{"a":2,"b":4,"p":0.0183},{"a":3,"b":6,"p":0.0136}],"why":"1번 칸 1번 송현희 — 득점 89.08(경주 2위)·승률 41%·삼연 69%(1위), 선행·200m 12\"02","why2":"2번 칸 3번 조동우 — 삼연 36%(3위)·득점 89.93(1위)·마크, 등급 A3→B1 · 3·4번 칸 4번 신익희(삼연 54%(2위))·2번 유일선(삼연 32%(4위))","guide":"삼복 4구멍 1-3-4 · 1-2-3 · 1-3-7 · 1-3-5 중심 / 쌍복승 1–3 40% · 내선(1~3번) 3명 · 1·2위 득점차 0.85","star":"","star_tags":"","gap12":0.85,"tri60":1,"inner":3,"racers":[{"no":1,"name":"송현희","career":"14기/45세","gear":3.92,"t200":"12\"02","train":"일산","win":41.0,"yeon":63.0,"tri":69.0,"top3":34,"starts":49,"grade":"B1","pgrade":"B1","score_v":89.08,"score_o":88.7,"orank":356,"orank_tot":593,"style":"선행","trank":1,"srank":2,"p1":0.4439,"top2":0.8542},{"no":2,"name":"유일선","career":"07기/52세","gear":3.92,"t200":"11\"80","train":"팔당","win":4.0,"yeon":14.0,"tri":32.0,"top3":16,"starts":50,"grade":"B2","pgrade":"A3","score_v":85.33,"score_o":84.77,"orank":478,"orank_tot":593,"style":"마크","trank":4,"srank":4,"p1":0.0714,"top2":0.2226},{"no":3,"name":"조동우","career":"17기/40세","gear":3.92,"t200":"11\"84","train":"부산","win":9.0,"yeon":21.0,"tri":36.0,"top3":19,"starts":53,"grade":"B1","pgrade":"A3","score_v":89.93,"score_o":89.53,"orank":315,"orank_tot":593,"style":"마크","trank":3,"srank":1,"p1":0.2845,"top2":0.6554},{"no":4,"name":"신익희","career":"10기/50세","gear":3.92,"t200":"11\"64","train":"전주","win":0.0,"yeon":17.0,"tri":54.0,"top3":22,"starts":41,"grade":"B2","pgrade":"B2","score_v":86.6,"score_o":86.74,"orank":428,"orank_tot":593,"style":"마크","trank":2,"srank":3,"p1":0.1108,"top2":0.3312},{"no":5,"name":"한기봉","career":"09기/48세","gear":3.92,"t200":"12\"08","train":"서울A","win":0.0,"yeon":2.0,"tri":24.0,"top3":12,"starts":50,"grade":"B3","pgrade":"B3","score_v":82.81,"score_o":82.09,"orank":548,"orank_tot":593,"style":"선행","trank":5,"srank":6,"p1":0.0291,"top2":0.0952},{"no":6,"name":"박경태","career":"18기/43세","gear":3.92,"t200":"11\"92","train":"팔당","win":0.0,"yeon":0.0,"tri":2.0,"top3":1,"starts":42,"grade":"B3","pgrade":"B3","score_v":81.74,"score_o":81.08,"orank":567,"orank_tot":593,"style":"마크","trank":7,"srank":7,"p1":0.0183,"top2":0.0594},{"no":7,"name":"강양한","career":"10기/45세","gear":3.92,"t200":"11\"81","train":"대전","win":0.0,"yeon":4.0,"tri":12.0,"top3":6,"starts":49,"grade":"B3","pgrade":"B2","score_v":84.27,"score_o":83.4,"orank":507,"orank_tot":593,"style":"마크","trank":6,"srank":5,"p1":0.042,"top2":0.1319}]},{"venue":"광명","no":2,"grade":"선발","time":"13:18","cond":"5주회 선두고정(1691m)","n":7,"top4":[3,5,7,1],"axis":3,"slot2":5,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":3,"b":5,"p":0.2962},{"a":3,"b":7,"p":0.1204},{"a":5,"b":7,"p":0.1146}],"tri4":[{"set":[3,5,7],"p":0.2521},{"set":[1,3,5],"p":0.1142},{"set":[2,3,5],"p":0.1141},{"set":[3,5,6],"p":0.0978}],"pairs":[{"a":3,"b":5,"p":0.2962},{"a":3,"b":7,"p":0.1204},{"a":5,"b":7,"p":0.1146},{"a":1,"b":3,"p":0.0593},{"a":2,"b":3,"p":0.0578},{"a":1,"b":5,"p":0.0551},{"a":2,"b":5,"p":0.052},{"a":3,"b":6,"p":0.0499},{"a":5,"b":6,"p":0.047},{"a":1,"b":7,"p":0.0218},{"a":2,"b":7,"p":0.0211},{"a":3,"b":4,"p":0.0203}],"why":"1번 칸 3번 이한성 — 득점 88.52(경주 1위)·승률 23%·삼연 65%(1위), 추입·200m 12\"55","why2":"2번 칸 5번 문승기 — 삼연 45%(3위)·득점 88.44(2위)·추입, 등급 A3→B1 · 3·4번 칸 7번 한상진(삼연 60%(2위))·1번 임지춘(삼연 31%(4위))","guide":"삼복 4구멍 3-5-7 · 1-3-5 · 2-3-5 · 3-5-6 중심 / 쌍복승 3–5 30% · 내선(1~3번) 3명 · 1·2위 득점차 0.08","star":"축 밀림 주의 · 1·2위 득점 동률","star_tags":"축 밀림 주의 · 1·2위 득점 동률","gap12":0.08,"tri60":2,"inner":3,"racers":[{"no":1,"name":"임지춘","career":"12기/45세","gear":3.92,"t200":"11\"88","train":"전주","win":6.0,"yeon":18.0,"tri":31.0,"top3":15,"starts":49,"grade":"B2","pgrade":"B2","score_v":84.57,"score_o":85.06,"orank":466,"orank_tot":593,"style":"젖히기","trank":4,"srank":6,"p1":0.0704,"top2":0.1945},{"no":2,"name":"강성배","career":"10기/48세","gear":3.86,"t200":"11\"78","train":"광주","win":4.0,"yeon":14.0,"tri":21.0,"top3":12,"starts":56,"grade":"B3","pgrade":"B3","score_v":84.88,"score_o":84.01,"orank":494,"orank_tot":593,"style":"추입","trank":6,"srank":4,"p1":0.0672,"top2":0.1903},{"no":3,"name":"이한성","career":"06기/51세","gear":3.92,"t200":"12\"55","train":"광주개인","win":23.0,"yeon":50.0,"tri":65.0,"top3":34,"starts":52,"grade":"B1","pgrade":"B1","score_v":88.52,"score_o":88.58,"orank":365,"orank_tot":593,"style":"추입","trank":1,"srank":1,"p1":0.3259,"top2":0.6863},{"no":4,"name":"이상준","career":"11기/45세","gear":3.92,"t200":"11\"76","train":"미원","win":0.0,"yeon":4.0,"tri":7.0,"top3":2,"starts":28,"grade":"B3","pgrade":"B2","score_v":82.21,"score_o":80.94,"orank":569,"orank_tot":593,"style":"마크","trank":7,"srank":7,"p1":0.0254,"top2":0.0733},{"no":5,"name":"문승기","career":"16기/39세","gear":3.92,"t200":"11\"89","train":"부산","win":36.0,"yeon":43.0,"tri":45.0,"top3":20,"starts":44,"grade":"B1","pgrade":"A3","score_v":88.44,"score_o":90.65,"orank":271,"orank_tot":593,"style":"추입","trank":3,"srank":2,"p1":0.3095,"top2":0.666},{"no":6,"name":"이은우","career":"10기/47세","gear":3.92,"t200":"11\"77","train":"서울A","win":0.0,"yeon":4.0,"tri":25.0,"top3":13,"starts":52,"grade":"B2","pgrade":"B3","score_v":84.63,"score_o":85.96,"orank":449,"orank_tot":593,"style":"마크","trank":5,"srank":5,"p1":0.0605,"top2":0.1687},{"no":7,"name":"한상진","career":"12기/46세","gear":3.92,"t200":"11\"93","train":"인천","win":9.0,"yeon":32.0,"tri":60.0,"top3":28,"starts":47,"grade":"B2","pgrade":"B2","score_v":86.42,"score_o":86.56,"orank":434,"orank_tot":593,"style":"선행","trank":2,"srank":3,"p1":0.1411,"top2":0.3708}]},{"venue":"광명","no":3,"grade":"선발","time":"13:41","cond":"5주회 선두고정(1691m)","n":7,"top4":[2,6,3,5],"axis":2,"slot2":6,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":2,"b":6,"p":0.3344},{"a":2,"b":3,"p":0.2666},{"a":3,"b":6,"p":0.1165}],"tri4":[{"set":[2,3,6],"p":0.4751},{"set":[2,5,6],"p":0.0804},{"set":[2,4,6],"p":0.059},{"set":[2,3,5],"p":0.0589}],"pairs":[{"a":2,"b":6,"p":0.3344},{"a":2,"b":3,"p":0.2666},{"a":3,"b":6,"p":0.1165},{"a":2,"b":5,"p":0.0506},{"a":2,"b":4,"p":0.038},{"a":1,"b":2,"p":0.0324},{"a":2,"b":7,"p":0.0299},{"a":5,"b":6,"p":0.0225},{"a":3,"b":5,"p":0.0173},{"a":4,"b":6,"p":0.0171},{"a":1,"b":6,"p":0.0147},{"a":3,"b":4,"p":0.0133}],"why":"1번 칸 2번 김학철 — 득점 88.55(경주 1위)·승률 33%·삼연 78%(1위), 선행·200m 11\"86","why2":"2번 칸 6번 손용호 — 삼연 63%(2위)·득점 87.63(2위)·마크, 등급 A3→B1 · 3·4번 칸 3번 이흥주(삼연 56%(3위))·5번 정찬건(삼연 12%(5위))","guide":"삼복 4구멍 2-3-6 · 2-5-6 · 2-4-6 · 2-3-5 중심 / 쌍복승 2–6 33% · 내선(1~3번) 3명 · 1·2위 득점차 0.92","star":"","star_tags":"","gap12":0.92,"tri60":2,"inner":3,"racers":[{"no":1,"name":"김성우","career":"08기/50세","gear":3.92,"t200":"11\"83","train":"광주","win":2.0,"yeon":2.0,"tri":4.0,"top3":2,"starts":48,"grade":"B3","pgrade":"B3","score_v":81.72,"score_o":81.97,"orank":552,"orank_tot":593,"style":"추입","trank":7,"srank":6,"p1":0.0268,"top2":0.0839},{"no":2,"name":"김학철","career":"22기/34세","gear":3.92,"t200":"11\"86","train":"경기개인","win":33.0,"yeon":56.0,"tri":78.0,"top3":7,"starts":9,"grade":"B1","pgrade":"B1","score_v":88.55,"score_o":88.1,"orank":382,"orank_tot":593,"style":"선행","trank":1,"srank":1,"p1":0.4501,"top2":0.8644},{"no":3,"name":"이흥주","career":"07기/50세","gear":3.92,"t200":"12\"69","train":"김해장유","win":7.0,"yeon":24.0,"tri":56.0,"top3":30,"starts":54,"grade":"B1","pgrade":"B3","score_v":87.36,"score_o":87.83,"orank":389,"orank_tot":593,"style":"마크","trank":3,"srank":3,"p1":0.1927,"top2":0.517},{"no":4,"name":"윤영수","career":"06기/53세","gear":3.92,"t200":"11\"92","train":"서울A","win":0.0,"yeon":0.0,"tri":13.0,"top3":1,"starts":8,"grade":"B3","pgrade":"B3","score_v":82.31,"score_o":82.92,"orank":520,"orank_tot":593,"style":"마크","trank":4,"srank":5,"p1":0.0305,"top2":0.0947},{"no":5,"name":"정찬건","career":"07기/49세","gear":3.92,"t200":"12\"15","train":"의정부","win":2.0,"yeon":10.0,"tri":12.0,"top3":6,"starts":50,"grade":"B2","pgrade":"B3","score_v":83.25,"score_o":86.22,"orank":444,"orank_tot":593,"style":"선행","trank":5,"srank":4,"p1":0.0403,"top2":0.1263},{"no":6,"name":"손용호","career":"16기/41세","gear":3.93,"t200":"11\"38","train":"경기양주","win":14.0,"yeon":49.0,"tri":63.0,"top3":22,"starts":35,"grade":"B1","pgrade":"A3","score_v":87.63,"score_o":90.75,"orank":267,"orank_tot":593,"style":"마크","trank":2,"srank":2,"p1":0.2361,"top2":0.5885},{"no":7,"name":"유승우","career":"11기/49세","gear":3.92,"t200":"11\"63","train":"팔당","win":6.0,"yeon":6.0,"tri":6.0,"top3":3,"starts":52,"grade":"B3","pgrade":"B3","score_v":81.38,"score_o":80.5,"orank":572,"orank_tot":593,"style":"추입","trank":6,"srank":7,"p1":0.0235,"top2":0.0752}]},{"venue":"광명","no":4,"grade":"선발","time":"14:04","cond":"5주회 선두고정(1691m)","n":7,"top4":[2,7,1,5],"axis":2,"slot2":7,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":2,"b":7,"p":0.3712},{"a":1,"b":2,"p":0.0875},{"a":2,"b":5,"p":0.08}],"tri4":[{"set":[1,2,7],"p":0.2037},{"set":[2,5,7],"p":0.1957},{"set":[2,3,7],"p":0.1769},{"set":[2,4,7],"p":0.0699}],"pairs":[{"a":2,"b":7,"p":0.3712},{"a":1,"b":2,"p":0.0875},{"a":2,"b":5,"p":0.08},{"a":2,"b":3,"p":0.0759},{"a":1,"b":7,"p":0.0734},{"a":5,"b":7,"p":0.071},{"a":3,"b":7,"p":0.0621},{"a":2,"b":4,"p":0.0306},{"a":4,"b":7,"p":0.0257},{"a":2,"b":6,"p":0.0256},{"a":6,"b":7,"p":0.0223},{"a":1,"b":5,"p":0.015}],"why":"1번 칸 2번 정  관 — 득점 89.57(경주 1위)·승률 15%·삼연 43%(2위), 마크·200m 11\"90","why2":"2번 칸 7번 이상엽 — 삼연 65%(1위)·득점 88.93(2위)·선행 · 3·4번 칸 1번 김준호(삼연 38%(3위))·5번 김일권(삼연 32%(4위))","guide":"삼복 4구멍 1-2-7 · 2-5-7 · 2-3-7 · 2-4-7 중심 / 쌍복승 2–7 37% · 내선(1~3번) 3명 · 1·2위 득점차 0.64","star":"","star_tags":"","gap12":0.64,"tri60":1,"inner":3,"racers":[{"no":1,"name":"김준호","career":"10기/52세","gear":3.92,"t200":"11\"68","train":"대전","win":4.0,"yeon":16.0,"tri":38.0,"top3":19,"starts":50,"grade":"B2","pgrade":"B2","score_v":85.01,"score_o":86.1,"orank":445,"orank_tot":593,"style":"마크","trank":3,"srank":5,"p1":0.0876,"top2":0.2533},{"no":2,"name":"정  관","career":"07기/48세","gear":3.92,"t200":"11\"90","train":"광주","win":15.0,"yeon":31.0,"tri":43.0,"top3":23,"starts":54,"grade":"B1","pgrade":"A3","score_v":89.57,"score_o":90.32,"orank":285,"orank_tot":593,"style":"마크","trank":2,"srank":1,"p1":0.3684,"top2":0.7556},{"no":3,"name":"정춘현","career":"08기/49세","gear":3.92,"t200":"12\"15","train":"인천","win":2.0,"yeon":12.0,"tri":23.0,"top3":12,"starts":52,"grade":"B2","pgrade":"B2","score_v":85.18,"score_o":84.99,"orank":468,"orank_tot":593,"style":"마크","trank":5,"srank":3,"p1":0.0748,"top2":0.2205},{"no":4,"name":"류재은","career":"12기/47세","gear":3.92,"t200":"12\"49","train":"팔당","win":0.0,"yeon":3.0,"tri":8.0,"top3":3,"starts":40,"grade":"B3","pgrade":"B3","score_v":82.65,"score_o":79.46,"orank":574,"orank_tot":593,"style":"젖히기","trank":6,"srank":6,"p1":0.0324,"top2":0.0967},{"no":5,"name":"김일권","career":"10기/47세","gear":3.92,"t200":"12\"07","train":"경남진해","win":8.0,"yeon":24.0,"tri":32.0,"top3":12,"starts":37,"grade":"B2","pgrade":"B2","score_v":85.05,"score_o":84.93,"orank":474,"orank_tot":593,"style":"마크","trank":4,"srank":4,"p1":0.0814,"top2":0.2399},{"no":6,"name":"임권빈","career":"02기/57세","gear":3.92,"t200":"11\"93","train":"충남개인","win":0.0,"yeon":0.0,"tri":0.0,"top3":0,"starts":47,"grade":"B3","pgrade":"B3","score_v":82.32,"score_o":80.18,"orank":573,"orank_tot":593,"style":"마크","trank":7,"srank":7,"p1":0.0268,"top2":0.0814},{"no":7,"name":"이상엽","career":"29기/25세","gear":3.93,"t200":"11\"89","train":"부산","win":10.0,"yeon":39.0,"tri":65.0,"top3":32,"starts":49,"grade":"B1","pgrade":"B1","score_v":88.93,"score_o":88.83,"orank":344,"orank_tot":593,"style":"선행","trank":1,"srank":2,"p1":0.3285,"top2":0.7025}]},{"venue":"광명","no":5,"grade":"선발","time":"14:27","cond":"5주회 선두고정(1691m)","n":7,"top4":[1,6,3,4],"axis":1,"slot2":6,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":1,"b":6,"p":0.4342},{"a":1,"b":3,"p":0.1918},{"a":1,"b":4,"p":0.1058}],"tri4":[{"set":[1,3,6],"p":0.3131},{"set":[1,4,6],"p":0.1707},{"set":[1,5,6],"p":0.1576},{"set":[1,3,4],"p":0.0596}],"pairs":[{"a":1,"b":6,"p":0.4342},{"a":1,"b":3,"p":0.1918},{"a":1,"b":4,"p":0.1058},{"a":1,"b":5,"p":0.1002},{"a":1,"b":7,"p":0.0365},{"a":1,"b":2,"p":0.0339},{"a":3,"b":6,"p":0.0285},{"a":5,"b":6,"p":0.0162},{"a":4,"b":6,"p":0.016},{"a":3,"b":4,"p":0.0069},{"a":3,"b":5,"p":0.0065},{"a":6,"b":7,"p":0.0056}],"why":"1번 칸 1번 박찬수 — 득점 92.11(경주 1위)·승률 42%·삼연 61%(2위), 선행·200m 11\"75","why2":"2번 칸 6번 최지윤 — 삼연 73%(1위)·득점 88.37(2위)·마크, 등급 B2→B1 · 3·4번 칸 3번 김경태(삼연 54%(3위))·4번 김광록(삼연 30%(4위))","guide":"삼복 4구멍 1-3-6 · 1-4-6 · 1-5-6 · 1-3-4 중심 / 쌍복승 1–6 43% · 내선(1~3번) 3명","star":"","star_tags":"","gap12":3.74,"tri60":2,"inner":3,"racers":[{"no":1,"name":"박찬수","career":"26기/36세","gear":3.92,"t200":"11\"75","train":"미원","win":42.0,"yeon":50.0,"tri":61.0,"top3":23,"starts":38,"grade":"B1","pgrade":"A3","score_v":92.11,"score_o":90.39,"orank":282,"orank_tot":593,"style":"선행","trank":2,"srank":1,"p1":0.6432,"top2":0.99},{"no":2,"name":"허  남","career":"09기/51세","gear":3.92,"t200":"11\"69","train":"팔당","win":0.0,"yeon":0.0,"tri":8.0,"top3":4,"starts":52,"grade":"B3","pgrade":"B3","score_v":82.07,"score_o":81.46,"orank":561,"orank_tot":593,"style":"마크","trank":7,"srank":7,"p1":0.0137,"top2":0.0588},{"no":3,"name":"김경태","career":"05기/55세","gear":3.92,"t200":"12\"03","train":"진주","win":9.0,"yeon":28.0,"tri":54.0,"top3":29,"starts":54,"grade":"B2","pgrade":"B2","score_v":86.51,"score_o":84.75,"orank":479,"orank_tot":593,"style":"마크","trank":3,"srank":3,"p1":0.0758,"top2":0.2932},{"no":4,"name":"김광록","career":"10기/48세","gear":3.85,"t200":"11\"86","train":"광주","win":0.0,"yeon":15.0,"tri":30.0,"top3":16,"starts":53,"grade":"B2","pgrade":"B2","score_v":85.48,"score_o":86.92,"orank":420,"orank_tot":593,"style":"마크","trank":4,"srank":5,"p1":0.0428,"top2":0.1733},{"no":5,"name":"임범석","career":"11기/49세","gear":3.92,"t200":"11\"69","train":"일산","win":0.0,"yeon":6.0,"tri":18.0,"top3":9,"starts":51,"grade":"B2","pgrade":"A3","score_v":85.61,"score_o":86.02,"orank":448,"orank_tot":593,"style":"마크","trank":5,"srank":4,"p1":0.0399,"top2":0.1634},{"no":6,"name":"최지윤","career":"12기/42세","gear":3.93,"t200":"11\"89","train":"김해장유","win":20.0,"yeon":51.0,"tri":73.0,"top3":33,"starts":45,"grade":"B1","pgrade":"B2","score_v":88.37,"score_o":89.7,"orank":310,"orank_tot":593,"style":"마크","trank":1,"srank":2,"p1":0.17,"top2":0.516},{"no":7,"name":"이종필","career":"11기/49세","gear":3.92,"t200":"11\"77","train":"인천","win":0.0,"yeon":2.0,"tri":11.0,"top3":6,"starts":53,"grade":"B3","pgrade":"B3","score_v":82.22,"score_o":82.02,"orank":549,"orank_tot":593,"style":"마크","trank":6,"srank":6,"p1":0.0146,"top2":0.0611}]},{"venue":"광명","no":6,"grade":"우수","time":"14:51","cond":"5주회 선두고정(1691m)","n":7,"top4":[7,5,4,3],"axis":7,"slot2":5,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":4,"b":7,"p":0.1769},{"a":5,"b":7,"p":0.1604},{"a":3,"b":7,"p":0.1463}],"tri4":[{"set":[4,5,7],"p":0.1341},{"set":[2,4,7],"p":0.1185},{"set":[3,4,7],"p":0.116},{"set":[3,5,7],"p":0.1101}],"pairs":[{"a":4,"b":7,"p":0.1769},{"a":5,"b":7,"p":0.1604},{"a":3,"b":7,"p":0.1463},{"a":2,"b":7,"p":0.1435},{"a":4,"b":5,"p":0.0463},{"a":3,"b":4,"p":0.0423},{"a":2,"b":4,"p":0.0404},{"a":3,"b":5,"p":0.0376},{"a":2,"b":5,"p":0.0373},{"a":6,"b":7,"p":0.0353},{"a":2,"b":3,"p":0.0342},{"a":1,"b":7,"p":0.0327}],"why":"1번 칸 7번 이승원 — 득점 94.80(경주 1위)·승률 56%·삼연 79%(1위), 선행·200m 11\"56","why2":"2번 칸 5번 박지영 — 삼연 48%(4위)·득점 93.65(2위)·마크 · 3·4번 칸 4번 김웅겸(삼연 67%(2위))·3번 명경민(삼연 57%(3위))","guide":"삼복 4구멍 4-5-7 · 2-4-7 · 3-4-7 · 3-5-7 중심 / 쌍복승 4–7 18% · 내선(1~3번) 3명 · 1·2위 득점차 1.15, 삼연 상위 저득점 4번","star":"","star_tags":"","gap12":1.15,"tri60":2,"inner":3,"racers":[{"no":1,"name":"임세윤","career":"11기/45세","gear":3.92,"t200":"11\"45","train":"전주","win":9.0,"yeon":29.0,"tri":47.0,"top3":27,"starts":58,"grade":"A3","pgrade":"B1","score_v":87.94,"score_o":87.49,"orank":401,"orank_tot":593,"style":"마크","trank":5,"srank":7,"p1":0.0284,"top2":0.0812},{"no":2,"name":"이승철","career":"20기/37세","gear":3.92,"t200":"11\"11","train":"창원상남","win":13.0,"yeon":21.0,"tri":41.0,"top3":23,"starts":56,"grade":"A1","pgrade":"S3","score_v":93.0,"score_o":93.89,"orank":163,"orank_tot":593,"style":"마크","trank":6,"srank":3,"p1":0.121,"top2":0.3207},{"no":3,"name":"명경민","career":"24기/34세","gear":3.93,"t200":"11\"48","train":"수성","win":8.0,"yeon":39.0,"tri":57.0,"top3":28,"starts":49,"grade":"A2","pgrade":"A1","score_v":92.99,"score_o":91.17,"orank":251,"orank_tot":593,"style":"선행","trank":3,"srank":4,"p1":0.1221,"top2":0.3247},{"no":4,"name":"김웅겸","career":"30기/30세","gear":3.93,"t200":"11\"12","train":"김포","win":33.0,"yeon":53.0,"tri":67.0,"top3":39,"starts":58,"grade":"A2","pgrade":"B1","score_v":92.42,"score_o":91.95,"orank":224,"orank_tot":593,"style":"선행","trank":2,"srank":5,"p1":0.1468,"top2":0.3788},{"no":5,"name":"박지영","career":"20기/40세","gear":3.92,"t200":"11\"24","train":"서울한남","win":7.0,"yeon":30.0,"tri":48.0,"top3":26,"starts":54,"grade":"A2","pgrade":"A2","score_v":93.65,"score_o":92.86,"orank":196,"orank_tot":593,"style":"마크","trank":4,"srank":2,"p1":0.1347,"top2":0.3533},{"no":6,"name":"차봉수","career":"12기/46세","gear":3.92,"t200":"11\"32","train":"창원성산","win":2.0,"yeon":11.0,"tri":24.0,"top3":11,"starts":46,"grade":"A3","pgrade":"A3","score_v":89.33,"score_o":89.25,"orank":327,"orank_tot":593,"style":"추입","trank":7,"srank":6,"p1":0.0297,"top2":0.0861},{"no":7,"name":"이승원","career":"30기/24세","gear":3.93,"t200":"11\"56","train":"동서울","win":56.0,"yeon":70.0,"tri":79.0,"top3":48,"starts":61,"grade":"A1","pgrade":"B1","score_v":94.8,"score_o":96.28,"orank":91,"orank_tot":593,"style":"선행","trank":1,"srank":1,"p1":0.4172,"top2":0.8051}]},{"venue":"광명","no":7,"grade":"우수","time":"15:15","cond":"5주회 선두고정(1691m)","n":7,"top4":[5,2,3,4],"axis":5,"slot2":2,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":2,"b":5,"p":0.2506},{"a":3,"b":5,"p":0.1844},{"a":4,"b":5,"p":0.1461}],"tri4":[{"set":[2,3,5],"p":0.2668},{"set":[2,4,5],"p":0.2071},{"set":[3,4,5],"p":0.1435},{"set":[2,3,4],"p":0.0628}],"pairs":[{"a":2,"b":5,"p":0.2506},{"a":3,"b":5,"p":0.1844},{"a":4,"b":5,"p":0.1461},{"a":2,"b":3,"p":0.0994},{"a":2,"b":4,"p":0.0781},{"a":3,"b":4,"p":0.0584},{"a":1,"b":5,"p":0.0376},{"a":5,"b":6,"p":0.0239},{"a":1,"b":2,"p":0.0209},{"a":5,"b":7,"p":0.0191},{"a":1,"b":3,"p":0.0135},{"a":2,"b":6,"p":0.0122}],"why":"1번 칸 5번 김현경 — 득점 96.06(경주 1위)·승률 31%·삼연 73%(2위), 추입·200m 11\"47","why2":"2번 칸 2번 한동현 — 삼연 81%(1위)·득점 93.39(4위)·선행, 등급 A1→A2 · 3·4번 칸 3번 이성재(삼연 31%(5위))·4번 황무현(삼연 55%(3위))","guide":"삼복 4구멍 2-3-5 · 2-4-5 · 3-4-5 · 2-3-4 중심 / 쌍복승 2–5 25% · 내선(1~3번) 3명 · 1·2위 득점차 1.07, 삼연 상위 저득점 2번","star":"","star_tags":"","gap12":1.07,"tri60":2,"inner":3,"racers":[{"no":1,"name":"정동호","career":"20기/37세","gear":3.92,"t200":"11\"27","train":"수성","win":0.0,"yeon":4.0,"tri":27.0,"top3":14,"starts":51,"grade":"A3","pgrade":"A2","score_v":90.09,"score_o":88.23,"orank":380,"orank_tot":593,"style":"마크","trank":7,"srank":5,"p1":0.0378,"top2":0.1071},{"no":2,"name":"한동현","career":"30기/25세","gear":3.92,"t200":"11\"21","train":"동서울","win":43.0,"yeon":67.0,"tri":81.0,"top3":44,"starts":54,"grade":"A2","pgrade":"A1","score_v":93.39,"score_o":93.62,"orank":171,"orank_tot":593,"style":"선행","trank":1,"srank":4,"p1":0.2282,"top2":0.5429},{"no":3,"name":"이성재","career":"29기/29세","gear":3.92,"t200":"11\"63","train":"전주","win":14.0,"yeon":24.0,"tri":31.0,"top3":16,"starts":51,"grade":"A1","pgrade":"S2","score_v":94.99,"score_o":94.76,"orank":136,"orank_tot":593,"style":"젖히기","trank":5,"srank":2,"p1":0.1741,"top2":0.4419},{"no":4,"name":"황무현","career":"18기/41세","gear":3.93,"t200":"11\"71","train":"경남개인","win":18.0,"yeon":37.0,"tri":55.0,"top3":21,"starts":38,"grade":"A2","pgrade":"A1","score_v":93.54,"score_o":93.54,"orank":173,"orank_tot":593,"style":"추입","trank":3,"srank":3,"p1":0.1378,"top2":0.3689},{"no":5,"name":"김현경","career":"11기/45세","gear":3.93,"t200":"11\"47","train":"대전도안","win":31.0,"yeon":53.0,"tri":73.0,"top3":36,"starts":49,"grade":"A1","pgrade":"A2","score_v":96.06,"score_o":96.84,"orank":78,"orank_tot":593,"style":"추입","trank":2,"srank":1,"p1":0.3781,"top2":0.7627},{"no":6,"name":"김기훈","career":"29기/28세","gear":3.92,"t200":"11\"07","train":"서울한남","win":4.0,"yeon":16.0,"tri":29.0,"top3":14,"starts":49,"grade":"A3","pgrade":"A2","score_v":88.61,"score_o":88.61,"orank":362,"orank_tot":593,"style":"추입","trank":6,"srank":6,"p1":0.0245,"top2":0.0695},{"no":7,"name":"이우정","career":"13기/45세","gear":3.92,"t200":"11\"24","train":"청평","win":10.0,"yeon":29.0,"tri":32.0,"top3":19,"starts":59,"grade":"A3","pgrade":"B1","score_v":87.59,"score_o":87.9,"orank":386,"orank_tot":593,"style":"추입","trank":4,"srank":7,"p1":0.0195,"top2":0.057}]},{"venue":"광명","no":8,"grade":"우수","time":"15:39","cond":"5주회 선두고정(1691m)","n":7,"top4":[1,7,3,2],"axis":1,"slot2":7,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":1,"b":3,"p":0.301},{"a":1,"b":7,"p":0.2297},{"a":1,"b":2,"p":0.1598}],"tri4":[{"set":[1,3,7],"p":0.2339},{"set":[1,2,3],"p":0.1583},{"set":[1,2,7],"p":0.1133},{"set":[1,3,5],"p":0.0935}],"pairs":[{"a":1,"b":3,"p":0.301},{"a":1,"b":7,"p":0.2297},{"a":1,"b":2,"p":0.1598},{"a":1,"b":5,"p":0.1025},{"a":1,"b":4,"p":0.0545},{"a":1,"b":6,"p":0.0542},{"a":3,"b":7,"p":0.0224},{"a":2,"b":3,"p":0.0151},{"a":2,"b":7,"p":0.012},{"a":3,"b":5,"p":0.009},{"a":5,"b":7,"p":0.0072},{"a":3,"b":6,"p":0.0055}],"why":"1번 칸 1번 김태형 — 득점 97.82(경주 1위)·승률 33%·삼연 73%(1위), 선행·200m 11\"52","why2":"2번 칸 7번 주현욱 — 삼연 51%(2위)·득점 92.71(3위)·마크 · 3·4번 칸 3번 유지훈(삼연 37%(5위))·2번 박성순(삼연 45%(4위))","guide":"삼복 4구멍 1-3-7 · 1-2-3 · 1-2-7 · 1-3-5 중심 / 쌍복승 1–3 30% · 내선(1~3번) 3명","star":"","star_tags":"","gap12":3.95,"tri60":1,"inner":3,"racers":[{"no":1,"name":"김태형","career":"30기/26세","gear":3.93,"t200":"11\"52","train":"동서울","win":33.0,"yeon":55.0,"tri":73.0,"top3":36,"starts":49,"grade":"A1","pgrade":"A1","score_v":97.82,"score_o":98.32,"orank":52,"orank_tot":593,"style":"선행","trank":1,"srank":1,"p1":0.6527,"top2":0.99},{"no":2,"name":"박성순","career":"08기/48세","gear":3.92,"t200":"11\"39","train":"청평","win":2.0,"yeon":20.0,"tri":45.0,"top3":25,"starts":55,"grade":"A2","pgrade":"A2","score_v":91.73,"score_o":92.66,"orank":199,"orank_tot":593,"style":"마크","trank":4,"srank":4,"p1":0.0623,"top2":0.2337},{"no":3,"name":"유지훈","career":"20기/39세","gear":3.92,"t200":"11\"62","train":"전주","win":8.0,"yeon":18.0,"tri":37.0,"top3":19,"starts":51,"grade":"A2","pgrade":"S3","score_v":93.87,"score_o":92.94,"orank":191,"orank_tot":593,"style":"마크","trank":5,"srank":2,"p1":0.115,"top2":0.3864},{"no":4,"name":"문영윤","career":"14기/43세","gear":3.93,"t200":"11\"51","train":"인천","win":5.0,"yeon":13.0,"tri":26.0,"top3":10,"starts":39,"grade":"A3","pgrade":"A2","score_v":88.58,"score_o":89.27,"orank":326,"orank_tot":593,"style":"마크","trank":7,"srank":6,"p1":0.0214,"top2":0.0854},{"no":5,"name":"김종현","career":"15기/45세","gear":3.92,"t200":"11\"40","train":"청평","win":0.0,"yeon":6.0,"tri":27.0,"top3":14,"starts":51,"grade":"A2","pgrade":"A2","score_v":90.81,"score_o":90.81,"orank":266,"orank_tot":593,"style":"마크","trank":6,"srank":5,"p1":0.0389,"top2":0.1519},{"no":6,"name":"김주원","career":"12기/47세","gear":3.93,"t200":"11\"66","train":"창원의창","win":26.0,"yeon":40.0,"tri":47.0,"top3":27,"starts":57,"grade":"A3","pgrade":"B1","score_v":87.06,"score_o":87.58,"orank":399,"orank_tot":593,"style":"추입","trank":3,"srank":7,"p1":0.022,"top2":0.0839},{"no":7,"name":"주현욱","career":"20기/40세","gear":3.93,"t200":"11\"34","train":"광주개인","win":9.0,"yeon":34.0,"tri":51.0,"top3":27,"starts":53,"grade":"A2","pgrade":"A2","score_v":92.71,"score_o":91.72,"orank":235,"orank_tot":593,"style":"마크","trank":2,"srank":3,"p1":0.0877,"top2":0.3159}]},{"venue":"광명","no":9,"grade":"우수","time":"16:03","cond":"5주회 선두고정(1691m)","n":7,"top4":[6,3,5,7],"axis":6,"slot2":3,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":5,"b":6,"p":0.4014},{"a":3,"b":6,"p":0.1497},{"a":6,"b":7,"p":0.1455}],"tri4":[{"set":[3,5,6],"p":0.2595},{"set":[5,6,7],"p":0.2442},{"set":[4,5,6],"p":0.1035},{"set":[2,5,6],"p":0.0749}],"pairs":[{"a":5,"b":6,"p":0.4014},{"a":3,"b":6,"p":0.1497},{"a":6,"b":7,"p":0.1455},{"a":4,"b":6,"p":0.0635},{"a":2,"b":6,"p":0.0449},{"a":3,"b":5,"p":0.0419},{"a":5,"b":7,"p":0.04},{"a":1,"b":6,"p":0.0309},{"a":4,"b":5,"p":0.0176},{"a":3,"b":7,"p":0.0147},{"a":2,"b":5,"p":0.0125},{"a":1,"b":5,"p":0.0081}],"why":"1번 칸 6번 박영균 — 득점 96.92(경주 1위)·승률 50%·삼연 86%(1위), 선행·200m 11\"23","why2":"2번 칸 3번 김영석 — 삼연 55%(3위)·득점 93.10(3위)·마크 · 3·4번 칸 5번 권오철(삼연 54%(4위))·7번 김도현(삼연 67%(2위))","guide":"삼복 4구멍 3-5-6 · 5-6-7 · 4-5-6 · 2-5-6 중심 / 쌍복승 5–6 40% · 내선(1~3번) 3명 · 1·2위 득점차 1.07, 삼연 상위 저득점 7번","star":"하위득점 3착 폭탄","star_tags":"하위득점 3착 폭탄","gap12":1.07,"tri60":2,"inner":3,"racers":[{"no":1,"name":"박종열","career":"13기/45세","gear":3.92,"t200":"11\"26","train":"창원B","win":9.0,"yeon":31.0,"tri":41.0,"top3":24,"starts":58,"grade":"A3","pgrade":"B1","score_v":87.46,"score_o":87.65,"orank":393,"orank_tot":593,"style":"마크","trank":6,"srank":7,"p1":0.0175,"top2":0.061},{"no":2,"name":"김정태","career":"15기/42세","gear":3.92,"t200":"10\"96","train":"가평","win":0.0,"yeon":2.0,"tri":17.0,"top3":7,"starts":41,"grade":"A3","pgrade":"A3","score_v":89.85,"score_o":89.58,"orank":312,"orank_tot":593,"style":"마크","trank":7,"srank":5,"p1":0.0256,"top2":0.0895},{"no":3,"name":"김영석","career":"26기/35세","gear":3.92,"t200":"11\"31","train":"김포","win":2.0,"yeon":29.0,"tri":55.0,"top3":28,"starts":51,"grade":"A2","pgrade":"A2","score_v":93.1,"score_o":92.92,"orank":193,"orank_tot":593,"style":"마크","trank":3,"srank":3,"p1":0.083,"top2":0.2772},{"no":4,"name":"김연호","career":"19기/37세","gear":3.92,"t200":"11\"60","train":"미원","win":15.0,"yeon":34.0,"tri":43.0,"top3":23,"starts":53,"grade":"A3","pgrade":"B1","score_v":89.8,"score_o":88.71,"orank":355,"orank_tot":593,"style":"마크","trank":5,"srank":6,"p1":0.0346,"top2":0.1217},{"no":5,"name":"권오철","career":"29기/24세","gear":3.93,"t200":"11\"45","train":"청평","win":15.0,"yeon":41.0,"tri":54.0,"top3":29,"starts":54,"grade":"A1","pgrade":"A2","score_v":95.85,"score_o":95.19,"orank":126,"orank_tot":593,"style":"선행","trank":4,"srank":2,"p1":0.2096,"top2":0.5565},{"no":6,"name":"박영균","career":"30기/25세","gear":3.92,"t200":"11\"23","train":"가평","win":50.0,"yeon":73.0,"tri":86.0,"top3":48,"starts":56,"grade":"A1","pgrade":"A1","score_v":96.92,"score_o":97.84,"orank":56,"orank_tot":593,"style":"선행","trank":1,"srank":1,"p1":0.5488,"top2":0.9783},{"no":7,"name":"김도현","career":"30기/29세","gear":3.92,"t200":"11\"49","train":"동서울","win":35.0,"yeon":56.0,"tri":67.0,"top3":37,"starts":55,"grade":"A2","pgrade":"A1","score_v":91.31,"score_o":90.83,"orank":265,"orank_tot":593,"style":"젖히기","trank":2,"srank":4,"p1":0.0809,"top2":0.2659}]},{"venue":"광명","no":10,"grade":"우수","time":"16:27","cond":"5주회 선두고정(1691m)","n":7,"top4":[3,4,7,6],"axis":3,"slot2":4,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":3,"b":4,"p":0.2811},{"a":3,"b":7,"p":0.2093},{"a":3,"b":6,"p":0.1497}],"tri4":[{"set":[3,4,7],"p":0.1947},{"set":[3,4,6],"p":0.1314},{"set":[2,3,4],"p":0.1122},{"set":[3,6,7],"p":0.0958}],"pairs":[{"a":3,"b":4,"p":0.2811},{"a":3,"b":7,"p":0.2093},{"a":3,"b":6,"p":0.1497},{"a":2,"b":3,"p":0.1242},{"a":1,"b":3,"p":0.0817},{"a":3,"b":5,"p":0.0529},{"a":4,"b":7,"p":0.0192},{"a":4,"b":6,"p":0.0135},{"a":2,"b":4,"p":0.0115},{"a":6,"b":7,"p":0.0101},{"a":2,"b":7,"p":0.0081},{"a":1,"b":4,"p":0.0075}],"why":"1번 칸 3번 김태한 — 득점 99.06(경주 1위)·승률 33%·삼연 67%(1위), 추입·200m 11\"24","why2":"2번 칸 4번 이진원 — 삼연 61%(3위)·득점 93.92(2위)·마크, 등급 A1→A2 · 3·4번 칸 7번 김민배(삼연 65%(2위))·6번 정하전(삼연 43%(5위))","guide":"삼복 4구멍 3-4-7 · 3-4-6 · 2-3-4 · 3-6-7 중심 / 쌍복승 3–4 28% · 내선(1~3번) 3명","star":"","star_tags":"","gap12":5.14,"tri60":3,"inner":3,"racers":[{"no":1,"name":"김광석","career":"10기/47세","gear":3.92,"t200":"11\"06","train":"부산","win":20.0,"yeon":39.0,"tri":48.0,"top3":26,"starts":54,"grade":"A3","pgrade":"B1","score_v":89.37,"score_o":88.47,"orank":370,"orank_tot":593,"style":"추입","trank":4,"srank":7,"p1":0.031,"top2":0.122},{"no":2,"name":"황영근","career":"15기/48세","gear":3.92,"t200":"11\"65","train":"미원","win":3.0,"yeon":13.0,"tri":32.0,"top3":19,"starts":60,"grade":"A2","pgrade":"A3","score_v":92.03,"score_o":92.22,"orank":210,"orank_tot":593,"style":"선행","trank":6,"srank":5,"p1":0.0486,"top2":0.1833},{"no":3,"name":"김태한","career":"22기/33세","gear":3.92,"t200":"11\"24","train":"경남진해","win":33.0,"yeon":50.0,"tri":67.0,"top3":39,"starts":58,"grade":"A1","pgrade":"A2","score_v":99.06,"score_o":99.06,"orank":42,"orank_tot":593,"style":"추입","trank":1,"srank":1,"p1":0.6555,"top2":0.99},{"no":4,"name":"이진원","career":"25기/36세","gear":3.92,"t200":"11\"15","train":"김포","win":11.0,"yeon":48.0,"tri":61.0,"top3":34,"starts":56,"grade":"A2","pgrade":"A1","score_v":93.92,"score_o":93.78,"orank":165,"orank_tot":593,"style":"마크","trank":3,"srank":2,"p1":0.1085,"top2":0.3659},{"no":5,"name":"김경갑","career":"10기/48세","gear":3.92,"t200":"11\"34","train":"김해A","win":2.0,"yeon":4.0,"tri":11.0,"top3":6,"starts":54,"grade":"A3","pgrade":"A3","score_v":89.83,"score_o":90.32,"orank":286,"orank_tot":593,"style":"추입","trank":7,"srank":6,"p1":0.021,"top2":0.0815},{"no":6,"name":"정하전","career":"27기/31세","gear":3.92,"t200":"11\"45","train":"동서울","win":7.0,"yeon":27.0,"tri":43.0,"top3":24,"starts":56,"grade":"A2","pgrade":"A2","score_v":92.33,"score_o":91.62,"orank":239,"orank_tot":593,"style":"마크","trank":5,"srank":4,"p1":0.0567,"top2":0.2138},{"no":7,"name":"김민배","career":"23기/35세","gear":3.92,"t200":"11\"78","train":"세종","win":18.0,"yeon":47.0,"tri":65.0,"top3":36,"starts":55,"grade":"A2","pgrade":"A2","score_v":92.5,"score_o":93.22,"orank":184,"orank_tot":593,"style":"선행","trank":2,"srank":3,"p1":0.0788,"top2":0.2893}]},{"venue":"광명","no":11,"grade":"우수","time":"16:51","cond":"5주회 선두고정(1691m)","n":7,"top4":[4,2,3,5],"axis":4,"slot2":2,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":2,"b":4,"p":0.2399},{"a":3,"b":4,"p":0.1069},{"a":4,"b":5,"p":0.1015}],"tri4":[{"set":[2,3,4],"p":0.1827},{"set":[2,4,5],"p":0.1749},{"set":[2,4,7],"p":0.1026},{"set":[3,4,5],"p":0.0659}],"pairs":[{"a":2,"b":4,"p":0.2399},{"a":3,"b":4,"p":0.1069},{"a":4,"b":5,"p":0.1015},{"a":2,"b":3,"p":0.0968},{"a":2,"b":5,"p":0.0929},{"a":4,"b":7,"p":0.0626},{"a":2,"b":7,"p":0.0587},{"a":3,"b":5,"p":0.0418},{"a":1,"b":4,"p":0.0259},{"a":1,"b":2,"p":0.0246},{"a":4,"b":6,"p":0.0246},{"a":3,"b":7,"p":0.0242}],"why":"1번 칸 4번 임경수 — 득점 95.25(경주 1위)·승률 12%·삼연 60%(2위), 마크·200m 11\"67","why2":"2번 칸 2번 정민석 — 삼연 60%(1위)·득점 94.77(2위)·선행, 등급 A2→A1 · 3·4번 칸 3번 이주영(삼연 56%(3위))·5번 강재원(삼연 52%(4위))","guide":"삼복 4구멍 2-3-4 · 2-4-5 · 2-4-7 · 3-4-5 중심 / 쌍복승 2–4 24% · 내선(1~3번) 3명 · 1·2위 득점차 0.48","star":"축 밀림 주의 · 전원 등급 변동","star_tags":"축 밀림 주의 · 전원 등급 변동","gap12":0.48,"tri60":2,"inner":3,"racers":[{"no":1,"name":"윤창호","career":"18기/46세","gear":3.92,"t200":"11\"15","train":"전주","win":0.0,"yeon":3.0,"tri":17.0,"top3":10,"starts":58,"grade":"A3","pgrade":"A3","score_v":89.11,"score_o":89.17,"orank":331,"orank_tot":593,"style":"마크","trank":7,"srank":6,"p1":0.0348,"top2":0.0967},{"no":2,"name":"정민석","career":"27기/26세","gear":3.93,"t200":"11\"25","train":"창원상남","win":15.0,"yeon":40.0,"tri":60.0,"top3":33,"starts":55,"grade":"A1","pgrade":"A2","score_v":94.77,"score_o":96.02,"orank":99,"orank_tot":593,"style":"선행","trank":1,"srank":2,"p1":0.2827,"top2":0.616},{"no":3,"name":"이주영","career":"30기/29세","gear":3.93,"t200":"11\"55","train":"동광주","win":29.0,"yeon":53.0,"tri":56.0,"top3":33,"starts":59,"grade":"A2","pgrade":"B1","score_v":91.83,"score_o":93.38,"orank":177,"orank_tot":593,"style":"선행","trank":3,"srank":5,"p1":0.136,"top2":0.3462},{"no":4,"name":"임경수","career":"24기/34세","gear":3.93,"t200":"11\"67","train":"청평","win":12.0,"yeon":37.0,"tri":60.0,"top3":31,"starts":52,"grade":"A1","pgrade":"A2","score_v":95.25,"score_o":95.58,"orank":114,"orank_tot":593,"style":"마크","trank":2,"srank":1,"p1":0.3,"top2":0.6444},{"no":5,"name":"강재원","career":"15기/48세","gear":3.92,"t200":"11\"23","train":"광주","win":10.0,"yeon":30.0,"tri":52.0,"top3":26,"starts":50,"grade":"A2","pgrade":"A1","score_v":92.63,"score_o":92.18,"orank":213,"orank_tot":593,"style":"마크","trank":4,"srank":3,"p1":0.1315,"top2":0.3359},{"no":6,"name":"조성윤","career":"20기/42세","gear":3.92,"t200":"11\"29","train":"동서울","win":13.0,"yeon":29.0,"tri":39.0,"top3":15,"starts":38,"grade":"A3","pgrade":"B1","score_v":88.1,"score_o":87.82,"orank":390,"orank_tot":593,"style":"마크","trank":5,"srank":7,"p1":0.0334,"top2":0.0922},{"no":7,"name":"성정후","career":"17기/40세","gear":3.92,"t200":"11\"60","train":"신사","win":0.0,"yeon":11.0,"tri":29.0,"top3":16,"starts":56,"grade":"A3","pgrade":"A2","score_v":92.02,"score_o":90.56,"orank":275,"orank_tot":593,"style":"마크","trank":6,"srank":4,"p1":0.0816,"top2":0.2186}]},{"venue":"광명","no":12,"grade":"우수","time":"17:20","cond":"5주회 선두고정(1691m)","n":7,"top4":[7,2,5,4],"axis":7,"slot2":2,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":2,"b":7,"p":0.3575},{"a":5,"b":7,"p":0.214},{"a":4,"b":7,"p":0.0845}],"tri4":[{"set":[2,5,7],"p":0.3644},{"set":[2,4,7],"p":0.1333},{"set":[1,2,7],"p":0.0779},{"set":[2,3,7],"p":0.0771}],"pairs":[{"a":2,"b":7,"p":0.3575},{"a":5,"b":7,"p":0.214},{"a":4,"b":7,"p":0.0845},{"a":2,"b":5,"p":0.0771},{"a":1,"b":7,"p":0.0498},{"a":3,"b":7,"p":0.0493},{"a":2,"b":4,"p":0.0299},{"a":6,"b":7,"p":0.029},{"a":4,"b":5,"p":0.019},{"a":1,"b":2,"p":0.018},{"a":2,"b":3,"p":0.017},{"a":1,"b":5,"p":0.0118}],"why":"1번 칸 7번 윤현구 — 득점 97.84(경주 1위)·승률 23%·삼연 52%(3위), 추입·200m 11\"06","why2":"2번 칸 2번 전경호 — 삼연 81%(1위)·득점 93.77(2위)·선행, 등급 A1→A2 · 3·4번 칸 5번 양기원(삼연 65%(2위))·4번 최해용(삼연 51%(4위))","guide":"삼복 4구멍 2-5-7 · 2-4-7 · 1-2-7 · 2-3-7 중심 / 쌍복승 2–7 36% · 내선(1~3번) 3명","star":"","star_tags":"","gap12":4.07,"tri60":2,"inner":3,"racers":[{"no":1,"name":"오태걸","career":"17기/41세","gear":3.92,"t200":"11\"11","train":"부산","win":34.0,"yeon":38.0,"tri":45.0,"top3":26,"starts":58,"grade":"A3","pgrade":"B1","score_v":88.2,"score_o":87.1,"orank":415,"orank_tot":593,"style":"추입","trank":5,"srank":7,"p1":0.0348,"top2":0.1121},{"no":2,"name":"전경호","career":"26기/29세","gear":3.93,"t200":"11\"54","train":"동광주","win":37.0,"yeon":64.0,"tri":81.0,"top3":48,"starts":59,"grade":"A2","pgrade":"A1","score_v":93.77,"score_o":93.77,"orank":166,"orank_tot":593,"style":"선행","trank":1,"srank":2,"p1":0.2261,"top2":0.568},{"no":3,"name":"조재호","career":"14기/44세","gear":3.92,"t200":"11\"71","train":"청평","win":2.0,"yeon":18.0,"tri":37.0,"top3":21,"starts":57,"grade":"A2","pgrade":"A3","score_v":89.81,"score_o":91.73,"orank":234,"orank_tot":593,"style":"마크","trank":6,"srank":5,"p1":0.0325,"top2":0.1074},{"no":4,"name":"최해용","career":"12기/47세","gear":3.92,"t200":"11\"37","train":"부산","win":11.0,"yeon":31.0,"tri":51.0,"top3":31,"starts":61,"grade":"A1","pgrade":"A1","score_v":90.99,"score_o":94.12,"orank":156,"orank_tot":593,"style":"마크","trank":4,"srank":4,"p1":0.0578,"top2":0.1819},{"no":5,"name":"양기원","career":"20기/36세","gear":3.92,"t200":"11\"67","train":"전주","win":22.0,"yeon":42.0,"tri":65.0,"top3":36,"starts":55,"grade":"A2","pgrade":"A1","score_v":93.3,"score_o":92.14,"orank":214,"orank_tot":593,"style":"젖히기","trank":2,"srank":3,"p1":0.1411,"top2":0.4094},{"no":6,"name":"하수용","career":"13기/46세","gear":3.92,"t200":"11\"52","train":"팔당","win":2.0,"yeon":7.0,"tri":24.0,"top3":14,"starts":58,"grade":"A3","pgrade":"A3","score_v":88.45,"score_o":88.77,"orank":350,"orank_tot":593,"style":"선행","trank":7,"srank":6,"p1":0.02,"top2":0.0657},{"no":7,"name":"윤현구","career":"22기/35세","gear":3.93,"t200":"11\"06","train":"김포","win":23.0,"yeon":35.0,"tri":52.0,"top3":27,"starts":52,"grade":"A1","pgrade":"S3","score_v":97.84,"score_o":96.92,"orank":74,"orank_tot":593,"style":"추입","trank":3,"srank":1,"p1":0.4877,"top2":0.9055}]},{"venue":"광명","no":13,"grade":"특선","time":"17:44","cond":"5주회 선두고정(1691m)","n":7,"top4":[1,3,5,4],"axis":1,"slot2":3,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":4,"b":5,"p":0.1365},{"a":1,"b":5,"p":0.121},{"a":1,"b":4,"p":0.1176}],"tri4":[{"set":[1,4,5],"p":0.1497},{"set":[4,5,7],"p":0.0718},{"set":[1,5,7],"p":0.0617},{"set":[1,4,7],"p":0.058}],"pairs":[{"a":4,"b":5,"p":0.1365},{"a":1,"b":5,"p":0.121},{"a":1,"b":4,"p":0.1176},{"a":4,"b":7,"p":0.062},{"a":5,"b":7,"p":0.0603},{"a":1,"b":7,"p":0.0548},{"a":2,"b":5,"p":0.0525},{"a":2,"b":4,"p":0.0495},{"a":1,"b":2,"p":0.0423},{"a":5,"b":6,"p":0.0392},{"a":4,"b":6,"p":0.0388},{"a":3,"b":5,"p":0.0356}],"why":"1번 칸 1번 이태호 — 득점 99.56(경주 3위)·승률 12%·삼연 56%(2위), 추입·200m 11\"32","why2":"2번 칸 3번 유다훈 — 삼연 58%(1위)·득점 94.60(7위)·선행, 등급 A1→S3 · 3·4번 칸 5번 유태복(삼연 36%(7위))·4번 최종근(삼연 52%(5위))","guide":"삼복 4구멍 1-4-5 · 4-5-7 · 1-5-7 · 1-4-7 중심 / 쌍복승 4–5 14% · 내선(1~3번) 3명 · 삼연 60% 이상 0명, 1·2위 득점차 0.62, 삼연 상위 저득점 3번","star":"축 밀림 주의 · 하위득점 3착 폭탄 · 삼연 공백 · 전원 등급 변동","star_tags":"축 밀림 주의 · 하위득점 3착 폭탄 · 삼연 공백 · 전원 등급 변동","gap12":0.62,"tri60":0,"inner":3,"racers":[{"no":1,"name":"이태호","career":"20기/38세","gear":3.92,"t200":"11\"32","train":"신사","win":12.0,"yeon":35.0,"tri":56.0,"top3":24,"starts":43,"grade":"S2","pgrade":"S1","score_v":99.56,"score_o":99.56,"orank":37,"orank_tot":593,"style":"추입","trank":2,"srank":3,"p1":0.2016,"top2":0.4643},{"no":2,"name":"손제용","career":"28기/32세","gear":3.93,"t200":"11\"11","train":"수성","win":15.0,"yeon":28.0,"tri":44.0,"top3":24,"starts":54,"grade":"S2","pgrade":"S1","score_v":97.12,"score_o":97.12,"orank":70,"orank_tot":593,"style":"추입","trank":6,"srank":5,"p1":0.0928,"top2":0.2341},{"no":3,"name":"유다훈","career":"25기/32세","gear":3.93,"t200":"11\"30","train":"전주","win":39.0,"yeon":54.0,"tri":58.0,"top3":33,"starts":57,"grade":"S3","pgrade":"A1","score_v":94.6,"score_o":94.6,"orank":142,"orank_tot":593,"style":"선행","trank":1,"srank":7,"p1":0.0647,"top2":0.1652},{"no":4,"name":"최종근","career":"20기/35세","gear":3.92,"t200":"11\"13","train":"미원","win":13.0,"yeon":38.0,"tri":52.0,"top3":25,"starts":48,"grade":"S1","pgrade":"S2","score_v":100.29,"score_o":100.29,"orank":28,"orank_tot":593,"style":"마크","trank":5,"srank":2,"p1":0.226,"top2":0.5078},{"no":5,"name":"유태복","career":"17기/41세","gear":3.92,"t200":"11\"28","train":"김포","win":9.0,"yeon":25.0,"tri":36.0,"top3":20,"starts":56,"grade":"S1","pgrade":"S2","score_v":100.91,"score_o":100.91,"orank":18,"orank_tot":593,"style":"추입","trank":7,"srank":1,"p1":0.2326,"top2":0.5188},{"no":6,"name":"임재연","career":"28기/35세","gear":3.93,"t200":"11\"59","train":"동서울","win":31.0,"yeon":47.0,"tri":53.0,"top3":26,"starts":49,"grade":"S3","pgrade":"A1","score_v":95.51,"score_o":95.51,"orank":118,"orank_tot":593,"style":"선행","trank":4,"srank":6,"p1":0.0708,"top2":0.1821},{"no":7,"name":"김준철","career":"28기/30세","gear":3.93,"t200":"11\"19","train":"청주","win":22.0,"yeon":43.0,"tri":55.0,"top3":27,"starts":49,"grade":"S2","pgrade":"S2","score_v":97.37,"score_o":97.37,"orank":65,"orank_tot":593,"style":"젖히기","trank":3,"srank":4,"p1":0.1114,"top2":0.2777}]},{"venue":"광명","no":14,"grade":"특선","time":"18:08","cond":"5주회 선두고정(1691m)","n":7,"top4":[2,3,7,4],"axis":2,"slot2":3,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":2,"b":7,"p":0.1928},{"a":4,"b":7,"p":0.1711},{"a":3,"b":7,"p":0.1617}],"tri4":[{"set":[2,4,7],"p":0.1889},{"set":[2,3,7],"p":0.1788},{"set":[3,4,7],"p":0.1525},{"set":[2,3,4],"p":0.0597}],"pairs":[{"a":2,"b":7,"p":0.1928},{"a":4,"b":7,"p":0.1711},{"a":3,"b":7,"p":0.1617},{"a":2,"b":4,"p":0.08},{"a":2,"b":3,"p":0.0769},{"a":3,"b":4,"p":0.0652},{"a":1,"b":7,"p":0.0535},{"a":6,"b":7,"p":0.0356},{"a":1,"b":2,"p":0.0251},{"a":1,"b":4,"p":0.0223},{"a":1,"b":3,"p":0.0213},{"a":5,"b":7,"p":0.0194}],"why":"1번 칸 2번 조영환 — 득점 100.60(경주 2위)·승률 17%·삼연 60%(3위), 마크·200m 10\"88","why2":"2번 칸 3번 윤명호 — 삼연 69%(1위)·득점 99.00(4위)·선행, 등급 A1→S2 · 3·4번 칸 7번 박진영(삼연 58%(5위))·4번 김우영(삼연 65%(2위))","guide":"삼복 4구멍 2-4-7 · 2-3-7 · 3-4-7 · 2-3-4 중심 / 쌍복승 2–7 19% · 내선(1~3번) 3명 · 삼연 상위 저득점 3번","star":"","star_tags":"","gap12":2.08,"tri60":3,"inner":3,"racers":[{"no":1,"name":"최동현","career":"20기/38세","gear":3.92,"t200":"11\"03","train":"김포","win":4.0,"yeon":34.0,"tri":55.0,"top3":29,"starts":53,"grade":"S2","pgrade":"S1","score_v":96.91,"score_o":96.91,"orank":75,"orank_tot":593,"style":"마크","trank":6,"srank":5,"p1":0.0559,"top2":0.1545},{"no":2,"name":"조영환","career":"22기/39세","gear":3.93,"t200":"10\"88","train":"동서울","win":17.0,"yeon":32.0,"tri":60.0,"top3":28,"starts":47,"grade":"S1","pgrade":"S2","score_v":100.6,"score_o":100.6,"orank":23,"orank_tot":593,"style":"마크","trank":3,"srank":2,"p1":0.1908,"top2":0.466},{"no":3,"name":"윤명호","career":"30기/24세","gear":3.93,"t200":"11\"15","train":"진주","win":39.0,"yeon":61.0,"tri":69.0,"top3":37,"starts":54,"grade":"S2","pgrade":"A1","score_v":99.0,"score_o":99.0,"orank":45,"orank_tot":593,"style":"선행","trank":1,"srank":4,"p1":0.1621,"top2":0.4078},{"no":4,"name":"김우영","career":"25기/34세","gear":3.92,"t200":"10\"95","train":"수성","win":33.0,"yeon":47.0,"tri":65.0,"top3":36,"starts":55,"grade":"S2","pgrade":"A1","score_v":99.6,"score_o":99.6,"orank":35,"orank_tot":593,"style":"추입","trank":2,"srank":3,"p1":0.1707,"top2":0.4258},{"no":5,"name":"정연교","career":"16기/41세","gear":3.92,"t200":"11\"11","train":"가평","win":17.0,"yeon":23.0,"tri":36.0,"top3":17,"starts":47,"grade":"S3","pgrade":"A1","score_v":93.77,"score_o":93.77,"orank":167,"orank_tot":593,"style":"마크","trank":7,"srank":7,"p1":0.0215,"top2":0.0611},{"no":6,"name":"김민균","career":"17기/41세","gear":3.92,"t200":"10\"79","train":"김포","win":42.0,"yeon":48.0,"tri":58.0,"top3":19,"starts":33,"grade":"S3","pgrade":"A1","score_v":94.0,"score_o":94.0,"orank":160,"orank_tot":593,"style":"추입","trank":4,"srank":6,"p1":0.0376,"top2":0.1037},{"no":7,"name":"박진영","career":"24기/31세","gear":3.93,"t200":"10\"87","train":"창원상남","win":24.0,"yeon":42.0,"tri":58.0,"top3":32,"starts":55,"grade":"S1","pgrade":"S1","score_v":102.68,"score_o":102.68,"orank":11,"orank_tot":593,"style":"추입","trank":5,"srank":1,"p1":0.3613,"top2":0.7311}]},{"venue":"광명","no":15,"grade":"특선","time":"18:31","cond":"5주회 선두고정(1691m)","n":7,"top4":[6,2,3,5],"axis":6,"slot2":2,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":2,"b":6,"p":0.3548},{"a":3,"b":6,"p":0.1129},{"a":5,"b":6,"p":0.0881}],"tri4":[{"set":[2,3,6],"p":0.1991},{"set":[2,5,6],"p":0.1551},{"set":[1,2,6],"p":0.1435},{"set":[2,4,6],"p":0.1355}],"pairs":[{"a":2,"b":6,"p":0.3548},{"a":3,"b":6,"p":0.1129},{"a":5,"b":6,"p":0.0881},{"a":1,"b":6,"p":0.0822},{"a":4,"b":6,"p":0.0774},{"a":2,"b":3,"p":0.0527},{"a":2,"b":5,"p":0.0419},{"a":1,"b":2,"p":0.0393},{"a":2,"b":4,"p":0.0362},{"a":6,"b":7,"p":0.026},{"a":2,"b":7,"p":0.0132},{"a":3,"b":5,"p":0.0127}],"why":"1번 칸 6번 박제원 — 득점 100.34(경주 2위)·승률 62%·삼연 83%(1위), 선행·200m 10\"95","why2":"2번 칸 2번 이재림 — 삼연 61%(2위)·득점 100.78(1위)·젖히기 · 3·4번 칸 3번 정정교(삼연 46%(3위))·5번 전영규(삼연 33%(6위))","guide":"삼복 4구멍 2-3-6 · 2-5-6 · 1-2-6 · 2-4-6 중심 / 쌍복승 2–6 35% · 내선(1~3번) 3명 · 1·2위 득점차 0.44","star":"","star_tags":"","gap12":0.44,"tri60":2,"inner":3,"racers":[{"no":1,"name":"홍의철","career":"23기/36세","gear":3.93,"t200":"11\"43","train":"인천검단","win":6.0,"yeon":16.0,"tri":39.0,"top3":19,"starts":49,"grade":"S3","pgrade":"S2","score_v":96.8,"score_o":96.8,"orank":80,"orank_tot":593,"style":"마크","trank":4,"srank":6,"p1":0.0643,"top2":0.1944},{"no":2,"name":"이재림","career":"25기/31세","gear":3.93,"t200":"11\"20","train":"신사","win":13.0,"yeon":30.0,"tri":61.0,"top3":28,"starts":46,"grade":"S1","pgrade":"S1","score_v":100.78,"score_o":100.78,"orank":21,"orank_tot":593,"style":"젖히기","trank":2,"srank":1,"p1":0.2537,"top2":0.597},{"no":3,"name":"정정교","career":"21기/36세","gear":3.92,"t200":"10\"97","train":"김포","win":6.0,"yeon":27.0,"tri":46.0,"top3":24,"starts":52,"grade":"S2","pgrade":"S2","score_v":97.79,"score_o":97.79,"orank":57,"orank_tot":593,"style":"마크","trank":3,"srank":3,"p1":0.0868,"top2":0.2557},{"no":4,"name":"강진남","career":"18기/39세","gear":3.93,"t200":"11\"02","train":"창원상남","win":4.0,"yeon":23.0,"tri":31.0,"top3":16,"starts":52,"grade":"S2","pgrade":"S2","score_v":97.08,"score_o":97.08,"orank":72,"orank_tot":593,"style":"추입","trank":7,"srank":5,"p1":0.0606,"top2":0.1825},{"no":5,"name":"전영규","career":"17기/41세","gear":3.92,"t200":"11\"02","train":"청주","win":10.0,"yeon":22.0,"tri":33.0,"top3":19,"starts":58,"grade":"S2","pgrade":"A1","score_v":97.26,"score_o":97.26,"orank":68,"orank_tot":593,"style":"추입","trank":6,"srank":4,"p1":0.0689,"top2":0.2063},{"no":6,"name":"박제원","career":"30기/29세","gear":3.92,"t200":"10\"95","train":"충남개인","win":62.0,"yeon":74.0,"tri":83.0,"top3":48,"starts":58,"grade":"S1","pgrade":"A1","score_v":100.34,"score_o":100.34,"orank":27,"orank_tot":593,"style":"선행","trank":1,"srank":2,"p1":0.4455,"top2":0.8507},{"no":7,"name":"곽현명","career":"17기/39세","gear":3.92,"t200":"11\"55","train":"동서울","win":20.0,"yeon":32.0,"tri":39.0,"top3":23,"starts":59,"grade":"S3","pgrade":"A1","score_v":92.55,"score_o":92.55,"orank":201,"orank_tot":593,"style":"선행","trank":5,"srank":7,"p1":0.0203,"top2":0.0634}]},{"venue":"광명","no":16,"grade":"특선","time":"18:54","cond":"5주회 선두고정(1691m)","n":7,"top4":[3,6,7,2],"axis":3,"slot2":6,"roles":["1착 유력","3착 유력","연계","변수"],"core":[{"a":3,"b":7,"p":0.3096},{"a":3,"b":6,"p":0.2262},{"a":2,"b":3,"p":0.1957}],"tri4":[{"set":[3,6,7],"p":0.2521},{"set":[2,3,7],"p":0.2154},{"set":[2,3,6],"p":0.1486},{"set":[3,5,7],"p":0.0643}],"pairs":[{"a":3,"b":7,"p":0.3096},{"a":3,"b":6,"p":0.2262},{"a":2,"b":3,"p":0.1957},{"a":3,"b":5,"p":0.0635},{"a":3,"b":4,"p":0.0448},{"a":1,"b":3,"p":0.037},{"a":6,"b":7,"p":0.0287},{"a":2,"b":7,"p":0.0264},{"a":2,"b":6,"p":0.019},{"a":5,"b":7,"p":0.0084},{"a":5,"b":6,"p":0.0063},{"a":4,"b":7,"p":0.0058}],"why":"1번 칸 3번 김옥철 — 득점 104.01(경주 1위)·승률 47%·삼연 81%(1위), 추입·200m 11\"07","why2":"2번 칸 6번 김태범 — 삼연 62%(2위)·득점 99.85(3위)·선행, 등급 S2→S1 · 3·4번 칸 7번 인치환(삼연 62%(3위))·2번 신은섭(삼연 48%(5위))","guide":"삼복 4구멍 3-6-7 · 2-3-7 · 2-3-6 · 3-5-7 중심 / 쌍복승 3–7 31% · 내선(1~3번) 3명","star":"","star_tags":"","gap12":4.0,"tri60":3,"inner":3,"racers":[{"no":1,"name":"류재민","career":"15기/41세","gear":3.93,"t200":"10\"88","train":"수성","win":32.0,"yeon":37.0,"tri":42.0,"top3":25,"starts":60,"grade":"S3","pgrade":"A1","score_v":93.0,"score_o":93.0,"orank":190,"orank_tot":593,"style":"젖히기","trank":6,"srank":7,"p1":0.0177,"top2":0.0644},{"no":2,"name":"신은섭","career":"18기/39세","gear":3.92,"t200":"11\"19","train":"동서울","win":19.0,"yeon":33.0,"tri":48.0,"top3":13,"starts":27,"grade":"S2","pgrade":"S1","score_v":99.05,"score_o":99.05,"orank":43,"orank_tot":593,"style":"마크","trank":5,"srank":4,"p1":0.0861,"top2":0.2979},{"no":3,"name":"김옥철","career":"27기/32세","gear":3.93,"t200":"11\"07","train":"수성","win":47.0,"yeon":64.0,"tri":81.0,"top3":38,"starts":47,"grade":"S1","pgrade":"S1","score_v":104.01,"score_o":104.01,"orank":7,"orank_tot":593,"style":"추입","trank":1,"srank":1,"p1":0.6145,"top2":0.99},{"no":4,"name":"윤현준","career":"18기/38세","gear":3.92,"t200":"10\"93","train":"김포","win":15.0,"yeon":30.0,"tri":50.0,"top3":27,"starts":54,"grade":"S3","pgrade":"A2","score_v":94.28,"score_o":94.28,"orank":151,"orank_tot":593,"style":"선행","trank":4,"srank":6,"p1":0.0212,"top2":0.077},{"no":5,"name":"정상민","career":"23기/37세","gear":3.93,"t200":"11\"06","train":"동서울","win":22.0,"yeon":31.0,"tri":39.0,"top3":23,"starts":59,"grade":"S3","pgrade":"A1","score_v":95.38,"score_o":95.38,"orank":121,"orank_tot":593,"style":"추입","trank":7,"srank":5,"p1":0.0287,"top2":0.1043},{"no":6,"name":"김태범","career":"25기/33세","gear":3.92,"t200":"11\"20","train":"서울개인","win":6.0,"yeon":38.0,"tri":62.0,"top3":32,"starts":52,"grade":"S1","pgrade":"S2","score_v":99.85,"score_o":99.85,"orank":33,"orank_tot":593,"style":"선행","trank":2,"srank":3,"p1":0.0991,"top2":0.3346},{"no":7,"name":"인치환","career":"17기/43세","gear":3.92,"t200":"10\"96","train":"김포","win":28.0,"yeon":45.0,"tri":62.0,"top3":36,"starts":58,"grade":"S1","pgrade":"S1","score_v":100.01,"score_o":100.01,"orank":31,"orank_tot":593,"style":"추입","trank":3,"srank":2,"p1":0.1328,"top2":0.421}]}]};
+
+const COL = {
+  1:['#F8FAFC','#0B1220'], 2:['#1F2937','#F8FAFC'], 3:['#EF4444','#FFFFFF'],
+  4:['#3B82F6','#FFFFFF'], 5:['#FACC15','#111111'], 6:['#22C55E','#052E16'],
+  7:['#FB923C','#241000']
+};
+const pct = p => Math.round(p*100) + '%';
+const byNo = r => Object.fromEntries(r.racers.map(x => [x.no, x]));
+const nowMin = () => { const d=new Date(); return d.getHours()*60 + d.getMinutes(); };
 const toMin = t => { const [h,m]=t.split(':').map(Number); return h*60+m; };
-const nowMin = () => { const d=new Date(); return d.getHours()*60+d.getMinutes(); };
-const byNo = r => Object.fromEntries(r.racers.map(x=>[x.no,x]));
-const ROLE_LABEL = {A:'1착후보 A',B:'1착후보 B','2착':'2착 받침','연계':'연계','변수':'변수'};
-const ord = (a,b)=>a<b?a+'-'+b:b+'-'+a;
+const isStar = r => !!r.star;
 
-let RESULTS = {};
-function resOf(r){ return RESULTS[r.venue+'-'+r.no]; }
-function col(n){ return COL[n] || ['#475569','#fff']; }
-function mini(n,lead){ const c=col(n);
-  return '<span class="mini'+(lead?' axis':'')+'" style="background:'+c[0]+';color:'+c[1]+'">'+n+'</span>'; }
-
-function hitInfo(r){
-  const res=resOf(r);
-  if(!res || res.status!=='확정' || !res.top || res.top.length<3) return null;
-  const t=res.top, top3=t.slice(0,3);
-  const set2=ord(t[0],t[1]), set3=top3.slice().sort().join('-');
-  const hits=[];
-  if(r.pair){
-    const seq=t[0]+'→'+t[1], has=arr=>(arr||[]).some(c=>c.seq===seq);
-    if(has(r.pair.main)) hits.push({label:'쌍승 주력 적중', which:seq});
-    else if(has(r.pair.bomb)) hits.push({label:'쌍승 ★ 2착 폭탄 적중', which:seq});
-    else if(has(r.pair.sub)) hits.push({label:'쌍승 받침 적중', which:seq});
-  }else{
-    if(r.core.some(p=>ord(p.a,p.b)===set2)) hits.push({label:'쌍복승 적중', which:set2});
-    if(r.tri3.some(p=>p.set.slice().sort().join('-')===set3)) hits.push({label:'삼복승 적중', which:set3.replace(/-/g,'–')});
-    if(r.triex.some(p=>p.seq.join('→')===top3.join('→'))) hits.push({label:'삼쌍승 적중', which:top3.join('→')});
-  }
-  const allIn=top3.every(n=>r.top4.includes(n));
-  if(allIn) hits.push({label:'4두 3착 모두 적중', which:''});
-  return {res, top3, hits, allIn};
-}
-
-function bigBadge(n, r, role, lead, hit){
-  const c=col(n);
-  let cls='big'+(lead?' lead':''), medal='';
-  if(hit){
-    const idx=hit.top3.indexOf(n);
-    if(idx===0){ cls+=' hit1 win'; medal='🥇'; }
-    else if(idx===1){ cls+=' hit2'; medal='🥈'; }
-    else if(idx===2){ cls+=' hit3'; medal='🥉'; }
-  }
-  return '<div class="'+cls+'">'
-    + '<div class="num" style="background:'+c[0]+';color:'+c[1]+'">'+n+(medal?'<span class="medal">'+medal+'</span>':'')+'</div>'
-    + '<div class="nm">'+r.name+'</div>'
-    + '<div class="rl rl-'+role+'">'+(ROLE_LABEL[role]||role)+'</div>'
-    + '<div class="pc">득 '+r.score.toFixed(2)+'·삼 '+Math.round(r.tri)+'%</div>'
-    + '</div>';
-}
-
-/* ───────── ★ 배당·변수 (고배당 노림) ───────── */
-function starRace(r){ return !!(r.tagA||r.tagB); }
-function starLv(r){ return (r.tagA&&r.tagB)?2:1; }
-function starInfo(r){
-  const ax=byNo(r)[r.axis]||{}, lines=[], bn=[];
-  let title;
-  if(r.tagA&&r.tagB) title='★ 배당 변수 — A형 축 밀림 + B형 2착 폭탄';
-  else if(r.tagA) title='★ 배당 변수 — A형 축 밀림';
-  else title='★ 배당 변수 — B형 2착 폭탄';
-  if(r.tagA){
-    lines.push('1착 후보 A <b>'+r.axis+'번 '+ax.name+'</b> — 모터 2연 '+ax.motor_rank+'위·보트 '+ax.boat_rank+
-      '위라 장비가 아래쪽입니다. A가 2·3착으로 밀리면 인기 조합이 통째로 흔들리는 판.');
-  }
-  if(r.tagB){
-    (r.bonus||[]).forEach(x=>{
-      bn.push(x.no+'번 '+x.name);
-      lines.push((x.pos==='out'?'4두 밖 5번째 — ':'2착 폭탄 ')+'<b>'+x.no+'번 '+x.name+'</b> — 모터 2연 '+x.motor_rank+
-        '위·보트 '+x.boat_rank+'위(연대 '+Math.round(x.boat_yeon)+'%)·득점 '+x.score_rank+'위. '+
-        (x.pos==='out'?'득점은 낮아도 장비가 위라 한 명 더 삽니다.':'득점은 낮아도 장비가 위라 2착에 반드시 넣습니다.'));
-    });
-  }
-  if(starLv(r)===2) lines.push('<b>A형+B형 동시</b> — 오늘 가장 크게 터질 수 있는 판입니다.');
-  const bet = (r.pair&&r.pair.starbet) ? r.pair.starbet
-    : starLv(r)===2 ? '쌍복승은 5두 10쌍으로 넓히고 삼복승 4구멍은 그대로 — 한 명 더 사는 방향'
-    : (r.tagA ? 'A를 빼지 말고 B와 함께 — 두 명 다 들고 가는 방향'
-              : '쌍복승 4두 6쌍에 '+bn.join(' · ')+' — 2착 고정, 2착 배당이 커지는 판');
-  return {lv:starLv(r), title, lines, bet};
-}
-function starBlock(r){
-  if(!starRace(r)) return '';
-  const s=starInfo(r);
-  if(!s) return '';
-  return '<div class="starbox'+(s.lv===2?' hot':'')+'">'
-    +'<div class="stitle">'+s.title+'</div>'
-    +s.lines.map(t=>'<div class="srow">'+t+'</div>').join('')
-    +'<div class="sbet">★ '+s.bet+'</div></div>';
-}
-function renderStarCard(){
-  const el=document.getElementById('starcard');
-  const list=DATA.races.filter(starRace);
-  if(!list.length){ el.innerHTML='<h2>★ 오늘의 배당·변수 경주 <span>오늘은 없음 — 축이 단단한 판</span></h2>'; return; }
-  const hot=list.filter(r=>starLv(r)===2);
-  el.innerHTML='<h2>★ 오늘의 배당·변수 경주 <span>고배당 노림 '+list.length+'경주</span></h2>'
-    +'<div class="stars">'+list.map(r=>'<button class="starchip'+(starLv(r)===2?' hot':'')+'" type="button" data-go="'+r.no+'">'+(starLv(r)===2?'★★ ':'★ ')+'<b>'+r.no+'R</b><small>'+r.time+'</small></button>').join('')+'</div>'
-    +'<div class="snote">'+(hot.length?'가장 큰 판은 <b>'+hot.map(r=>r.no+'R').join(' · ')+'</b>(A형+B형 동시). ':'')+
-      '경주 번호를 누르면 그 경주가 바로 펼쳐집니다. ★는 배당이 커질 수 있는 판이라는 표시이고 배당률 자체는 아닙니다.</div>';
-  [...el.querySelectorAll('.starchip')].forEach(b=>{
-    b.onclick=()=>{
-      const no=b.dataset.go;
-      if(starOnly){ starOnly=false; syncStarBar(); render(); }
-      const card=document.querySelector('.race[data-no="'+no+'"]');
-      if(card){ card.open=true; card.scrollIntoView({behavior:'smooth',block:'start'}); }
-    };
-  });
-}
-function syncStarBar(){
-  const n=DATA.races.filter(starRace).length;
-  const b=document.getElementById('starfilter');
-  b.innerHTML='★ 배당·변수만 보기 <b>'+n+'</b>'+(starOnly?' <small>한 번 더 누르면 전체</small>':'');
-  b.classList.toggle('on',starOnly);
-}
-function changesBlock(r){
-  if(!r.changes||!r.changes.length) return '';
-  return '<div class="chg">🔄 <b>출주 변경</b> — '+r.changes.join(' · ')+'</div>';
-}
-/* ───────── 🎯 쌍승 추천 (7R~17R) ───────── */
-function pairCats(r){
-  const p=r.pair; if(!p) return [];
-  return [{cls:'',label:'주력',arr:p.main||[]},{cls:'sub',label:'받침',arr:p.sub||[]},
-          {cls:'bomb',label:'★ 2착 폭탄',arr:p.bomb||[]}].filter(x=>x.arr.length);
-}
-function pairLine(r){
-  const p=r.pair; if(!p) return '';
-  const j=a=>a.map(c=>c.seq).join(' · ');
-  const parts=[];
-  if(p.main&&p.main.length) parts.push('<span class="plm">'+j(p.main)+'</span>');
-  if(p.bomb&&p.bomb.length) parts.push('<span class="plx">★</span><span class="pls">'+j(p.bomb)+'</span>');
-  if(p.sub&&p.sub.length) parts.push('<span class="plx">받침</span><span class="pls">'+j(p.sub)+'</span>');
-  return '<span class="pairline"><span class="plt">🎯 쌍승</span>'+parts.join('')+'</span>';
-}
-function pairBlock(r){
-  const p=r.pair; if(!p) return '';
-  const map=byNo(r), hit=hitInfo(r);
-  const seqHit=(hit&&hit.res)?(hit.res.top[0]+'→'+hit.res.top[1]):null;
-  const chips=c=>c.arr.map(x=>{
-    const nm=x.seq.split('→').map(n=>(map[n]&&map[n].name)||n).join('→');
-    return '<span class="pcombo'+(seqHit===x.seq?' hit':'')+'"><span class="pq digital">'+x.seq+'</span>'
-      +'<span class="pn">'+nm+'</span><span class="pp2 digital">'+Number(x.p).toFixed(1)+'%</span></span>';
-  }).join('');
-  const cnt='주력 '+((p.main||[]).length)+'구멍'+((p.sub||[]).length?' / 받침 '+p.sub.length+'구멍':'')
-    +((p.bomb||[]).length?' / ★폭탄 '+p.bomb.length+'구멍':'');
-  return '<div class="pairbox"><div class="phead"><span class="ptitle">🎯 쌍승 추천</span>'
-    +'<span class="pbadge">'+p.badge+'</span><span class="pcount">'+cnt+'</span></div>'
-    +pairCats(r).map(c=>'<div class="prow '+c.cls+'"><span class="pk">'+c.label+'</span>'+chips(c)+'</div>').join('')
-    +'<div class="pnote">'+p.note+'</div></div>';
-}
 function raceCard(r){
-  const map=byNo(r), hit=hitInfo(r);
-  const board=r.top4.map((n,i)=>bigBadge(n,map[n],r.roles[i],i===0,hit)).join('');
-
-  const set2=hit?ord(hit.res.top[0],hit.res.top[1]):null;
-  const set3=hit?hit.res.top.slice(0,3).sort().join('-'):null;
-  const pairs=r.core.map((p,i)=>{
-    const isHit=set2 && ord(p.a,p.b)===set2;
-    return '<span class="pill'+(i===0?' gold':'')+(isHit?' hit':'')+'">'+p.a+'–'+p.b+' <b>'+pct(p.p)+'</b></span>';
-  }).join('');
-  const tri=r.tri3.map(p=>{
-    const isHit=set3 && p.set.slice().sort().join('-')===set3;
-    return '<span class="pill tr'+(isHit?' hit':'')+'">'+p.set.join('–')+' <b>'+pct(p.p)+'</b></span>';
-  }).join('');
-  const tx=r.triex.map(p=>{
-    const isHit=hit && p.seq.join('→')===hit.top3.join('→');
-    return '<span class="pill tr'+(isHit?' hit':'')+'">'+p.seq.join('→')+' <b>'+pct(p.p)+'</b></span>';
+  const map = byNo(r);
+  const t4 = r.top4.map(n => map[n]);
+  const roleCls = ['r1','r2','r3','r4'];
+  const chips = t4.map((x,i) => {
+    const c = COL[x.no] || ['#475569','#fff'];
+    return '<div class="ch'+(i===0?' lead':'')+'">'
+      + '<div class="num" style="background:'+c[0]+';color:'+c[1]+'">'+x.no+'</div>'
+      + '<div class="nm">'+x.name+'</div>'
+      + '<div class="role '+roleCls[i]+'">'+r.roles[i]+'</div>'
+      + '<div class="pct">'+pct(x.p1)+'</div></div>';
   }).join('');
 
-  let resultBlock='';
-  if(hit){
-    const t=hit.res.top;
-    const pod=t.slice(0,3).map((n,i)=>'<span class="pd"><i>'+(i+1)+'위</i><b>'+n+'</b><span>'+((map[n]&&map[n].name)||'')+'</span></span>').join('');
-    const o=hit.res.odds||{};
-    const oddsLine=Object.keys(o).length?Object.entries(o).map(([k,v])=>k+' <b>'+v+'</b>').join(' &nbsp;·&nbsp; '):'';
-    const hitLine=hit.hits.length
-      ? hit.hits.map(h=>'<span class="hitbadge">✅ '+h.label+(h.which?' '+h.which:'')+'</span>').join('')
-      : '<span class="missbadge">이번엔 빗나감 — 다음 경주</span>';
-    resultBlock='<div class="result"><div class="rlab">🏁 경주 결과 확정</div>'
-      +'<div class="pod">'+pod+'</div>'
-      +(oddsLine?'<div class="odds">'+oddsLine+'</div>':'')
-      +'<div class="hitline">'+hitLine+'</div></div>';
-  }
+  const core = r.core.map((p,i) =>
+    '<span class="pair'+(i===0?' best':'')+'">'+p.a+'–'+p.b+' <b>'+pct(p.p)+'</b></span>'
+  ).join('');
 
-  const rows=r.racers.map(x=>{
-    const isPick=r.top4.includes(x.no);
-    const podiumHit=hit && hit.top3.includes(x.no);
-    return '<tr class="'+(isPick?'hi':'')+(podiumHit?' hitrow':'')+'">'
-      +'<td class="n">'+x.no+'</td><td class="nm">'+x.name+(x.note?' <span class="tag warn">'+x.note+'</span>':'')+'</td>'
-      +'<td><span class="tag">'+x.grade+'</span></td>'
-      +'<td>'+x.win.toFixed(0)+'</td><td>'+x.yeon.toFixed(0)+'</td><td>'+x.tri.toFixed(0)+'</td>'
-      +'<td>'+x.score.toFixed(2)+'</td><td>'+x.st.toFixed(2)+'</td>'
-      +'<td>'+x.motor+'</td><td>'+x.recent8+'</td><td class="p">'+pct(x.top3)+'</td></tr>';
+  const tri = r.tri4.map((p,i) =>
+    '<span class="pair'+(i===0?' best':'')+'">'+p.set.join('–')+' <b>'+pct(p.p)+'</b></span>'
+  ).join('');
+
+  const rows = r.racers.map(x => {
+    const hi = r.top4.includes(x.no);
+    return '<tr'+(hi?' class="hi"':'')+'>'
+      + '<td class="n">'+x.no+'</td>'
+      + '<td class="nm">'+x.name+'</td>'
+      + '<td><span class="tag">'+x.grade+'</span></td>'
+      + '<td>'+x.win.toFixed(0)+'</td>'
+      + '<td>'+x.yeon.toFixed(0)+'</td>'
+      + '<td>'+x.tri.toFixed(0)+'</td>'
+      + '<td>'+x.score_v.toFixed(1)+'</td>'
+      + '<td>'+x.orank+'</td>'
+      + '<td>'+x.style+'</td>'
+      + '<td class="p">'+pct(x.p1)+'</td></tr>';
   }).join('');
 
-  const pair=r.pair;
-  const all=pair?(()=>{ const ps=byNo(r), ns=Object.keys(ps).map(Number), ex=[];
-    ns.forEach(a=>ns.forEach(b=>{ if(a!==b) ex.push({seq:a+'→'+b, p:ps[a].p1*ps[b].p1/(1-ps[a].p1)}); }));
-    ex.sort((x,y)=>y.p-x.p);
-    return ex.slice(0,10).map(e=>'<span class="pill">'+e.seq+' <b>'+Number(e.p*100).toFixed(1)+'%</b></span>').join('');
-  })():r.pairs.slice(0,10).map(p=>'<span class="pill">'+p.a+'–'+p.b+' <b>'+pct(p.p)+'</b></span>').join('');
-  const done=hit?'<span class="done">결과</span>':'';
+  const all = r.pairs.map(p =>
+    '<span class="pair">'+p.a+'–'+p.b+' <b>'+pct(p.p)+'</b></span>'
+  ).join('');
 
-  return '<details class="race'+(starRace(r)?' star'+(starLv(r)===2?' hot':''):'')+(hit?' confirmed':'')+(pair?' pair':'')+'" data-time="'+r.time+'" data-no="'+r.no+'">'
-    +'<summary>'
-      +pairLine(r)
-      +'<span class="time digital">'+r.time+'</span>'
-      +'<span class="vtag v-'+r.venue+'">'+r.venue+'</span>'
-      +'<span class="rno digital">'+r.no+'R</span>'
-      +'<span class="grade">'+r.grade+'</span><span class="dist">'+r.dist.replace('m','')+'</span>'
-      +(starRace(r)?'<span class="star-badge'+(starLv(r)===2?' hot':'')+'">'+(starLv(r)===2?'★★ 배당':'★ 배당')+'</span>':'')+done
-      +'<span class="minis">'+r.top4.map((n,i)=>mini(n,i===0)).join('')+'</span>'
-      +'<span class="chev">▼</span>'
-    +'</summary>'
-    +'<div class="body">'
-      +resultBlock
-      +pairBlock(r)
-      +starBlock(r)
-      +'<div class="lab">4두 전광판 <span class="hint">'+(pair?pair.badge:(r.strong?'A 압도 — A·B 병기':'1착 후보 A·B + 모터·보트 상위 + 연계'))+'</span>'
-        +(r.strong&&!pair?'<span class="sb">삼복 4구멍</span>':'')+'</div>'
-      +'<div class="billboard">'+board+'</div>'
-      +changesBlock(r)
-      +(pair?''
-        :'<div class="line"><span class="k">쌍복승 2두 · 6쌍</span>'+pairs+'</div>'
-         +'<div class="line"><span class="k">'+(r.strong?'삼복승 4구멍':'삼복승 3두')+'</span>'+tri+'</div>'
-         +'<div class="line"><span class="k">삼쌍승 순서</span>'+tx+'</div>')
-      +'<div class="line"><span class="k">A 3착 내</span><span class="pill">'+r.axis+'번 <b>'+pct(r.p_axis_top3)+'</b></span>'
-        +'<span class="pill">1·2번 칸 1착 합 <b>'+pct(r.racers.filter(x=>r.top4.slice(0,2).includes(x.no)).reduce((s,x)=>s+x.p1,0))+'</b></span></div>'
-      +'<div class="why">'+r.course_note+'</div>'
-      +(!pair&&r.bet?'<div class="betbox"><b>또리비서 짜는 법</b> · '+r.bet+'</div>':'')
-      +'<div class="why">'+r.why+(r.why2?'<br>'+r.why2:'')+'</div>'
-      +'<div class="tw"><table><thead><tr><th>번</th><th>선수</th><th>등급</th><th>승률</th><th>연대</th><th>삼연</th><th>득점</th><th>ST</th><th>모터 점·삼</th><th>최근8</th><th>3착내</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
-      +'<div class="lab" style="margin-top:10px">'+(pair?'쌍승 확률 상위 (모델 추정)':'쌍복승 상위 조합')+'</div>'
-      +'<div class="allpairs">'+all+'</div>'
-    +'</div></details>';
+  const starBox = isStar(r)
+    ? '<div class="starbox"><div class="st">★ 배당·변수 — '+r.star_tags+'</div>'
+      + '<div class="sx">'+r.guide+'</div></div>'
+    : '';
+
+  return '<details class="race'+(isStar(r)?' starred':'')+'" data-venue="'+r.venue+'" data-time="'+r.time+'" data-star="'+(isStar(r)?'1':'0')+'">'
+    + '<summary>'
+      + '<span class="time digital">'+r.time+'</span>'
+      + '<span class="vtag v-'+r.venue+'">'+r.venue+'</span>'
+      + '<span class="rno digital">'+r.no+'R</span>'
+      + '<span class="grade">'+r.grade+'</span>'
+      + '<span class="nrun">'+r.n+'두</span>'
+      + (isStar(r)?'<span class="sbadge">★ 배당</span>':'')
+      + '<span class="chev">▼</span>'
+    + '</summary>'
+    + '<div class="body">'
+      + starBox
+      + '<div class="lab">추천 4두 <span class="hint">1착 유력 → 3착 유력 → 연계 → 변수</span></div>'
+      + '<div class="chips">'+chips+'</div>'
+      + '<div class="lab">삼복 4구멍 · 쌍복승 핵심</div>'
+      + '<div class="pairs">'+tri+'</div>'
+      + '<div class="pairs">'+core+'</div>'
+      + '<div class="guide">'+r.guide+'</div>'
+      + '<div class="why">'+r.why+'<br>'+r.why2+'</div>'
+      + '<div class="more">▾ 선수별 기록 · 전체 조합 보기 (아래로 펼쳐짐)</div>'
+      + '<div class="tw"><table><thead><tr>'
+        + '<th>번</th><th>선수</th><th>등급</th><th>승률</th><th>연대</th><th>삼연대</th>'
+        + '<th>최근득점</th><th>종합순위</th><th>전법</th><th>1착%</th>'
+      + '</tr></thead><tbody>'+rows+'</tbody></table></div>'
+      + '<div class="lab" style="margin-top:11px">쌍복승 전체 조합 확률</div>'
+      + '<div class="allpairs">'+all+'</div>'
+    + '</div></details>';
 }
 
 function pickCard(r){
-  const chips=r.top4.map((n,i)=>{ const c=col(n);
-    return '<span style="width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-family:Chakra Petch,monospace;font-weight:900;font-size:14px;background:'+c[0]+';color:'+c[1]+';border:'+(i===0?'2px solid #F59E0B':'1.5px solid rgba(255,255,255,.3)')+'">'+n+'</span>';}).join('');
-  const b=r.core[0];
-  const pm=(r.pair&&r.pair.main&&r.pair.main[0])?r.pair.main[0]:null;
-  const tail=pm ? (pm.seq+' <span style="color:#94A3B8;font-size:10.5px">'+Number(pm.p).toFixed(1)+'%</span>')
-                : (b.a+'–'+b.b+' <span style="color:#94A3B8;font-size:10.5px">'+pct(b.p)+'</span>');
-  return '<div class="pick"><span class="pt digital">'+r.time+'</span>'
-    +'<span class="pv">'+r.no+'R</span>'
-    +'<span class="pc">'+chips+'</span>'
-    +'<span class="pp digital">'+tail+'</span></div>';
+  const map = byNo(r);
+  const t4 = r.top4.map(n => map[n]);
+  const chips = t4.map(x => {
+    const c = COL[x.no] || ['#475569','#fff'];
+    return '<span style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;'
+      + 'font-family:Chakra Petch,monospace;font-weight:900;font-size:15px;background:'+c[0]+';color:'+c[1]
+      + ';border:1.5px solid rgba(255,255,255,.3)">'+x.no+'</span>';
+  }).join('');
+  const best = r.core[0];
+  return '<div class="pick">'
+    + '<span class="pt digital">'+r.time+'</span>'
+    + '<span class="pv">'+r.venue+' '+r.no+'R</span>'
+    + '<span class="pc">'+chips+'</span>'
+    + '<span class="pp digital">'+r.tri4[0].set.join('–')+' <span style="color:#94A3B8;font-size:11px">'+pct(r.tri4[0].p)+'</span></span>'
+  + '</div>';
 }
 
-let currentTab='전체';
-let starOnly=false;
-function filterRaces(r){
-  if(starOnly && !starRace(r)) return false;
-  if(currentTab==='전체') return true;
-  return r.dist===currentTab;
+function starInfo(r){
+  const map = byNo(r), ax = map[r.axis], s2 = map[r.slot2];
+  const lines = [];
+  lines.push('축 <b>'+ax.no+'번 '+ax.name+'</b> — 득점 '+ax.score_v.toFixed(2)+'·삼연 '+ax.tri.toFixed(0)+'%·1착 '+pct(ax.p1));
+  if(r.tri60===0) lines.push('삼연대율 60% 이상이 <b>한 명도 없는 판</b> — 1착부터 배당이 붙습니다.');
+  if(r.gap12<1.5) lines.push('1·2위 득점차 <b>'+r.gap12.toFixed(2)+'</b> — 상위 전력이 붙어 있어 인기 조합이 흔들립니다.');
+  lines.push('3착 쪽 <b>'+s2.no+'번 '+s2.name+'</b>(삼연 '+s2.tri.toFixed(0)+'%·득점 '+s2.score_v.toFixed(2)+')를 2번 칸에 두고, 삼복 4구멍으로 넓게 덮습니다.');
+  return lines;
 }
-function render(){
-  const now=nowMin();
-  const list=document.getElementById('list');
-  list.innerHTML=DATA.races.filter(filterRaces)
-    .filter(r=>!document.getElementById('remain').checked || toMin(r.time)+2>=now || resOf(r))
-    .map(raceCard).join('');
-  const cards=[...list.querySelectorAll('.race')];
-  cards.forEach(c=>{ if(toMin(c.dataset.time)+3<now) c.classList.add('past'); });
-  const up=cards.filter(c=>toMin(c.dataset.time)+3>=now).sort((a,b)=>toMin(a.dataset.time)-toMin(b.dataset.time));
-  if(up.length) up[0].classList.add('next');
-  document.getElementById('cnt').textContent=cards.length+'경주'+(starOnly?' · ★ 배당·변수':'');
-  renderHits();
-}
-function renderHits(){
-  const done=DATA.races.filter(r=>{const x=resOf(r);return x&&x.status==='확정';});
-  const el=document.getElementById('hsum');
-  const old=el.querySelector('.hitcount');
-  if(!done.length){ if(old) old.remove(); return; }
-  let win=0;
-  done.forEach(r=>{ const h=hitInfo(r); if(h&&h.hits.length) win++; });
-  if(!old){ const s=document.createElement('span'); s.className='hitcount'; el.appendChild(s); }
-  el.querySelector('.hitcount').textContent='적중 '+win+'/'+done.length;
-}
-function renderPicks(){
-  const now=nowMin();
-  const left=DATA.races.filter(r=>toMin(r.time)+3>=now);
-  const cand=left.filter(r=>r.pair);
-  const base=cand.length?cand:(left.length>=3?left:DATA.races);
-  const pool=base.slice().sort((a,b)=>b.p_axis_top3-a.p_axis_top3).slice(0,3)
-    .sort((a,b)=>a.no-b.no);
-  document.getElementById('picks').innerHTML='<h2>🎯 오늘의 쌍승 승부 <span>쌍승 주력 · 1착 후보 A 신뢰 높은 순</span></h2>'+pool.map(pickCard).join('');
-}
-function renderTabs(){
-  const tabs=['전체','1200m','1535m'];
-  document.getElementById('tabs').innerHTML=tabs.map(v=>{
-    const n=v==='전체'?DATA.races.length:DATA.races.filter(r=>r.dist===v).length;
-    return '<button data-v="'+v+'" class="'+(v===currentTab?'on':'')+'">'+v+'<small>'+n+'</small></button>';
-  }).join('');
-  [...document.querySelectorAll('#tabs button')].forEach(b=>{
-    b.onclick=()=>{ currentTab=b.dataset.v; renderTabs(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+
+function renderStarCard(){
+  const el = document.getElementById('starcard');
+  const list = DATA.races.filter(isStar);
+  const st = DATA.star_list;
+  let html = '<h2>★ 오늘의 배당·변수 경주 <span>고배당 노림 '+list.length+'경주 · 21경주 중</span></h2>';
+  html += '<div class="stars">' + st.map(x =>
+      '<button class="starchip" type="button" data-go="'+x.venue+'-'+x.no+'">★ <b>'+x.venue+' '+x.no+'R</b><small>'+x.time+' · '+x.tags+'</small></button>').join('') + '</div>';
+  html += '<div class="starnote">경주를 누르면 그 카드가 바로 펼쳐집니다. ★는 배당이 커질 수 있는 판이라는 표시이고 배당률 자체는 아닙니다.</div>';
+  el.innerHTML = html;
+  [...el.querySelectorAll('.starchip')].forEach(b => {
+    b.onclick = () => {
+      starOnly = false; syncStarBar(); render();
+      const parts = b.dataset.go.split('-');
+      const target = [...document.querySelectorAll('.race')].find(c =>
+        c.querySelector('.rno').textContent === parts[1]+'R' && c.querySelector('.vtag').textContent === parts[0]);
+      if(target){ target.open = true; target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    };
   });
 }
-function tick(){ const d=new Date();
-  document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
 
-async function loadResults(){
-  try{
-    const r=await fetch('results.json?ts='+Date.now(),{cache:'no-store'});
-    const j=await r.json();
-    const m={};
-    (j.races||[]).forEach(x=>{ m[x.venue+'-'+x.no]=x; });
-    RESULTS=m;
-  }catch(e){ RESULTS={}; }
-  render();
+let starOnly = false;
+function syncStarBar(){
+  const n = DATA.races.filter(isStar).length;
+  const b = document.getElementById('starfilter');
+  b.innerHTML = '★ 배당·변수만 보기 <b>'+n+'</b>' + (starOnly ? ' <small>한 번 더 누르면 전체</small>' : '');
+  b.classList.toggle('on', starOnly);
+}
+
+let currentVenue = '전체';
+
+function render(){
+  const now = nowMin();
+  const list = document.getElementById('list');
+  list.innerHTML = DATA.races
+    .filter(r => currentVenue === '전체' || r.venue === currentVenue)
+    .filter(r => !starOnly || isStar(r))
+    .filter(r => !document.getElementById('remain').checked || toMin(r.time) + 2 >= now)
+    .map(raceCard).join('');
+
+  const cards = [...list.querySelectorAll('.race')];
+  cards.forEach(c => { if (toMin(c.dataset.time) + 3 < now) c.classList.add('past'); });
+  const upcoming = cards.filter(c => toMin(c.dataset.time) + 3 >= now)
+                        .sort((a,b) => toMin(a.dataset.time) - toMin(b.dataset.time));
+  if (upcoming.length) upcoming[0].classList.add('next');
+  document.getElementById('cnt').textContent = cards.length + '경주';
+}
+
+function renderPicks(){
+  const now = nowMin();
+  const left = DATA.races.filter(r => toMin(r.time) + 3 >= now);
+  const pool = (left.length >= 3 ? left : DATA.races)
+    .slice().sort((a,b) => b.core[0].p - a.core[0].p).slice(0,3);
+  document.getElementById('picks').innerHTML =
+    '<h2>🎯 오늘의 승부 <span>쌍복승 1순위 확률 높은 순 · 1~2경주만</span></h2>'
+    + pool.map(pickCard).join('');
+}
+
+function renderTabs(){
+  const venues = ['전체'];
+  DATA.races.forEach(r => { if(!venues.includes(r.venue)) venues.push(r.venue); });
+  document.getElementById('tabs').innerHTML = venues.map(v => {
+    const n = v==='전체' ? DATA.races.length : DATA.races.filter(r=>r.venue===v).length;
+    return '<button data-v="'+v+'" class="'+(v===currentVenue?'on':'')+'">'+v+'<small>'+n+'</small></button>';
+  }).join('');
+  [...document.querySelectorAll('#tabs button')].forEach(b => {
+    b.onclick = () => { currentVenue = b.dataset.v; renderTabs(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  });
+}
+
+function tick(){
+  const d = new Date();
+  document.getElementById('clock').textContent =
+    String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
 }
 
 (function init(){
-  document.getElementById('hsum').innerHTML='<span><b>'+DATA.date+' ('+DATA.weekday+')</b></span>'
-    +'<span><b>'+DATA.meet+'</b></span>'
-    +'<span>· '+DATA.venue+' <b>'+DATA.races.length+'</b>R</span>'
-    +'<span>· 1200m <b>'+DATA.races.filter(r=>r.dist==='1200m').length+'</b></span>'
-    +'<span>· 1535m <b>'+DATA.races.filter(r=>r.dist==='1535m').length+'</b></span>'
-    +'<span>· 첫 <b>'+DATA.races[0].time+'</b></span><span>· 끝 <b>'+DATA.races[DATA.races.length-1].time+'</b></span>'
-    +'<span>· A형 <b>'+DATA.races.filter(r=>r.tagA).length+'</b>R</span><span>· B형 <b>'+DATA.races.filter(r=>r.tagB).length+'</b>R</span>'
-    +'<span>· <b style="color:#FCA5A5">★ 배당 '+DATA.races.filter(starRace).length+'</b>R</span>'
-    +'<span>· 🎯 쌍승 <b>'+DATA.races.filter(r=>r.pair).length+'</b>R</span>';
-  document.getElementById('subtitle').textContent=DATA.venue+' 경정 · '+DATA.meet+' · '+DATA.date+' ('+DATA.weekday+')';
-  renderTabs(); syncStarBar(); renderStarCard(); renderPicks(); render(); tick(); setInterval(tick,10000);
-  document.getElementById('starfilter').onclick=()=>{ starOnly=!starOnly; syncStarBar(); render(); };
-  document.getElementById('remain').onchange=render;
-  const ex=[];
-  DATA.races.forEach(r=>(r.excl||[]).forEach(e=>ex.push(r.no+'R '+e.no+'번 '+e.name+'('+e.reason+')')));
-  if(ex.length){ const el=document.getElementById('alertbar'); el.style.display='block';
-    el.innerHTML='⚠ <b>출주제외 '+ex.length+'건</b> — '+ex.join(' · ')+'. 해당 경주는 5척으로 치르고, 그 번호가 든 조합은 환불 대상입니다.'; }
-  else if(DATA.notices&&DATA.notices.length){ const el=document.getElementById('alertbar'); el.style.display='block';
-    el.innerHTML='🔄 '+DATA.notices.map(t=>'<b>출주 변경 반영</b> — '+t).join('<br>'); }
-  loadResults();
-  setInterval(loadResults, 60000);
-  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+  const g = DATA.races.reduce((a,r) => { (a[r.venue] = a[r.venue] || []).push(r); return a; }, {});
+  document.getElementById('hsum').innerHTML =
+    '<span><b>'+DATA.date+' ('+DATA.weekday+')</b> '+DATA.meet+'</span>'
+    + Object.keys(g).map(v => '<span>· '+v+' <b>'+g[v].length+'</b>R</span>').join('')
+    + '<span>· 첫 경주 <b>'+DATA.races[0].time+'</b></span>'
+    + '<span>· 마지막 <b>'+DATA.races[DATA.races.length-1].time+'</b></span>'
+    + '<span>· <b>'+DATA.races.length+'</b>경주</span>';
+  document.getElementById('notices').innerHTML = (DATA.notices||[]).map((t,i)=>
+    '<div class="notice'+(t.startsWith('⚠️')?' warn':'')+'">'+t+'</div>').join('');
+  renderStarCard(); syncStarBar(); renderTabs(); renderPicks(); render(); tick();
+  setInterval(tick, 10000);
+  document.getElementById('remain').onchange = render;
+  document.getElementById('starfilter').onclick = () => { starOnly = !starOnly; syncStarBar(); render(); };
 })();
-
-/* ───────── 📲 1초 앱 설치 ───────── */
-const INST_URL='https://a90915719-hue.github.io/ai-signal-keirin/';
-const INST_INTENT='intent://a90915719-hue.github.io/ai-signal-keirin/#Intent;scheme=https;package=com.android.chrome;end';
-let deferredPrompt=null;
-let promptUsed=false;
-const instBtn=document.getElementById('instbtn');
-const instSheet=document.getElementById('instsheet');
-const instMask=document.getElementById('instmask');
-const instBody=document.getElementById('instbody');
-
-function instEnv(){
-  const ua=navigator.userAgent||'';
-  const isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  const inApp=/KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|everytime|Twitter|Kakaostory|; wv\)|WebView/i.test(ua);
-  const isAndroid=/Android/.test(ua);
-  const samsung=/SamsungBrowser/.test(ua);
-  const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  return {ua,isIOS,inApp,isAndroid,samsung,standalone};
-}
-function instStep(n,t){ return '<div class="step"><span class="n">'+n+'</span><span>'+t+'</span></div>'; }
-function instBodyHTML(){
-  const e=instEnv();
-  if(e.inApp&&e.isAndroid){
-    return '<div class="lead">지금은 <b>카카오톡·네이버 같은 앱 안</b>에서 열려 있어서 설치 창이 안 뜨밌니다. <b>크롬</b>으로 열면 한 번에 설치됩니다.</div>'
-      +'<a class="big" href="'+INST_INTENT+'">크롬으로 열기</a>'
-      +'<div class="url">a90915719-hue.github.io/ai-signal-keirin</div>'
-      +instStep(1,'위 버튼을 누르면 크롬이 열립니다. 안 열리면 <b>주소 복사</b>로 크롬 주소창에 붙여넣기')
-      +instStep(2,'크롬이 열리면 맨 위의 <b>📲 1초 앱 설치</b> 버튼을 한 번 더 누르세요.');
-  }
-  if(e.inApp){
-    return '<div class="lead">지금은 앱 안 브라우저예요. <b>사파리</b>로 열어야 홈 화면에 추가할 수 있습니다.</div>'
-      +instStep(1,'오른쪽 아래 <b>⋯</b> 또는 <b>공유</b>를 눌러 <b>Safari로 열기</b>를 고르세요.')
-      +instStep(2,'사파리가 열리면 아래쪽 가운데 <b>공유</b>(□↑)를 누르세요.')
-      +instStep(3,'목록에서 <b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b>를 누르면 끝입니다.');
-  }
-  if(e.isIOS){
-    return '<div class="lead">아이폰은 <b>사파리</b>에서 세 번만 누르면 앱처럼 깔립니다.</div>'
-      +instStep(1,'아래쪽 가운데 <b>공유</b> 버튼(□↑)을 누르세요.')
-      +instStep(2,'목록을 내려 <b>홈 화면에 추가</b>를 누르세요.')
-      +instStep(3,'오른쪽 위 <b>추가</b>를 누르면 바탕화면에 생깁니다.');
-  }
-  if(e.samsung){
-    return '<div class="lead">삼성인터넷은 <b>메뉴 → 홈 화면에 추가</b>로 깔립니다.</div>'
-      +instStep(1,'아래쪽 <b>≡ 메뉴</b>를 누르세요.')
-      +instStep(2,'<b>홈 화면에 추가</b>를 누르세요.')
-      +instStep(3,'<b>추가</b>를 누르면 바탕화면에 생깁니다.');
-  }
-  return '<div class="lead">크롬에서 <b>세 번</b>만 누르면 앱으로 깔립니다.</div>'
-    +instStep(1,'오른쪽 위 <b>⋮</b> 메뉴를 누르세요.')
-    +instStep(2,'<b>앱 설치</b>를 누르세요. 없으면 <b>홈 화면에 추가</b>')
-    +instStep(3,'<b>설치</b>를 누르면 바탕화면에 생깁니다.');
-}
-function instClose(){ instSheet.classList.remove('show'); instMask.classList.remove('show'); }
-async function instPrompt(){
-  const dp=deferredPrompt;
-  deferredPrompt=null;
-  try{ dp.prompt(); await dp.userChoice; }catch(_){}
-}
-instBtn.addEventListener('click',()=>{
-  if(deferredPrompt&&!promptUsed){ promptUsed=true; instPrompt(); return; }
-  instBody.innerHTML=instBodyHTML();
-  instSheet.classList.add('show'); instMask.classList.add('show');
-});
-instMask.addEventListener('click',instClose);
-document.getElementById('instclose2').addEventListener('click',instClose);
-document.getElementById('instcopy').addEventListener('click',async function(){
-  const b=this, old=b.textContent;
-  try{ await navigator.clipboard.writeText(INST_URL); }
-  catch(_){ const t=document.createElement('textarea'); t.value=INST_URL; document.body.appendChild(t);
-    t.select(); try{ document.execCommand('copy'); }catch(__){} t.remove(); }
-  b.textContent='복사했어요 ✓'; b.classList.add('ok');
-  setTimeout(()=>{ b.textContent=old; b.classList.remove('ok'); },1600);
-});
-window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; });
-window.addEventListener('appinstalled',()=>{ deferredPrompt=null; instClose();
-  instBtn.classList.add('done'); instBtn.innerHTML='<span>✅ 설치 완료 — 바탕화면에서 열으세요</span>'; });
-if(instEnv().standalone){ instBtn.style.display='none'; }
 </script>
 </body>
 </html>

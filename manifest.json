@@ -1,7 +1,7 @@
 {
   "name": "경륜·경정 AI 신호등",
   "short_name": "AI신호등 경정",
-  "description": "KBOAT 확정출주표 기반 경정 4두 전광판 (경륜·경정 AI 신호등)",
+  "description": "KCYCLE 확정출주표 기반 경륜·경정 4두 신호등 보드",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
