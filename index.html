@@ -277,6 +277,8 @@ function raceCard(r){
     const ax2 = byNo(r)[r.axis], s2b = byNo(r)[r.slot2];
     let l = '<div class="st">★ 배당·변수 — '+r.star_tags+'</div>';
     l += '<div class="sx">축 <b>'+ax2.no+'번 '+ax2.name+'</b> 1착 '+pct(ax2.p1)+' · 3착 쪽 <b>'+s2b.no+'번 '+s2b.name+'</b>(삼연 '+s2b.tri.toFixed(0)+'%·득점 '+s2b.score_v.toFixed(1)+')</div>';
+    const best1 = r.racers.slice().sort((a,b)=>b.p1-a.p1)[0];
+    if(best1 && best1.no!==r.axis) l += '<div class="sx">1착 확률 1위는 <b>'+best1.no+'번 '+best1.name+'</b>('+pct(best1.p1)+')이지만 삼연 '+best1.tri.toFixed(0)+'%로 3착이 약해, 축은 삼연 상위 '+ax2.no+'번으로 세웠습니다.</div>';
     if(r.tri60===0) l += '<div class="sx">삼연대율 60% 이상이 한 명도 없는 판 — 1착부터 배당이 붙습니다.</div>';
     else if(r.gap12<1.5) l += '<div class="sx">1·2위 득점차 '+r.gap12.toFixed(2)+' — 상위 전력이 붙어 인기 조합이 흔들립니다.</div>';
     starBox = '<div class="starbox">'+l+'</div>';
