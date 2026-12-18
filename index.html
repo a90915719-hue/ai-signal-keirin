@@ -78,7 +78,7 @@
 
   /* ── 경주 카드 ── */
   .race{margin:10px;background:linear-gradient(180deg,#101B34,#0A1120);
-    border:1px solid #24365C;border-radius:15px;overflow:hidden}
+    border:1px solid #24365C;border-radius:15px;overflow:hidden;scroll-margin-top:165px}
   .race.past{opacity:.42}
   .race.next{border-color:var(--gold);box-shadow:0 0 18px rgba(245,158,11,.28)}
   .race.starred{border-color:#7F1D1D;box-shadow:0 0 14px rgba(239,68,68,.16)}
@@ -162,7 +162,7 @@
   .starfilter.on{background:linear-gradient(135deg,#F87171,#DC2626);color:#fff;border-color:#FCA5A5}
   .starfilter small{font-size:9.5px;opacity:.8;font-weight:700}
   .sbadge{font-size:11px;font-weight:900;color:#fff;background:linear-gradient(135deg,#EF4444,#B91C1C);
-    border:1px solid #FCA5A5;border-radius:7px;padding:2px 6px;box-shadow:0 0 10px rgba(239,68,68,.6)}
+    border:1px solid #FCA5A5;border-radius:7px;padding:2px 6px;box-shadow:0 0 10px rgba(239,68,68,.6);white-space:nowrap}
   .starbox{background:linear-gradient(160deg,#2A1220,#150C14);border:1px solid #B91C1C;border-radius:12px;
     padding:9px 11px;margin:2px 0 10px}
   .starbox .st{font-size:11.5px;font-weight:900;color:#FCA5A5;margin-bottom:5px}
@@ -174,6 +174,55 @@
   .role.r4{background:#C4B5FD}
   .guide{font-size:11.5px;font-weight:800;color:#FDE68A;background:rgba(245,158,11,.1);
     border:1px dashed rgba(245,158,11,.45);border-radius:9px;padding:7px 10px;margin-bottom:9px;line-height:1.5}
+
+  /* ── 🏁 결과·적중 표시 ── */
+  @keyframes pillHit{0%,100%{box-shadow:0 0 10px rgba(245,158,11,.6)}50%{box-shadow:0 0 22px rgba(245,158,11,1)}}
+  .hsum .hitcount{color:#0B1220;background:linear-gradient(135deg,#FDE68A,#F59E0B);border-radius:6px;padding:1px 6px;font-weight:900}
+  .resbar{margin:10px 10px 0;background:linear-gradient(150deg,#0E2A22,#0A1612);border:1px solid rgba(16,185,129,.55);
+    border-radius:13px;padding:9px 12px;font-size:12px;font-weight:800;color:#A7F3D0;display:none;box-shadow:0 0 18px rgba(16,185,129,.14)}
+  .resbar.on{display:block}
+  .resbar .rtitle{font-size:12.5px;font-weight:900;color:#6EE7B7;display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.5}
+  .resbar .rtitle b{color:#FDE68A;font-family:'Chakra Petch',monospace;font-size:15px}
+  .resbar .rtitle .rsub{font-size:11px;font-weight:800;color:#A7F3D0;opacity:.95}
+  .resbar .rrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+  .resbar .rchip{font-family:inherit;font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;background:#0B1A14;
+    border:1px solid rgba(16,185,129,.4);color:#A7F3D0;white-space:nowrap;cursor:pointer}
+  .resbar .rchip b{font-family:'Chakra Petch',monospace;font-size:12px;color:#F8FAFC;margin-left:2px}
+  .resbar .rchip.win{background:linear-gradient(135deg,#FDE68A,#F59E0B);color:#1A1200;border-color:#fff;box-shadow:0 0 10px rgba(245,158,11,.45)}
+  .resbar .rchip.win b{color:#1A1200}
+  .race.confirmed{border-color:rgba(16,185,129,.6)}
+  .race.confirmed>summary{background:rgba(16,185,129,.08)}
+  .rsum{font-size:11px;font-weight:900;font-family:'Chakra Petch',monospace;letter-spacing:.3px;color:#D1FAE5;background:#0B2A20;
+    border:1px solid rgba(16,185,129,.55);border-radius:7px;padding:2px 5px;white-space:nowrap}
+  .rsum.win{color:#1A1200;background:linear-gradient(135deg,#FDE68A,#F59E0B);border-color:#FDE68A;box-shadow:0 0 12px rgba(245,158,11,.55)}
+  .result{margin:0 0 11px;border-radius:12px;padding:10px 11px;
+    background:linear-gradient(150deg,rgba(16,185,129,.22),rgba(16,185,129,.06));border:1px solid rgba(16,185,129,.65);
+    box-shadow:0 0 18px rgba(16,185,129,.18)}
+  .result .rlab{font-size:11px;font-weight:900;color:#6EE7B7;letter-spacing:.3px;margin-bottom:7px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .result .rlab .rt{font-family:'Chakra Petch',monospace;font-size:16px;color:#F8FAFC;letter-spacing:.5px}
+  .pod{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .pod .pd{display:flex;align-items:center;gap:5px;background:#0B1A14;border:1px solid rgba(16,185,129,.4);border-radius:999px;padding:3px 9px 3px 5px}
+  .pod .pd.pick{border-color:#FDE68A;box-shadow:0 0 0 1px rgba(253,230,138,.5)}
+  .pod .pd i{font-style:normal;font-size:10px;font-weight:900;color:#6EE7B7}
+  .pod .pd b{font-family:'Chakra Petch',monospace;font-size:16px;color:#F8FAFC}
+  .pod .pd span{font-size:11px;color:#A7F3D0;font-weight:700}
+  .odds{font-size:11.5px;color:#A7F3D0;font-weight:700;line-height:1.75}
+  .odds b{font-family:'Chakra Petch',monospace;color:#FDE68A;font-size:12.5px}
+  .odds .okey{color:#6EE7B7;margin-right:2px}
+  .hitline{margin-top:8px;display:flex;gap:5px;flex-wrap:wrap}
+  .hitbadge{font-size:11.5px;font-weight:900;color:#1A1200;background:linear-gradient(135deg,#FDE68A,#F59E0B);
+    border-radius:999px;padding:3px 10px;box-shadow:0 0 14px rgba(245,158,11,.65);animation:pillHit 1.1s infinite}
+  .missbadge{font-size:11px;font-weight:800;color:#FCA5A5;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);border-radius:999px;padding:3px 9px}
+  .pair.hit{color:#1A1200;background:linear-gradient(135deg,#FDE68A,#F59E0B);border-color:#FDE68A;box-shadow:0 0 14px rgba(245,158,11,.6);animation:pillHit 1.1s infinite}
+  .pair.hit::before{content:'🎯 '}
+  .pair.hit b{color:#7C2D12}
+  .ch .num{position:relative}
+  .ch .medal{position:absolute;top:-7px;right:-8px;font-size:12px;line-height:1;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+  .ch.hit1 .num{box-shadow:0 0 0 3px #FDE68A,0 0 16px rgba(245,158,11,.85)}
+  .ch.hit2 .num{box-shadow:0 0 0 3px #E2E8F0,0 0 14px rgba(203,213,225,.8)}
+  .ch.hit3 .num{box-shadow:0 0 0 3px #FDBA74,0 0 14px rgba(251,146,60,.8)}
+  tr.hitrow td{background:rgba(16,185,129,.16)}
+  tr.hi.hitrow td{background:rgba(245,158,11,.16)}
 </style>
 </head>
 <body>
@@ -195,6 +244,7 @@
 <nav id="tabs"></nav>
 
 <main>
+  <div class="resbar" id="resbar"></div>
   <div class="notices" id="notices"></div>
   <section class="starcard" id="starcard"></section>
   <section class="picks" id="picks"></section>
@@ -232,30 +282,81 @@ const nowMin = () => { const d=new Date(); return d.getHours()*60 + d.getMinutes
 const toMin = t => { const [h,m]=t.split(':').map(Number); return h*60+m; };
 const isStar = r => !!r.star;
 
+/* ── 🏁 결과 불러오기·적중 판정 ── */
+let RESULTS = {};
+let lastResRaw = '';
+const resOf = r => RESULTS[r.venue + '-' + r.no];
+const sortN = a => a.slice().sort((x,y) => x - y);
+const keyOf = a => sortN(a).join('-');
+
+function hitInfo(r){
+  const res = resOf(r);
+  if(!res || res.status !== '확정' || !res.top || res.top.length < 3) return null;
+  const top3 = res.top.slice(0,3);
+  const set3 = keyOf(top3), set2 = keyOf(top3.slice(0,2));
+  const tri = (r.tri4||[]).find(p => keyOf(p.set) === set3);
+  const core = (r.core||[]).find(p => keyOf([p.a,p.b]) === set2);
+  const allIn = top3.every(n => r.top4.includes(n));
+  const axisHit = top3[0] === r.axis;
+  const slot2Hit = top3.includes(r.slot2);
+  const hits = [];
+  if(tri) hits.push({label:'삼복 적중', which:tri.set.join('–')});
+  if(core) hits.push({label:'쌍복승 적중', which:keyOf([core.a,core.b]).replace('-','–')});
+  if(allIn) hits.push({label:'4두 3착 모두 적중', which:''});
+  if(axisHit) hits.push({label:'축 1착 적중', which:top3[0]+'번'});
+  if(slot2Hit) hits.push({label:'3착 유력 적중', which:r.slot2+'번'});
+  return {res, top3, set3, set2, triHit:!!tri, coreHit:!!core, allIn, axisHit, slot2Hit,
+          hits, win:(!!tri || !!core || allIn)};
+}
+
+function resultBlock(r, hit, map){
+  if(!hit) return '';
+  const pod = hit.top3.map((n,i) => {
+    const nm = (map[n] && map[n].name) || (hit.res.names && hit.res.names[i]) || '';
+    return '<span class="pd'+(r.top4.includes(n)?' pick':'')+'"><i>'+['🥇 1위','🥈 2위','🥉 3위'][i]+'</i><b>'+n+'</b><span>'+nm+'</span></span>';
+  }).join('');
+  const o = hit.res.odds || {};
+  const oddsLine = ['쌍복승','삼복승','삼쌍승','쌍승','복승']
+    .filter(k => o[k]).map(k => '<span class="okey">'+k+'</span><b>'+o[k]+'</b>').join(' · ');
+  const hitLine = hit.hits.length
+    ? hit.hits.map(h => '<span class="hitbadge">🎯 '+h.label+(h.which?' '+h.which:'')+'</span>').join('')
+    : '<span class="missbadge">아쉽게 빗나감 — 다음 경주</span>';
+  return '<div class="result"><div class="rlab">🏁 결과 확정 <span class="rt">'+hit.top3.join('–')+'</span>'
+    + (hit.win ? '<span class="hitbadge" style="padding:2px 8px">🎯 적중</span>' : '') + '</div>'
+    + '<div class="pod">'+pod+'</div>'
+    + (oddsLine ? '<div class="odds">'+oddsLine+'</div>' : '')
+    + '<div class="hitline">'+hitLine+'</div></div>';
+}
+
 function raceCard(r){
   const map = byNo(r);
+  const hit = hitInfo(r);
+  const top3 = hit ? hit.top3 : [];
   const t4 = r.top4.map(n => map[n]);
   const roleCls = ['r1','r2','r3','r4'];
   const chips = t4.map((x,i) => {
     const c = COL[x.no] || ['#475569','#fff'];
-    return '<div class="ch'+(i===0?' lead':'')+'">'
-      + '<div class="num" style="background:'+c[0]+';color:'+c[1]+'">'+x.no+'</div>'
+    const rk = top3.indexOf(x.no);
+    const medal = rk === 0 ? '🥇' : rk === 1 ? '🥈' : rk === 2 ? '🥉' : '';
+    return '<div class="ch'+(i===0?' lead':'')+(rk>=0?' hit'+(rk+1):'')+'">'
+      + '<div class="num" style="background:'+c[0]+';color:'+c[1]+'">'+x.no+(medal?'<span class="medal">'+medal+'</span>':'')+'</div>'
       + '<div class="nm">'+x.name+'</div>'
       + '<div class="role '+roleCls[i]+'">'+r.roles[i]+'</div>'
       + '<div class="pct">'+pct(x.p1)+'</div></div>';
   }).join('');
 
   const core = r.core.map((p,i) =>
-    '<span class="pair'+(i===0?' best':'')+'">'+p.a+'–'+p.b+' <b>'+pct(p.p)+'</b></span>'
+    '<span class="pair'+(i===0?' best':'')+(hit && hit.coreHit && keyOf([p.a,p.b])===hit.set2?' hit':'')+'">'+p.a+'–'+p.b+' <b>'+pct(p.p)+'</b></span>'
   ).join('');
 
   const tri = r.tri4.map((p,i) =>
-    '<span class="pair'+(i===0?' best':'')+'">'+p.set.join('–')+' <b>'+pct(p.p)+'</b></span>'
+    '<span class="pair'+(i===0?' best':'')+(hit && hit.triHit && keyOf(p.set)===hit.set3?' hit':'')+'">'+p.set.join('–')+' <b>'+pct(p.p)+'</b></span>'
   ).join('');
 
   const rows = r.racers.map(x => {
     const hi = r.top4.includes(x.no);
-    return '<tr'+(hi?' class="hi"':'')+'>'
+    const rk = top3.indexOf(x.no);
+    return '<tr'+(hi||rk>=0?' class="'+(hi?'hi ':'')+(rk>=0?'hitrow':'')+'"':'')+'>'
       + '<td class="n">'+x.no+'</td>'
       + '<td class="nm">'+x.name+'</td>'
       + '<td><span class="tag">'+x.grade+'</span></td>'
@@ -284,17 +385,19 @@ function raceCard(r){
     starBox = '<div class="starbox">'+l+'</div>';
   }
 
-  return '<details class="race'+(isStar(r)?' starred':'')+'" data-venue="'+r.venue+'" data-time="'+r.time+'" data-star="'+(isStar(r)?'1':'0')+'">'
+  return '<details class="race'+(isStar(r)?' starred':'')+(hit?' confirmed':'')+'" data-key="'+r.venue+'-'+r.no+'" data-venue="'+r.venue+'" data-time="'+r.time+'" data-star="'+(isStar(r)?'1':'0')+'">'
     + '<summary>'
       + '<span class="time digital">'+r.time+'</span>'
       + '<span class="vtag v-'+r.venue+'">'+r.venue+'</span>'
       + '<span class="rno digital">'+r.no+'R</span>'
       + '<span class="grade">'+r.grade+'</span>'
-      + '<span class="nrun">'+r.n+'두</span>'
+      + (hit?'':'<span class="nrun">'+r.n+'두</span>')
       + (isStar(r)?'<span class="sbadge">★ 배당</span>':'')
+      + (hit?'<span class="rsum'+(hit.win?' win':'')+'">'+(hit.win?'🎯 ':'🏁 ')+hit.top3.join('-')+'</span>':'')
       + '<span class="chev">▼</span>'
     + '</summary>'
     + '<div class="body">'
+      + resultBlock(r, hit, map)
       + starBox
       + '<div class="lab">추천 4두 <span class="hint">1착 유력 → 3착 유력 → 연계 → 변수</span></div>'
       + '<div class="chips">'+chips+'</div>'
@@ -374,6 +477,7 @@ let currentVenue = '전체';
 function render(){
   const now = nowMin();
   const list = document.getElementById('list');
+  const opened = [...list.querySelectorAll('.race[open]')].map(c => c.dataset.key);
   list.innerHTML = DATA.races
     .filter(r => currentVenue === '전체' || r.venue === currentVenue)
     .filter(r => !starOnly || isStar(r))
@@ -381,11 +485,59 @@ function render(){
     .map(raceCard).join('');
 
   const cards = [...list.querySelectorAll('.race')];
-  cards.forEach(c => { if (toMin(c.dataset.time) + 3 < now) c.classList.add('past'); });
-  const upcoming = cards.filter(c => toMin(c.dataset.time) + 3 >= now)
+  cards.forEach(c => {
+    if (opened.includes(c.dataset.key)) c.open = true;
+    if (toMin(c.dataset.time) + 3 < now && !RESULTS[c.dataset.key]) c.classList.add('past');
+  });
+  const upcoming = cards.filter(c => toMin(c.dataset.time) + 3 >= now && !RESULTS[c.dataset.key])
                         .sort((a,b) => toMin(a.dataset.time) - toMin(b.dataset.time));
   if (upcoming.length) upcoming[0].classList.add('next');
   document.getElementById('cnt').textContent = cards.length + '경주';
+  renderHits();
+}
+
+function renderHits(){
+  const done = DATA.races.filter(r => { const x = resOf(r); return x && x.status === '확정' && x.top && x.top.length >= 3; });
+  const bar = document.getElementById('resbar');
+  const el = document.getElementById('hsum');
+  el.querySelectorAll('.hitcount').forEach(x => x.remove());
+  if(!done.length){ bar.classList.remove('on'); bar.innerHTML = ''; return; }
+  const infos = done.map(r => ({r, h: hitInfo(r)}));
+  const wins = infos.filter(x => x.h && x.h.win);
+  const cnt = f => infos.filter(x => x.h && x.h[f]).length;
+  const s = document.createElement('span');
+  s.className = 'hitcount';
+  s.textContent = '🏁 결과 ' + done.length + '/' + DATA.races.length + 'R · 적중 ' + wins.length;
+  el.appendChild(s);
+  bar.classList.add('on');
+  bar.innerHTML = '<div class="rtitle">🏁 결과 확정 <b>' + done.length + '</b>/' + DATA.races.length + '경주'
+    + ' · 적중 <b>' + wins.length + '</b>경주 <span class="rsub">삼복 ' + cnt('triHit') + ' · 쌍복승 ' + cnt('coreHit')
+    + ' · 4두 3착 ' + cnt('allIn') + ' · 축 1착 ' + cnt('axisHit') + ' · 3착 유력 ' + cnt('slot2Hit') + '</span></div>'
+    + '<div class="rrow">' + infos.map(x => x.h
+        ? '<button type="button" class="rchip' + (x.h.win ? ' win' : '') + '" data-go="' + x.r.venue + '-' + x.r.no + '">'
+          + x.r.venue + ' ' + x.r.no + 'R <b>' + x.h.top3.join('-') + '</b>' + (x.h.win ? ' 🎯' : '') + '</button>'
+        : '').join('') + '</div>';
+  [...bar.querySelectorAll('.rchip')].forEach(b => {
+    b.onclick = () => {
+      starOnly = false; syncStarBar(); render();
+      const target = [...document.querySelectorAll('.race')].find(c => c.dataset.key === b.dataset.go);
+      if(target){ target.open = true; target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    };
+  });
+}
+
+async function loadResults(){
+  try{
+    const res = await fetch('./results.json?t=' + Date.now(), {cache: 'no-store'});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const raw = await res.text();
+    if(raw === lastResRaw) return;
+    const j = JSON.parse(raw);
+    const m = {};
+    (j.races || []).forEach(x => { m[x.venue + '-' + x.no] = x; });
+    RESULTS = m; lastResRaw = raw;
+    render();
+  }catch(e){ /* 결과 파일이 없거나 오프라인이면 결과 표시 없이 보드 유지 */ }
 }
 
 function renderPicks(){
@@ -430,6 +582,9 @@ function tick(){
   setInterval(tick, 10000);
   document.getElementById('remain').onchange = render;
   document.getElementById('starfilter').onclick = () => { starOnly = !starOnly; syncStarBar(); render(); };
+  loadResults();
+  setInterval(loadResults, 60000);
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
 </body>
