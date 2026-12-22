@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>390 preview</title>
+<style>html,body{margin:0;padding:0;background:#000}iframe{display:block;width:390px;height:844px;border:0}</style></head>
+<body>
+<iframe id="f" src="./index.html?preview=390"></iframe>
+<script>
+const sc = Number((location.search.match(/scroll=(\d+)/)||[])[1]||0);
+document.getElementById('f').addEventListener('load', () => {
+  setTimeout(() => { try { document.getElementById('f').contentWindow.scrollTo(0, sc); } catch(e){} }, 1200);
+});
+</script>
+</body></html>
