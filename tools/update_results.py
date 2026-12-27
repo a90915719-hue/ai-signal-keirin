@@ -47,11 +47,14 @@ def parse(raw):
             continue
         no = int(m.group(1))
         top, names = [], []
+        dead_heat = False
         for val in c[1:4]:
-            mm = re.match(r"(\d+)\s*(.*)$", val)
-            if mm:
-                top.append(int(mm.group(1)))
-                names.append(mm.group(2).strip())
+            found = re.findall(r"(\d+)\s+([^\d]+?)(?=\s+\d+\s|$)", val)
+            if len(found) > 1:
+                dead_heat = True
+            for num, nm in found:
+                top.append(int(num))
+                names.append(nm.strip())
         odds_raw = c[4:]
         keys = ["단승", "연승", "쌍승", "복승", "삼복승", "쌍복승", "삼쌍승"]
         odds = {}
@@ -60,9 +63,12 @@ def parse(raw):
                 continue
             k = keys[i] if i < len(keys) else f"기타{i}"
             odds[k] = val
-        if len(top) == 3:
-            rows.append({"venue": v, "no": no, "status": "확정",
-                         "top": top, "names": names, "odds": odds})
+        if len(top) >= 3:
+            rec = {"venue": v, "no": no, "status": "확정",
+                   "top": top[:3], "names": names[:3], "odds": odds}
+            if dead_heat:
+                rec["note"] = "동착 포함"
+            rows.append(rec)
     return rows
 
 
