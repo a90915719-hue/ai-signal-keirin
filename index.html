@@ -757,7 +757,7 @@ function tick(){
   document.getElementById('remain').onchange = render;
   document.getElementById('starfilter').onclick = () => { starOnly = !starOnly; syncStarBar(); render(); };
   loadResults();
-  setInterval(loadResults, 20000);
+  setInterval(loadResults, 10000);
   // 폰 화면을 다시 켜거나 앱으로 돌아오면 즉시 1회 결과 조회
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') loadResults(); });
   window.addEventListener('pageshow', () => { loadResults(); });
