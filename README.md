@@ -20,6 +20,16 @@ KCYCLE 공식 확정출주표를 바탕으로 만든 모바일 경륜 예상 보
 
 결과 원천(5분 주기 조회용): `https://www.kcycle.or.kr/race/result/general/popup/txt/2026/{회차}/{일차}` (예: `/2026/49/2`)
 
+## 🔥 터지는 경주 (예상가 ARS · 복병)
+`upset_races.json`을 갱신하면 화면 상단의 「🔥 터지는 경주」 섹션이 자동으로 바뀝니다(60초마다 · 화면 복귀 시 재조회, 캐시 우회).
+
+- `status: "pending"` 이고 `races: []` 이면: 준비 중 배지 + 추적 예상가(`sources`) + 지난 회차 검증 요약(`backtest_52`) + `next_check`를 보여줍니다.
+- `races`에 경주를 넣으면 예상가별 필터 칩 + 컴팩트 카드로 바뀝니다.
+
+```json
+"races": [ { "race": 4, "time": "12:49", "ars_count": 5, "analysts": ["빨간화살","임병준","이성용","이경석","바다"], "reason": "축·복병 번호 없이 ARS 안내 — 상위 득점 격차 좁음", "dark_horses": ["5 김시후", "7 최우성"], "kboat_ai_note": "rankingpredict 1위 3번 · 상위 5% 환급률 1위 5번" } ]
+```
+
 ## 결과 자동 갱신 (5분 주기용)
 
 ```bash

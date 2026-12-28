@@ -925,6 +925,8 @@ function renderUpset(){
   }
   el.innerHTML = html;
   el.hidden = false;
+  // 보드 당일이 아니면(예: 12-29 미개최일 준비 화면) 터지는 경주를 맨 위로
+  if(!isBoardDay() && el.parentNode && el.parentNode.firstElementChild !== el) el.parentNode.insertBefore(el, el.parentNode.firstElementChild);
   [...el.querySelectorAll('.ufchip')].forEach(b => {
     b.onclick = () => { upsetFilter = b.dataset.uf; renderUpset(); };
   });
@@ -938,7 +940,7 @@ function syncUpsetBar(){
     b.classList.toggle('on', upsetOnly);
   }
   document.body.classList.toggle('upset-only', upsetOnly);
-  if(upsetOnly) document.getElementById('cnt').textContent = '🔥 터지는 경주 ' + (n ? n+'경주' : '준비 중');
+  if(upsetOnly) document.getElementById('cnt').textContent = n ? ('🔥 터지는 경주 ' + n + '경주') : '터지는 경주 준비 중';
   else document.getElementById('cnt').textContent = document.querySelectorAll('#list .race').length + '경주';
 }
 async function loadUpset(){
