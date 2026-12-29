@@ -127,6 +127,14 @@
   .ucard .uhorse{font-size:12px;font-weight:800;color:#FFEDD5;margin-top:6px;line-height:1.5}
   .ucard .uhorse b{color:#FDE047}
   .ucard .uai{font-size:11.5px;color:#A5F3FC;font-weight:700;margin-top:5px;line-height:1.5}
+  .ucard .uwarn{font-size:11.5px;font-weight:900;color:#FECACA;background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.6);border-radius:7px;padding:3px 7px;margin-top:6px;line-height:1.5}
+  .ucard.hot{border-left-color:#EF4444;box-shadow:0 0 14px rgba(239,68,68,.35)}
+  .ucard .tag.hot{background:linear-gradient(135deg,#EF4444,#B91C1C);color:#fff;border:1px solid #FCA5A5;font-size:10.5px;padding:1px 5px}
+  .unotices{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+  .unotice{font-size:11.5px;font-weight:800;line-height:1.5;color:#FFEDD5;background:rgba(0,0,0,.3);border:1px solid rgba(249,115,22,.35);border-radius:8px;padding:5px 8px}
+  .unotice.uk-key{background:linear-gradient(135deg,#7C2D12,#B91C1C);border-color:#FCA5A5;color:#fff;font-weight:900}
+  .unotice.uk-warn{background:rgba(239,68,68,.16);border-color:#EF4444;color:#FECACA;font-weight:900}
+  .unotice.uk-pend{border-style:dashed;border-color:rgba(245,158,11,.6);color:#FDE68A;font-weight:700}
   .uempty{font-size:11px;color:#FDBA74;opacity:.85;margin-top:8px;text-align:center}
 
   /* ── 📱 모바일(≤640px) 화면 틀 정리 (2026-12-26) ──
@@ -425,6 +433,8 @@
     .ucard .ureason{font-size:12.5px}
     .ucard .uhorse{font-size:12.5px}
     .ucard .uai{font-size:12px}
+    .ucard .uwarn{font-size:12px}
+    .unotice{font-size:12px}
     .resbar{margin:10px 8px 0;padding:9px 10px}
     .resbar .rchip{font-size:12px}
     .note{font-size:11.5px;padding:12px 14px 22px}
@@ -868,16 +878,18 @@ function upsetCardHTML(x){
   const horses = Array.isArray(x.dark_horses) ? x.dark_horses : (x.dark_horses ? [x.dark_horses] : []);
   const extra = [];
   if(x.model_note) extra.push(escH(x.model_note));
-  return '<div class="ucard">'
+  const hot = /초집중/.test(x.grade || '');
+  return '<div class="ucard'+(hot?' hot':'')+'">'
     + '<div class="uhd">'
       + (x.time ? '<span class="utime">'+escH(x.time)+'</span>' : '')
       + '<span class="urno">'+escH(race)+'</span>'
       + '<span class="uars">🔥 ARS '+escH(cnt)+'명</span>'
-      + (x.grade ? '<span class="tag">'+escH(x.grade)+'</span>' : '')
+      + (x.grade ? '<span class="tag'+(hot?' hot':'')+'">'+escH(x.grade)+'</span>' : '')
     + '</div>'
     + (anas.length ? '<div class="uanas">'+anas.map(a => '<span>'+escH(a)+'</span>').join('')+'</div>' : '')
     + (x.reason ? '<div class="ureason">'+escH(x.reason)+'</div>' : '')
     + (horses.length ? '<div class="uhorse">🐎 복병 <b>'+horses.map(escH).join(' · ')+'</b></div>' : '')
+    + (x.warn ? '<div class="uwarn">⚠️ '+escH(x.warn)+'</div>' : '')
     + (x.kboat_ai_note ? '<div class="uai">🤖 공단 AI · '+escH(x.kboat_ai_note)+'</div>' : '')
     + extra.map(t => '<div class="uai">'+t+'</div>').join('')
   + '</div>';
@@ -913,6 +925,14 @@ function renderUpset(){
   } else {
     html += '<div class="ubadge live">🔥 '+(dl ? escH(dl)+' ' : '')+escH(shortMeeting || '경정')+' · 터지는 경주 '+all.length+'경주</div>';
     html += '<div class="umeta">'+escH(meeting)+(u.updated_at ? ' · 기준 '+escH(u.updated_at) : '')+'</div>';
+    if(Array.isArray(u.notices) && u.notices.length){
+      html += '<div class="unotices">' + u.notices.map(n => {
+        const text = typeof n === 'string' ? n : ((n && n.text) || '');
+        const kind = (n && typeof n === 'object' && n.kind) ? String(n.kind) : 'note';
+        if(!text) return '';
+        return '<div class="unotice uk-'+escH(kind)+'">'+escH(text)+'</div>';
+      }).join('') + '</div>';
+    }
     if(names.length){
       html += '<div class="ufilters">'
         + '<button class="ufchip'+(upsetFilter==='전체'?' on':'')+'" type="button" data-uf="전체">전체<b>'+all.length+'</b></button>'
