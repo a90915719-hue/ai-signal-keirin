@@ -200,6 +200,51 @@
   .backtest b{color:#FDE68A}
   .backtest .uhit{font-family:'Chakra Petch',monospace;font-size:11px;font-weight:900;color:#1A0A00;background:linear-gradient(135deg,#FDE047,#FB923C);border-radius:999px;padding:1px 7px;white-space:nowrap;margin-left:3px}
 
+  /* ── 실시간 결과표 ── */
+  .resbar{margin:8px 8px 0;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;
+    background:linear-gradient(135deg,#0B2A20,#0A1420);border:1.5px solid #10B981;border-radius:12px;padding:7px 9px;
+    box-shadow:0 0 14px rgba(16,185,129,.18)}
+  .resbar.off{background:#0E1A30;border-color:#263A63;box-shadow:none}
+  .resbar.err{border-color:#EF4444;background:rgba(239,68,68,.14)}
+  .resbar .rst{font-size:12.5px;font-weight:900;color:#A7F3D0;line-height:1.35}
+  .resbar .rst b{font-family:'Chakra Petch',monospace;font-size:15px;color:#FDE68A;margin:0 1px}
+  .resbar .rsd{flex:1 0 100%;font-size:10.5px;font-weight:800;color:#94A3B8;line-height:1.4}
+  .resbar .rref{margin-left:auto;font-family:inherit;font-size:11.5px;font-weight:900;color:#052E16;
+    background:linear-gradient(135deg,#A7F3D0,#10B981);border:0;border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+
+  .resbox{margin-top:8px;background:linear-gradient(160deg,#0A2E20,#0A1322);border:1.5px solid #10B981;
+    border-radius:12px;padding:7px 8px 8px;box-shadow:0 0 14px rgba(16,185,129,.16)}
+  .resbox.pend{background:rgba(255,255,255,.02);border:1px dashed #334155;box-shadow:none;
+    padding:5px 8px;font-size:11px;font-weight:800;color:#7C8BA1}
+  .reshd{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.5px;font-weight:900;color:#A7F3D0}
+  .reshd .rfin{font-family:'Chakra Petch',monospace;font-size:10.5px;color:#6EE7B7;background:rgba(16,185,129,.16);
+    border:1px solid #10B981;border-radius:6px;padding:0 5px}
+  .rpodium{display:flex;gap:5px;margin-top:6px}
+  .rp{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(0,0,0,.32);border:1px solid #1E4D3B;
+    border-radius:10px;padding:5px 4px 4px;min-width:0}
+  .rptop{display:flex;align-items:center;gap:4px}
+  .rp .pos{font-size:11px;font-weight:900;color:#94A3B8;flex:0 0 auto}
+  .rp .bnum{width:34px;height:34px;font-size:22px}
+  .rp .nm{font-size:13px;font-weight:900;color:#F8FAFC;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  .rp.p1{border-color:#F59E0B;background:linear-gradient(180deg,rgba(245,158,11,.24),rgba(0,0,0,.3))}
+  .rp.p1 .pos{color:#FDE68A}
+  .rp.p2{border-color:#94A3B8}
+  .rp.p3{border-color:#B45309}
+  .rodd{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}
+  .rodd span{font-size:11px;font-weight:800;color:#CBD5E1;background:#0E1A30;border:1px solid #263A63;
+    border-radius:7px;padding:2px 6px;white-space:nowrap}
+  .rodd span b{font-family:'Chakra Petch',monospace;color:#FDE68A;margin-left:3px}
+  .rodd span.hit{background:linear-gradient(135deg,#FDE047,#F59E0B);border-color:#FEF08A;color:#1A1200}
+  .rodd span.hit b{color:#3B2500}
+  .rhits{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+  .rhit{font-size:10.5px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .rhit.yes{background:linear-gradient(135deg,#FDE047,#F59E0B);color:#1A1200;border:1px solid #FEF08A}
+  .rhit.no{background:#1B2740;color:#94A3B8;border:1px solid #334155}
+  @media (max-width:370px){
+    .rp .bnum{width:30px;height:30px;font-size:19px}
+    .rp .nm{font-size:11.5px}
+  }
+
   .note{font-size:11px;color:var(--dim);padding:14px 16px 26px;line-height:1.6;text-align:center}
   .note b{color:#94A3B8}
   footer{text-align:center;font-size:10.5px;color:#334155;padding:10px 16px 26px;line-height:1.7}
@@ -294,6 +339,7 @@
 </nav>
 
 <main id="app">
+  <div class="resbar off" id="resbar"><span class="rst">📊 결과표 불러오는 중…</span></div>
   <div class="unotices" id="notices"></div>
   <section class="top3" id="top3" hidden></section>
   <div class="fbar" id="fbar"></div>
@@ -304,6 +350,7 @@
 
 <div class="note">
   번호는 <b>KBOAT 확정출주표</b>(최근 성적·모터·보트 연대율·6개월 코스 기록)와 <b>KBOAT rankingpredict 53-1 공단 AI 우승확률</b>, 예상가 ARS 지정을 종합해 산출한 <b>김비서 정리</b>입니다.<br>
+  경주 결과·배당은 <b>KBOAT 공식 경주결과</b>를 60초마다 자동으로 받아 표시합니다(확정된 경주만).<br>
   경정은 전개·접촉 변수가 많아 100%는 없습니다. 참고용으로만 보세요.
 </div>
 
@@ -326,6 +373,8 @@
 /* ───────── 🚤 미사리 경정 전용 보드 (2026-12-30 제53회차 1일차 · 1~17R 번호 분석) ─────────
    화면은 upset_races.json 하나로 그린다. 60초마다·화면 복귀 시 재조회(캐시 우회). */
 let UPSET = null;
+let RESULTS = null;
+let RES_ERR = false;
 let navMode = '전체';
 let analystFilter = '전체';
 let showLineup = true;
@@ -390,6 +439,97 @@ function lineupHTML(r){
   }).join('') + '</div>';
 }
 
+/* ───────── 📊 실시간 결과표 (results.json · KBOAT 공식 확정 결과) ───────── */
+function resOf(no){
+  if(!RESULTS || !Array.isArray(RESULTS.races)) return null;
+  const td = UPSET && UPSET.target_date;
+  if(td && RESULTS.date && RESULTS.date !== td) return null;
+  return RESULTS.races.find(x => Number(x.no) === Number(no) && x.status === '확정' && Array.isArray(x.top) && x.top.length >= 3) || null;
+}
+
+function comboHit(kind, r, top){
+  const arr = (r.combos && r.combos[kind]) || [];
+  const ps = arr.map(c => String(c.p == null ? '' : c.p).replace(/\s+/g, ''));
+  if(kind === '쌍승') return ps.find(p => p === top[0] + '-' + top[1]) || null;
+  if(kind === '삼쌍승') return ps.find(p => p === top[0] + '-' + top[1] + '-' + top[2]) || null;
+  const key = top.slice(0, 3).slice().sort().join(',');
+  return ps.find(p => p.split('-').map(Number).sort().join(',') === key) || null;
+}
+
+function resultHits(r, res){
+  const top = res.top.map(Number);
+  const s = r.slots || [];
+  const four = s.map(x => Number(x.n));
+  const in4 = top.filter(n => four.indexOf(n) >= 0).length;
+  const h1 = !!(s[0] && top[0] === Number(s[0].n));
+  const h2 = !!(s[1] && top.indexOf(Number(s[1].n)) >= 0);
+  const h4 = in4 === 3;
+  const hq = comboHit('쌍승', r, top);
+  const ht = comboHit('삼복승', r, top);
+  const hs = comboHit('삼쌍승', r, top);
+  const hb = ((r.combos && r.combos['쌍승']) || []).some(c => {
+    const p = String(c.p == null ? '' : c.p).replace(/\s+/g, '').split('-').map(Number).sort().join(',');
+    return p === top.slice(0, 2).sort().join(',');
+  });
+  return { top, four, in4, h1, h2, h4, hq, ht, hs, hb, any: !!(h4 || hq || ht || hs) };
+}
+
+function resBoxHTML(r){
+  const res = resOf(r.race);
+  if(!res){
+    return '<div class="resbox pend">⏳ ' + r.race + 'R 결과 대기 · ' + escH(r.time) + ' 출발</div>';
+  }
+  const h = resultHits(r, res);
+  const pod = h.top.map((n, i) => {
+    const nm = (res.names && res.names[i]) || '';
+    return '<div class="rp p' + (i + 1) + '"><div class="rptop"><span class="pos">' + (i + 1) + '착</span>'
+      + bn(n).replace('class="bnum', 'class="bnum rb') + '</div><span class="nm">' + escH(nm) + '</span></div>';
+  }).join('');
+  const o = res.odds || {};
+  function odd(label, key, hit){
+    if(!o[key]) return '';
+    return '<span class="' + (hit ? 'hit' : '') + '">' + escH(label) + ' <b>' + escH(o[key]) + '</b></span>';
+  }
+  const badges = [];
+  badges.push(h.h1 ? '<span class="rhit yes">✅ 1번 칸 1착 ' + h.four[0] + ' 적중</span>' : '<span class="rhit no">1번 칸 1착 ✗</span>');
+  badges.push(h.h2 ? '<span class="rhit yes">✅ 2번 칸 3착 내 ' + h.four[1] + ' 적중</span>' : '<span class="rhit no">2번 칸 3착 내 ✗</span>');
+  badges.push(h.h4 ? '<span class="rhit yes">✅ 4두 삼복 적중</span>' : '<span class="rhit no">4두 안 ' + h.in4 + '/3</span>');
+  if(h.hq) badges.push('<span class="rhit yes">✅ 쌍승 ' + escH(h.hq) + ' 적중</span>');
+  if(h.ht) badges.push('<span class="rhit yes">✅ 삼복승 ' + escH(h.ht) + ' 적중</span>');
+  if(h.hs) badges.push('<span class="rhit yes">✅ 삼쌍승 ' + escH(h.hs) + ' 적중</span>');
+  return '<div class="resbox">'
+    + '<div class="reshd">📊 결과 확정 <span class="rfin">KBOAT 공식</span></div>'
+    + '<div class="rpodium">' + pod + '</div>'
+    + '<div class="rhits">' + badges.join('') + '</div>'
+    + '<div class="rodd">' + odd('쌍승', '쌍승', !!h.hq) + odd('복승', '복승', h.hb) + odd('삼복승', '삼복승', !!h.ht) + odd('삼쌍승', '삼쌍승', !!h.hs) + '</div>'
+    + '</div>';
+}
+
+function resbarInner(all){
+  if(!RESULTS){
+    return '<span class="rst">' + (RES_ERR ? '⚠️ 결과표를 불러오지 못했습니다 — 잠시 후 자동 재시도' : '📊 결과표 불러오는 중…') + '</span>'
+      + '<button class="rref" id="resrefresh" type="button">🔄 새로고침</button>';
+  }
+  let hitCnt = 0, done = 0, c1 = 0, c2 = 0, c4 = 0, cq = 0, ct = 0, cs = 0;
+  all.forEach(x => {
+    const res = resOf(x.race);
+    if(!res) return;
+    done++;
+    const h = resultHits(x, res);
+    if(h.any) hitCnt++;
+    if(h.h1) c1++; if(h.h2) c2++; if(h.h4) c4++;
+    if(h.hq) cq++; if(h.ht) ct++; if(h.hs) cs++;
+  });
+  let upd = '';
+  if(RESULTS.updated){
+    const m = String(RESULTS.updated).match(/T(\d{2}:\d{2})/);
+    if(m) upd = ' · ' + m[1] + ' 갱신';
+  }
+  return '<span class="rst">📊 실시간 결과표 · 확정 <b>' + done + '</b>/' + all.length + '경주 · 적중 <b>' + hitCnt + '</b>건</span>'
+    + '<button class="rref" id="resrefresh" type="button">🔄 결과 새로고침</button>'
+    + '<span class="rsd">1번 칸 1착 ' + c1 + ' · 2번 칸 3착내 ' + c2 + ' · 4두 삼복 ' + c4 + ' · 쌍승 ' + cq + ' · 삼복승 ' + ct + ' · 삼쌍승 ' + cs + ' · 60초 자동 갱신' + upd + '</span>';
+}
+
 function cardHTML(r){
   const hot = /초집중/.test(r.grade || '');
   const slots = r.slots || [];
@@ -415,6 +555,7 @@ function cardHTML(r){
       + '<span class="rmeta" style="margin-left:auto"></span>'
     + '</div>'
     + (anas ? '<div class="ranas">'+anas+'</div>' : '')
+    + resBoxHTML(r)
     + '<div class="quad">'+q+'</div>'
     + '<div class="combos">'
       + comboRow('쌍승', r.combos && r.combos['쌍승'])
@@ -460,6 +601,15 @@ function render(){
   });
   const hAI = document.getElementById('hsumAI');
   if(hAI) hAI.textContent = all.filter(x => x.ai_top && x.ai_top.length).length;
+
+  // 실시간 결과 요약 바
+  const rb = document.getElementById('resbar');
+  if(rb){
+    rb.className = 'resbar' + (!RESULTS ? (RES_ERR ? ' err' : ' off') : (RES_ERR ? ' err' : ''));
+    rb.innerHTML = resbarInner(all);
+    const rf = document.getElementById('resrefresh');
+    if(rf) rf.onclick = () => loadResults(true);
+  }
 
   // 안내
   const nb = document.getElementById('notices');
@@ -552,6 +702,20 @@ async function loadUpset(){
   }
 }
 
+async function loadResults(manual){
+  if(manual){ const rf = document.getElementById('resrefresh'); if(rf) rf.textContent = '⏳ 확인 중…'; }
+  try{
+    const res = await fetch('./results.json?t=' + Date.now(), {cache: 'no-store'});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    RESULTS = await res.json();
+    RES_ERR = false;
+    render();
+  }catch(e){
+    RES_ERR = true;
+    render();
+  }
+}
+
 function tick(){
   const d = new Date();
   document.getElementById('clock').textContent =
@@ -565,10 +729,12 @@ function tick(){
     b.onclick = () => { setTab(b.dataset.v); render(); window.scrollTo({top:0, behavior:'smooth'}); };
   });
   loadUpset();
+  loadResults();
   setInterval(loadUpset, 60000);
-  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') loadUpset(); });
-  window.addEventListener('pageshow', loadUpset);
-  window.addEventListener('online', loadUpset);
+  setInterval(loadResults, 60000);
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ loadUpset(); loadResults(); } });
+  window.addEventListener('pageshow', () => { loadUpset(); loadResults(); });
+  window.addEventListener('online', () => { loadUpset(); loadResults(); });
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 

@@ -41,7 +41,25 @@ KBOAT 공식 확정출주표와 공단 AI(rankingpredict)를 바탕으로 만든
 - `grade`에 `초집중`이 들어가면 초집중 탭(13R·6R·8R 우선순위), `ars_count > 0`이면 터지는 탭, `online: true`면 온라인 탭에 들어갑니다.
 - 빌더: `work/keirin/kboat_1230/build_board.py` (확정출주표 파서 `parse_decision.py` → `decision_53_1.json`).
 
-## 결과 자동 갱신 메모
+## 결과 자동 갱신 메모 (2026-12-30 복구)
 
-현재 판(12-30)은 '터지는 경주·번호 분석' 보드로, 결과 표시는 들어 있지 않습니다. 결과 자동 반영(5분 주기)은 경주 결과 파일을 별도로 붙일 때 다시 연결합니다.
-`sw.js`의 `CACHE` 버전(`v20261230a`)을 올리면 폰에서 바로 갱신됩니다. `upset_races.json`은 캐시 우회(no-store)로 매번 새로 받습니다.
+`index.html`은 `results.json`을 60초마다 `fetch('./results.json?t=' + Date.now(), {cache:'no-store'})`로 다시 받아 ① 상단 `#resbar`(확정 N/17경주 · 적중 N건 + 🔄 결과 새로고침) ② 각 경주 카드 안 결과표 박스(1·2·3착 보트색 번호 + 선수명 + 쌍승/복승/삼복승/삼쌍승 확정배당 + 1번 칸 1착·2번 칸 3착 내·4두 삼복·쌍승·삼복승·삼쌍승 적중 배지)를 그립니다. 미확정 경주는 `⏳ N R 결과 대기`로 표시됩니다.
+
+### `results.json` 스키마 (2026-12-30 미사리 제53회 1일차)
+
+```json
+{
+ "updated": "2026-12-30T11:50:42+09:00",
+ "source": "https://www.kboat.or.kr/race/result/general/popup/txt/2026/53/1",
+ "venue": "미사리", "date": "2026-12-30", "round": 53, "day": 1,
+ "races": [ {
+   "venue": "미사리", "no": 1, "status": "확정",
+   "top": [1, 4, 5], "names": ["이 인", "이진우", "신동길"],
+   "odds": { "단승": "(1)1.7", "연승": "(1)1.2 (4)1.2", "쌍승": "(1-4)3.1", "복승": "(1-4)1.7",
+             "삼복승": "(1-4-5)4.9", "쌍복승": "(1-4-5)9.8", "삼쌍승": "(1-4-5)11.2" }
+ } ]
+}
+```
+
+- 수집: `work/keirin/kboat_1230/fetch_results.py` — KBOAT 텍스트 모드 팝업(`https://www.kboat.or.kr/race/result/general/popup/txt/2026/53/1`)에서 **확정된 경주만** 파싱해 `results.json`을 갱신합니다. (`--tms 53 --day 1`)
+- `results.json`·`upset_races.json`은 `sw.js`에서 캐시 우회(no-store)로 매번 새로 받습니다. `sw.js`의 `CACHE` 버전은 `ai-signal-keirin-v20261230c`.
