@@ -80,4 +80,4 @@ KBOAT 공식 확정출주표와 공단 AI(rankingpredict)를 바탕으로 만든
 ```
 
 - 수집: `work/keirin/kboat_1231/fetch_results.py` — KBOAT 텍스트 모드 팝업(`https://www.kboat.or.kr/race/result/general/popup/txt/2026/53/2`)에서 **확정된 경주만** 파싱해 `results.json`을 갱신합니다. (`--tms 53 --day 2`, 기본값)
-- `results.json`·`upset_races.json`은 `sw.js`에서 캐시 우회(no-store)로 매번 새로 받습니다. `sw.js`의 `CACHE` 버전은 `ai-signal-keirin-v20261231a`.
+- `results.json`·`upset_races.json`은 `sw.js`에서 캐시 우회(no-store)로 매번 새로 받습니다. `sw.js`의 `CACHE` 버전은 `ai-signal-keirin-v20261231b`.

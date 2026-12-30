@@ -68,6 +68,9 @@
   .tag.gold{background:linear-gradient(135deg,#FDE68A,#F59E0B);color:#3B2500;border:1px solid #FDE68A}
   .tag.ars{background:linear-gradient(135deg,#FDBA74,#F97316);color:#1A0A00;border:1px solid #FED7AA}
   .tag.blue{background:#1E3A8A;color:#DBEAFE;border:1px solid #60A5FA}
+  .tag.abcA{background:linear-gradient(135deg,#34D399,#059669);color:#022C1A;border:1px solid #6EE7B7}
+  .tag.abcB{background:linear-gradient(135deg,#93C5FD,#3B82F6);color:#0B1A3A;border:1px solid #BFDBFE}
+  .tag.abcC{background:linear-gradient(135deg,#FCA5A5,#DC2626);color:#fff;border:1px solid #FECACA}
 
   /* ── 번호 원 (경정 보트 색: 1흰 2검 3빨 4파 5노 6초) ── */
   .bnum{display:inline-grid;place-items:center;border-radius:50%;font-family:'Chakra Petch',monospace;
@@ -371,8 +374,8 @@
 </div>
 
 <footer>
-  자료 · KBOAT 미사리 경정 제53회차 2일차(2026-12-31) 확정출주표 53-2 · rankingpredict 53-2 (06:30) · 예상가 ARS는 수신 대기<br>
-  김비서가 12-31 06:40 확정표·공단 AI로 만들었습니다 · AI 신호등 가족
+  자료 · KBOAT 미사리 경정 제53회차 2일차(2026-12-31) 확정출주표 53-2 · rankingpredict 53-2 (06:30) · 예상가 ARS 지정 9경주(06:47 게시 6명 · 빨간화살·바다 대기) · 경주속보 [5962]<br>
+  김비서가 12-31 07:05 확정표·공단 AI·ARS·경주속보로 갱신했습니다 · AI 신호등 가족
 </footer>
 
 <div class="instmask" id="instmask"></div>
@@ -443,6 +446,7 @@ function lineupHTML(r){
       else if(f === '모터·보트 동시2위') c = 'both';
       else if(f.indexOf('F') === 0 || f === 'F 후 출전' || f === 'F1L0' || f === 'F2L0') c = 'f';
       else if(f === '6코스 득점1위' || f === '6코스 최고득점') c = 'six';
+      else if(f === '보트교체') c = 'both';
       return '<span class="lflag '+c+'">'+escH(f)+'</span>';
     }).join('');
     return '<div class="lrow'+pickCls+'">'
@@ -579,6 +583,7 @@ function cardHTML(r){
       + '<span class="rno">'+r.race+'R</span>'
       + arsTag
       + '<span class="tag '+(hot?'hot':'gold')+'">'+escH(r.grade)+'</span>'
+      + (r.abc ? '<span class="tag abc'+escH(r.abc)+'">'+escH(r.abc_label || r.abc)+'</span>' : '')
       + (r.online ? '<span class="tag blue">온라인 1535m</span>' : '<span class="tag">플라잉 1200m</span>')
       + '<span class="rmeta" style="margin-left:auto"></span>'
     + '</div>'
