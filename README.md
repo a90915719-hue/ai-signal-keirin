@@ -9,7 +9,7 @@ KBOAT 공식 확정출주표와 공단 AI(rankingpredict)를 바탕으로 만든
 > - 상단 탭 `전체 17 / 초집중 / 터지는 / 온라인 3` (0건 탭은 숨김) + 예상가 필터 칩 + 1~17R 점프 버튼 + 어제 복기 배너 2줄.
 
 - 대상: 2026-12-31 (목) 미사리 경정 제53회차 2일차 — 1~14R 플라잉 1200m, 15~17R 온라인 1535m, 1R 11:40 ~ 17R 17:57
-- 데이터: KBOAT 확정출주표 53-2(06:32 파싱) · KBOAT rankingpredict 53-2 공단 AI 우승확률(06:30:18) · 예상가 ARS 번호 미공개 지정은 **아직 수신 전**(`ars_loaded: false`, 카드에 `⏳ ARS 대기`)
+- 데이터: KBOAT 확정출주표 53-2(06:32 파싱, 09:25 변동 없음) · KBOAT rankingpredict 53-2 공단 AI 우승확률(06:30:18) · 예상가 ARS 번호 미공개 지정 **13경주**(09:25 게시 7명 — 이경석·임병준·보트클래스·송강호·빨간화살 추가, 바다 미게시), 카드에 `🔥 ARS N명`·`⚠ 단독 대가리 금지` 배지
 - 번호 산출: 공단 AI(42%) + 최근 6회 평균득점(16%) + 연대율·삼연대율·승률(20%) + 모터·보트 연대율(14%) + 6개월 자기코스 연대율(8%) − 출발위반(F) 감점.
   - A축: 공단 AI 상위 3위 ∩ 1~3번 인코스 중 종합 1순위 → 없으면 인코스 중 종합 1순위.
   - B축: 남은 AI 상위 3위 중 인코스 우선(종합) → 인코스가 없으면 AI 순번.
@@ -80,4 +80,4 @@ KBOAT 공식 확정출주표와 공단 AI(rankingpredict)를 바탕으로 만든
 ```
 
 - 수집: `work/keirin/kboat_1231/fetch_results.py` — KBOAT 텍스트 모드 팝업(`https://www.kboat.or.kr/race/result/general/popup/txt/2026/53/2`)에서 **확정된 경주만** 파싱해 `results.json`을 갱신합니다. (`--tms 53 --day 2`, 기본값)
-- `results.json`·`upset_races.json`은 `sw.js`에서 캐시 우회(no-store)로 매번 새로 받습니다. `sw.js`의 `CACHE` 버전은 `ai-signal-keirin-v20261231b`.
+- `results.json`·`upset_races.json`은 `sw.js`에서 캐시 우회(no-store)로 매번 새로 받습니다. `sw.js`의 `CACHE` 버전은 `ai-signal-keirin-v20261231c`.
