@@ -1,4 +1,5 @@
-const CACHE='ai-signal-keirin-v20261231c';
+const CACHE_NAME='ai-signal-keirin-v20270101a';
+const CACHE=CACHE_NAME;
 const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -10,7 +11,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url=new URL(e.request.url);
   if(e.request.method!=='GET') return;
-  // 결과·터지는 경주 파일은 항상 네트워크 전용(캐시 우회) — 옛날 결과가 보이지 않게
+  // 결과 파일은 항상 네트워크 전용(캐시 우회) — 옛날 결과가 보이지 않게
   if(url.pathname.endsWith('results.json') || url.pathname.endsWith('upset_races.json')){
     e.respondWith(fetch(e.request,{cache:'no-store'}));
     return;
