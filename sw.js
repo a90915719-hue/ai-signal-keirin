@@ -1,4 +1,4 @@
-const CACHE_NAME='ai-signal-keirin-v20270101b';
+const CACHE_NAME='ai-signal-keirin-v20270102a';
 const CACHE=CACHE_NAME;
 const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 
